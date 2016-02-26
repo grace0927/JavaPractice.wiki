@@ -13,6 +13,7 @@
 11. [Sort Colors](#sort-colors)
 12. [Remove Duplicates from Sorted Array II](#remove-duplicates-from-sorted-array-ii)
 13. [Partition List](#partition-list)
+14. [Merge Sorted Array](#merge-sorted-array)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -409,5 +410,27 @@ public ListNode partition(ListNode head, int x) {
         }
     }
     return dummy.next;
+}
+```
+
+## Merge Sorted Array
+Q: Given two sorted integer arrays nums1 and nums2, merge nums2 into nums1 as one sorted array.   
+Note:   
+You may assume that nums1 has enough space (size that is greater or equal to m + n) to hold additional elements from nums2. The number of elements initialized in nums1 and nums2 are m and n respectively.   
+```
+public void merge(int[] nums1, int m, int[] nums2, int n) {
+    while(n>0 && m>0) {
+        if(nums1[m-1]>nums2[n-1]) {
+            nums1[m+n-1] = nums1[m-1];
+            m--;
+        } else {
+            nums1[m+n-1] = nums2[n-1];
+            n--;
+        }
+    }
+    while(n>0) {
+        nums1[n-1] = nums2[n-1];
+        n--;
+    }
 }
 ```
