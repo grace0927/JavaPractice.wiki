@@ -1,9 +1,9 @@
 #Hash Table
 
-1. [Two Sum](##Two Sum)
-2. [Longest Substring Without Repeating Characters](##Longest Substring Without Repeating Characters)
-3. [Valid Sudoku](##Valid Sudoku)
-4. [Group Anagrams](##Group Anagrams)
+1. [Two Sum](#two-sum)
+2. [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters)
+3. [Valid Sudoku](#valid-sudoku)
+4. [Group Anagrams](#group-anagrams)
 
 
 ##Two Sum
