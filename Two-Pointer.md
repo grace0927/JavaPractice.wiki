@@ -1,9 +1,9 @@
 # Two Pointer
 
 1. [Container With Most Water](#container-with-most-water)  
-2. [3Sum](#3Sum)  
-3. [3Sum Closest](#3Sum-closest)
-4. [4Sum](#4Sum)
+2. [3Sum](#3sum)  
+3. [3Sum Closest](#3sum-closest)
+4. [4Sum](#4sum)
 5. [Remove Nth Node From End of List](#remove-nth-node-from-end-of-list)
 6. [Remove Duplicates from Sorted Array](#remove-duplicates-from-sorted-array)
 7. [Remove Element](#remove-element)
