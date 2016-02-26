@@ -2,7 +2,7 @@
 1. [Longest Palindromic Substring](#longest-palindromic-substring)
 2. [ZigZag Conversion](#zigzag-conversion)
 3. [Longest Common Prefix](#longest-common-prefix)
-4. [String to Integer (atoi)](#string-to-integer)
+4. [String to Integer (atoi)](#string-to-integer-atoi)
 5. [Count and Say](#count-and-say)
 6. [Multiply Strings](#multiply-strings)
 7. [Length of Last Word](#length-of-last-word)
