@@ -1,5 +1,5 @@
 [[Home|Home]]
-##LeetCode  
+**LeetCode**
 * [[Array|Array]]
 * [[Backtracking|Backtracking]]
 * [[Binary Search|Binary-Search]]
