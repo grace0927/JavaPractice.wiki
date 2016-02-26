@@ -20,7 +20,7 @@ public int maxArea(int[] height) {
 }
 ```
 
-2. 3Sum
+2. 3Sum  
 Q: Given an array S of n integers, are there elements a, b, c in S such that a + b + c = 0? Find all unique triplets in the array which gives the sum of zero.
 
 Note:
@@ -62,7 +62,7 @@ public List<List<Integer>> threeSum(int[] nums) {
 }
 ```
 
-3. 3Sum Closest
+3. 3Sum Closest  
 Q: Given an array S of n integers, find three integers in S such that the sum is closest to a given number, target. Return the sum of the three integers. You may assume that each input would have exactly one solution.
 ```
 public int threeSumClosest(int[] nums, int target) {
@@ -97,7 +97,7 @@ public int threeSumClosest(int[] nums, int target) {
 }
 ```
 
-4. 4Sum
+4. 4Sum  
 Q: Given an array S of n integers, are there elements a, b, c, and d in S such that a + b + c + d = target? Find all unique quadruplets in the array which gives the sum of target.
 
 Note:
@@ -144,7 +144,7 @@ public List<List<Integer>> fourSum(int[] nums, int target) {
 }
 ```
 
-5. Remove Nth Node From End of List
+5. Remove Nth Node From End of List  
 Q: Given a linked list, remove the nth node from the end of list and return its head.
 ```
 public ListNode removeNthFromEnd(ListNode head, int n) {
@@ -167,7 +167,7 @@ public ListNode removeNthFromEnd(ListNode head, int n) {
 }
 ```
 
-6. Remove Duplicates from Sorted Array
+6. Remove Duplicates from Sorted Array  
 Q: Given a sorted array, remove the duplicates in place such that each element appear only once and return the new length. Do not allocate extra space for another array, you must do this in place with constant memory.
 For example,
 Given input array nums = [1,1,2],
@@ -190,7 +190,7 @@ public int removeDuplicates(int[] nums) {
 }
 ```
 
-7. Remove Element
+7. Remove Element  
 Q: Given an array and a value, remove all instances of that value in place and return the new length. The order of elements can be changed. It doesn't matter what you leave beyond the new length.
 ```
 public int removeElement(int[] nums, int val) {
@@ -215,7 +215,7 @@ public int removeElement(int[] nums, int val) {
 }
 ```
 
-8. Implement strStr()
+8. Implement strStr()  
 Q: Returns the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack.
 KMP algorithm ref: https://www.topcoder.com/community/data-science/data-science-tutorials/introduction-to-string-searching-algorithms/
 ```
@@ -237,7 +237,7 @@ public int strStr(String haystack, String needle) {
 }
 ```
 
-9. Trapping Rain Water
+9. Trapping Rain Water  
 Q: Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it is able to trap after raining. For example, Given [0,1,0,2,1,0,1,3,2,1,2,1], return 6.
 ref: https://leetcode.com/discuss/10046/share-my-short-solution
 ```
@@ -258,7 +258,7 @@ public int trap(int[] height) {
 }
 ```
 
-10. Rotate List
+10. Rotate List  
 Q: Given a list, rotate the list to the right by k places, where k is non-negative.
 ```
 public ListNode rotateRight(ListNode head, int k) {
@@ -292,7 +292,7 @@ public ListNode rotateRight(ListNode head, int k) {
 }
 ```
 
-11. Sort Colors
+11. Sort Colors  
 Q: Given an array with n objects colored red, white or blue, sort them so that objects of the same color are adjacent, with the colors in the order red, white and blue. Here, we will use the integers 0, 1, and 2 to represent the color red, white, and blue respectively. Note: You are not suppose to use the library's sort function for this problem. Follow up: A rather straight forward solution is a two-pass algorithm using counting sort.
 First, iterate the array counting number of 0's, 1's, and 2's, then overwrite array with total number of 0's, then 1's and followed by 2's. Could you come up with an one-pass algorithm using only constant space?
 ```
@@ -323,7 +323,7 @@ public void sortColors(int[] nums) {
 }
 ```
 
-12. Remove Duplicates from Sorted Array II
+12. Remove Duplicates from Sorted Array II  
 Q: Follow up for "Remove Duplicates": What if duplicates are allowed at most twice? For example, Given sorted array nums = [1,1,1,2,2,3], Your function should return length = 5, with the first five elements of nums being 1, 1, 2, 2 and 3. It doesn't matter what you leave beyond the new length.
 ```
 public int removeDuplicates(int[] nums) {
@@ -371,7 +371,7 @@ public int removeDuplicates(int[] nums) {
 }
 ```
 
-13. Partition List
+13. Partition List  
 Q: Given a linked list and a value x, partition it such that all nodes less than x come before nodes greater than or equal to x. You should preserve the original relative order of the nodes in each of the two partitions. For example, Given 1->4->3->2->5->2 and x = 3, return 1->2->2->4->3->5.
 ```
 public ListNode partition(ListNode head, int x) {
