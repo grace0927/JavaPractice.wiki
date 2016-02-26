@@ -1,6 +1,6 @@
 # Two Pointer
 
-1. [Container With Most Water](## Container/ With/ Most/ Water)  
+1. [Container With Most Water](##Container/ With/ Most/ Water)  
 2. [3Sum](## 3Sum)  
 3. [3Sum Closest](## 3Sum Closest)
 4. [4Sum](## 4Sum)
@@ -14,7 +14,7 @@
 12. [Remove Duplicates from Sorted Array II](## Remove Duplicates from Sorted Array II)
 13. [Partition List](## Partition List)
 
-## Container With Most Water   
+##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
 ```
 public int maxArea(int[] height) {
