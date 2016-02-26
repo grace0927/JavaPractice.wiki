@@ -1,0 +1,365 @@
+#Array
+
+##First Missing Positive   
+Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
+```
+public int firstMissingPositive(int[] nums) {
+    for(int i=0; i<nums.length; i++) {
+        while(nums[i]!=i+1 && nums[i]<=nums.length && nums[i]>0 && nums[i]!=nums[nums[i]-1]) {
+            int tmp = nums[i];
+            nums[i] = nums[tmp-1];
+            nums[tmp-1] = tmp;
+        }
+    }
+    for(int i=0; i<nums.length; i++) {
+        if(nums[i]!=i+1) {
+            return i+1;
+        }
+    }
+    return nums.length+1;
+}
+```
+
+##Rotate Image   
+Q: You are given an n x n 2D matrix representing an image. Rotate the image by 90 degrees (clockwise).   
+```
+public void rotate(int[][] matrix) {
+    int n = matrix.length;
+    for(int i=0; i<n/2; i++) {
+        int boundary = n-i-1;
+        for(int j=i; j<boundary; j++) {
+            int tmp = matrix[i][j];
+            matrix[i][j] = matrix[n-j-1][i];
+            matrix[n-j-1][i] = matrix[boundary][n-j-1];
+            matrix[boundary][n-j-1] = matrix[j][boundary];
+            matrix[j][boundary] = tmp;
+        }
+    }
+}
+```
+
+##Spiral Matrix   
+Q: Given a matrix of m x n elements (m rows, n columns), return all elements of the matrix in spiral order.   
+```
+public List<Integer> spiralOrder(int[][] matrix) {
+    List<Integer> list = new ArrayList<>();
+    if(matrix.length==0 || matrix[0].length==0) {
+        return list;
+    }
+    int maxR=matrix.length-1, minR=0;
+    int maxC=matrix[0].length-1, minC=0;
+    int pnt=0, pntR=0, pntC=0, side=0;
+    int max=(maxC+1)*(maxR+1);
+    
+    while(pnt<max) {
+        list.add(matrix[pntR][pntC]);
+        switch(side) {
+            case 0:
+                if(pntC==maxC) {
+                    pntR++;
+                    side=1;
+                    minR++;
+                } else {
+                    pntC++;
+                }
+                break;
+            case 1:
+                if(pntR==maxR) {
+                    pntC--;
+                    side=2;
+                } else {
+                    pntR++;
+                }
+                break;
+            case 2:
+                if(pntC==minC) {
+                    pntR--;
+                    side=3;
+                } else {
+                    pntC--;
+                }
+                break;
+            case 3:
+                if(pntR==minR) {
+                    pntC++;
+                    side=0;
+                    maxR--;
+                    minC++;
+                    maxC--;
+                } else {
+                    pntR--;
+                }
+                break;
+        }
+        pnt++;
+    }
+    
+    return list;
+}
+```
+
+##Next Permutation   
+Q:Implement next permutation, which rearranges numbers into the lexicographically next greater permutation of numbers. If such arrangement is not possible, it must rearrange it as the lowest possible order (ie, sorted in ascending order). The replacement must be in-place, do not allocate extra memory. Here are some examples. Inputs are in the left-hand column and its corresponding outputs are in the right-hand column.   
+```
+public void nextPermutation(int[] nums) {
+    int pnt = nums.length-2;
+    // find abnormal idx
+    while(pnt>=0 && nums[pnt]>=nums[pnt+1]) {
+        pnt--;
+    }
+    
+    // swap abnormal idx when there is one
+    int start = pnt;
+    if(start>=0) {
+        pnt = nums.length-1;
+        while(nums[start]>=nums[pnt]) {
+            pnt--;
+        }
+        swap(nums, pnt, start);
+    }
+    
+    // reverse tail
+    start++;
+    pnt = nums.length-1;
+    while(start<pnt) {
+        swap(nums, start, pnt);
+        start++;
+        pnt--;
+    }
+}
+
+private void swap(int[] nums, int i, int j) {
+    int tmp = nums[i];
+    nums[i] = nums[j];
+    nums[j] = tmp;
+}
+```
+
+##Spiral Matrix II   
+Q: Given an integer n, generate a square matrix filled with elements from 1 to n2 in spiral order.   
+```
+public int[][] generateMatrix(int n) {
+    int side = 0, max = n-1, min = 0, len = n*n, pnt = 1, row=0, col=0;
+    int[][] res = new int[n][n];
+    
+    while(pnt<=len) {
+        res[row][col] = pnt;
+        switch(side) {
+            case 0:
+                if(col==max) {
+                    side = 1;
+                    row++;
+                } else {
+                    col++;
+                }
+                break;
+            case 1:
+                if(row==max) {
+                    side = 2;
+                    col--;
+                } else {
+                    row++;
+                }
+                break;
+            case 2:
+                if(col==min) {
+                    side = 3;
+                    row--;
+                    min++;
+                } else {
+                    col--;
+                }
+                break;
+            case 3:
+                if(row==min) {
+                    side = 0;
+                    col++;
+                    max--;
+                } else {
+                    row--;
+                }
+                break;
+        }
+        pnt++;
+    }
+    
+    return res;
+}
+```
+
+##Merge Intervals   
+Q: Given a collection of intervals, merge all overlapping intervals.   
+good ref: https://leetcode.com/discuss/13953/a-simple-java-solution   
+```
+public List<Interval> merge(List<Interval> intervals) {
+    HashMap<Integer, Integer> map = new HashMap<>();
+    for(Interval interval:intervals) {
+        if(!map.containsKey(interval.start)) {
+            map.put(interval.start, interval.end);
+        } else {
+            map.put(interval.start, Math.max(map.get(interval.start),interval.end));
+        }
+    }
+    
+    LinkedList<Interval> list = new LinkedList<>();
+    Integer[] set = new Integer[map.size()];
+    map.keySet().toArray(set);
+    Arrays.sort(set);
+    for(Integer key:set) {
+        if(list.isEmpty()) {
+            list.add(new Interval(key, map.get(key)));
+        } else {
+            if(key>list.peekLast().end) {
+                list.add(new Interval(key, map.get(key)));
+            } else {
+                Interval last = list.pollLast();
+                list.add(new Interval(last.start, Math.max(last.end, map.get(key))));
+            }
+        }
+    }
+    
+    return list;
+}
+```
+
+##Insert Interval   
+Q: Given a set of non-overlapping intervals, insert a new interval into the intervals (merge if necessary). You may assume that the intervals were initially sorted according to their start times.   
+```
+public List<Interval> insert(List<Interval> intervals, Interval newInterval) {
+    LinkedList<Interval> list = new LinkedList<>();
+    for(Interval interval:intervals) {
+        if(newInterval.start>interval.end) {
+            list.add(interval);
+        } else if(newInterval.end<interval.start) {
+            if(list.isEmpty() || list.peekLast().end<newInterval.start) {
+                list.add(newInterval);
+            }
+            list.add(interval);
+        }else {
+            if(!list.isEmpty() && list.peekLast().end>newInterval.start) {
+                Interval prev = list.pollLast();
+                list.add(new Interval(prev.start, Math.max(prev.end, interval.end)));
+            } else {
+                list.add(new Interval(Math.min(interval.start, newInterval.start), 
+                    Math.max(interval.end, newInterval.end)));
+            }
+        }
+    }
+    if(list.isEmpty() || list.peekLast().end<newInterval.start) {
+        list.add(newInterval);
+    }
+    return list;
+}
+// more concise
+public List<Interval> insert(List<Interval> intervals, Interval newInterval) {
+    int pnt=0;
+    
+    while(pnt<intervals.size() && intervals.get(pnt).end<newInterval.start) {
+        pnt++;
+    }
+    while(pnt<intervals.size() && intervals.get(pnt).start<=newInterval.end) {
+        newInterval.start = Math.min(newInterval.start, intervals.get(pnt).start);
+        newInterval.end = Math.max(newInterval.end, intervals.get(pnt).end);
+        intervals.remove(pnt);
+    }
+    intervals.add(pnt, newInterval);
+    
+    return intervals;
+}
+// use iterator
+public List<Interval> insert(List<Interval> intervals, Interval newInterval) {
+    ListIterator<Interval> iter = intervals.listIterator();
+    
+    while(iter.hasNext()) {
+        Interval cur = iter.next();
+        if(cur.start>newInterval.end) {
+            iter.previous();
+            break;
+        }
+        if(cur.end<newInterval.start) {
+            continue;
+        }
+        if(cur.start<=newInterval.end) {
+            newInterval.start = Math.min(newInterval.start, cur.start);
+            newInterval.end = Math.max(newInterval.end, cur.end);
+            iter.remove();    
+        }
+    }
+    iter.add(newInterval);
+    
+    return intervals;
+}
+```
+
+##Maximum Subarray   
+Q: Find the contiguous subarray within an array (containing at least one number) which has the largest sum. For example, given the array [−2,1,−3,4,−1,2,1,−5,4], the contiguous subarray [4,−1,2,1] has the largest sum = 6.   
+```
+public int maxSubArray(int[] nums) {
+    int max = nums[0], sum = nums[0];
+    
+    for(int i=1; i<nums.length; i++) {
+        if(sum<0) {
+            sum = 0;
+        }
+        sum += nums[i];
+        max = Math.max(max, sum);
+    }
+    
+    return max;
+}
+```
+
+##Plus One   
+Q: Given a non-negative number represented as an array of digits, plus one to the number. The digits are stored such that the most significant digit is at the head of the list.   
+```
+public int[] plusOne(int[] digits) {
+    int pnt = digits.length-1;
+    while(pnt>=0 && digits[pnt]==9) {
+        digits[pnt] = 0;
+        pnt--;
+    }
+    if(pnt<0) {
+        int[] res = new int[digits.length+1];
+        res[0] = 1;
+        return res;
+    }
+    digits[pnt]++;
+    return digits;
+}
+```
+
+##Set Matrix Zeroes   
+Q: Given a m x n matrix, if an element is 0, set its entire row and column to 0. Do it in place.   
+```
+public void setZeroes(int[][] matrix) {
+    int row = matrix.length;
+    int col = matrix[0].length;
+    boolean[] rows = new boolean[row];
+    boolean[] cols = new boolean[col];
+    
+    for(int i=0; i<row; i++) {
+        for(int j=0; j<col; j++) {
+            if(matrix[i][j] == 0) {
+                rows[i] = true;
+                cols[j] = true;
+            }
+        }
+    }
+    
+    for(int i=0; i<row; i++) {
+        if(rows[i]) {
+            for(int j=0; j<col; j++) {
+                matrix[i][j] = 0;
+            }
+        }
+    }
+    
+    for(int i=0; i<col; i++) {
+        if(cols[i]) {
+            for(int j=0; j<row; j++) {
+                matrix[j][i] = 0;
+            }
+        }
+    }
+}
+```
