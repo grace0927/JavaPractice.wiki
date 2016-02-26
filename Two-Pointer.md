@@ -7,11 +7,11 @@
 5. [Remove Nth Node From End of List](#remove-nth-node-from-end-of-list)
 6. [Remove Duplicates from Sorted Array](#remove-duplicates-from-sorted-array)
 7. [Remove Element](#remove-element)
-8. [Implement strStr()](#implement-strStr())
+8. [Implement strStr()](#implement-strstr)
 9. [Trapping Rain Water](#trapping-rain-water)
 10. [Rotate List](#rotate-list)
 11. [Sort Colors](#sort-colors)
-12. [Remove Duplicates from Sorted Array II](#remove-duplicates-from-sorted-array-iI)
+12. [Remove Duplicates from Sorted Array II](#remove-duplicates-from-sorted-array-ii)
 13. [Partition List](#partition-list)
 
 ##Container With Most Water   
