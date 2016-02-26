@@ -2,7 +2,7 @@
 
 1. [Divide Two Integers](#divide-two-integers)
 2. [Search for a Range](#search-for-a-range)
-3. [Search Insert Position](#ssarch-insert-position)
+3. [Search Insert Position](#search-insert-position)
 4. [Search in Rotated Sorted Array](#search-in-rotated-sorted-array)
 5. [Pow(x, n)](#pow-x-n)
 6. [Sqrt(x)](#sqrt-x)
