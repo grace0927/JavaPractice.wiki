@@ -1,0 +1,420 @@
+# Backtracking
+1. Letter Combinations of a Phone Number
+Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.
+```
+public List<String> letterCombinations(String digits) {
+    if(digits.length()==0) {
+        return new ArrayList<>();
+    }
+    
+    int[] num = new int[]{2, 3, 4, 5, 6, 7, 8, 9};
+    String[] s = new String[]{"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    HashMap<Integer, char[]> map = new HashMap<>();
+    for(int i=0; i<num.length; i++) {
+        map.put(num[i], s[i].toCharArray());
+    }
+    
+    return helper(digits, map);
+}
+
+public List<String> helper(String digits, HashMap<Integer, char[]> map) {
+    if(digits.length()==1) {
+        char head = digits.charAt(0);
+        List<String> res = new ArrayList<>();
+        for(Character c:map.get(head-'0')) {
+            res.add(c+"");
+        }
+        return res;
+    }
+    char head = digits.charAt(0);
+    List<String> res = new ArrayList<>();
+    for(String s:helper(digits.substring(1), map)) {
+        for(Character c:map.get(head-'0')) {
+            res.add(c+s);
+        }
+    }
+    return res;
+}
+```
+
+2. Generate Parentheses
+Q: Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses. For example, given n = 3, a solution set is: "((()))", "(()())", "(())()", "()(())", "()()()"
+```
+public List<String> generateParenthesis(int n) {
+    List<String> list = new ArrayList<>();
+    if(n==0) {
+        list.add("");
+        return list;
+    }
+    StringBuilder sb = new StringBuilder();
+    helper(n, n, sb, list);
+    return list;
+}
+
+private void helper(int left, int right, StringBuilder sb, List<String> list) {
+    if(left==0 && right==0) {
+        String str = sb.toString();
+        if(!list.contains(str)) {
+            list.add(str);
+        }
+    }
+    if(left>0) {
+        helper(left-1, right, sb.append('('), list);
+        sb.deleteCharAt(sb.length()-1);
+    }
+    if(right>0 && right>left) {
+        helper(left, right-1, sb.append(')'), list);
+        sb.deleteCharAt(sb.length()-1);
+    }
+}
+```
+
+3. Sudoku Solver
+Q: Write a program to solve a Sudoku puzzle by filling the empty cells. Empty cells are indicated by the character '.'. You may assume that there will be only one unique solution.
+```
+public void solveSudoku(char[][] board) {
+    solver(board);
+}
+
+private boolean solver(char[][] board) {
+    for(int i=0; i<9; i++) {
+        for(int j=0; j<9; j++) {
+            if(board[i][j]!='.') {
+                continue;
+            }
+            for(char k='1'; k<='9'; k++) {
+                if(isValid(board, i, j, k)) {
+                    board[i][j] = k;
+                    if(solver(board)) {
+                        return true;
+                    }
+                    board[i][j] = '.';
+                }
+            }
+            return false;
+        }
+    }
+    return true;
+}
+
+private boolean isValid(char[][] board, int row, int col, char val) {
+    // row check
+    for(int i=0; i<9; i++) {
+        if(i!=col && board[row][i]!='.' && board[row][i]==val) {
+            return false;
+        }
+    }
+    
+    // col check
+    for(int i=0; i<9; i++) {
+        if(i!=row && board[i][col]!='.' && board[i][col]==val) {
+            return false;
+        }
+    }
+    
+    // block check
+    int r1 = (row%3==2)?3:0;
+    int r2 = (row%3==0)?0:3;
+    int c1 = (col%3==2)?3:0;
+    int c2 = (col%3==0)?0:3;
+    if(board[row+1-r1][col+1-c1]==val
+        || board[row+1-r1][col+2-c2]==val
+        || board[row+2-r2][col+1-c1]==val
+        || board[row+2-r2][col+2-c2]==val
+    ) {
+        return false;
+    }
+    
+    return true;
+}
+```
+
+4. Combination Sum
+Q: Given a set of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. The same repeated number may be chosen from C unlimited number of times. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 2,3,6,7 and target 7, A solution set is: [7] [2, 2, 3] 
+```
+public List<List<Integer>> combinationSum(int[] candidates, int target) {
+    Arrays.sort(candidates);
+    List<List<Integer>> list = new ArrayList<>();
+    for(int i=0; i<candidates.length; i++) {
+        ArrayList<Integer> row = new ArrayList<>();
+        if(target>=candidates[i]) {
+            row.add(candidates[i]);
+            helper(list, row, candidates, target-candidates[i], i);
+        }
+    }
+    return list;
+}
+
+private void helper(List<List<Integer>> list, ArrayList<Integer> row, int[] candidates, int target,int start) {
+    if(target==0) {
+        list.add(new ArrayList<>(row));
+        return ;
+    }
+    for(int i=start; i<candidates.length; i++) {
+        if(target>=candidates[i]) {
+            row.add(candidates[i]);
+            helper(list, row, candidates, target-candidates[i], i);
+            row.remove(row.size()-1);
+        } else {
+            return ;
+        }
+    }
+}
+```
+
+5. Combination Sum II
+Q: Given a collection of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. Each number in C may only be used once in the combination. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 10,1,2,7,6,1,5 and target 8, A solution set is: [1, 7] [1, 2, 5] [2, 6] [1, 1, 6] 
+```
+public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        Arrays.sort(candidates);
+    List<List<Integer>> list = new ArrayList<>();
+    for(int i=0; i<candidates.length; i++) {
+        if(i>0 && candidates[i]==candidates[i-1]) {
+            continue;
+        }
+        ArrayList<Integer> row = new ArrayList<>();
+        if(target>=candidates[i]) {
+            row.add(candidates[i]);
+            helper(list, row, candidates, target-candidates[i], i+1);
+        }
+    }
+    return list;
+}
+
+private void helper(List<List<Integer>> list, ArrayList<Integer> row, int[] candidates, int target,int start) {
+    if(target==0) {
+        list.add(new ArrayList<>(row));
+        return ;
+    }
+    for(int i=start; i<candidates.length; i++) {
+        if(i>start && candidates[i]==candidates[i-1]) {
+            continue;
+        }
+        if(target>=candidates[i]) {
+            row.add(candidates[i]);
+            helper(list, row, candidates, target-candidates[i], i+1);
+            row.remove(row.size()-1);
+        } else {
+            return ;
+        }
+    }
+}
+```
+
+6. Permutations
+Q: Given a collection of distinct numbers, return all possible permutations. For example,[1,2,3] have the following permutations: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], and [3,2,1].
+```
+public List<List<Integer>> permute(int[] nums) {
+    List<List<Integer>> lists = new ArrayList<>();
+    LinkedList<Integer> list = new LinkedList<>();
+    helper(lists, list, nums);
+    return lists;
+}
+
+private void helper(List<List<Integer>> lists, LinkedList<Integer> list, int[] nums) {
+    if(list.size()==nums.length) {
+        lists.add(new LinkedList<Integer>(list));
+        return ;
+    }
+    for(int i=0; i<nums.length; i++) {
+        if(!list.contains(nums[i])) {
+            list.add(nums[i]);
+            helper(lists, list, nums);
+            list.removeLast();
+        }
+    }
+}
+```
+
+7. Permutations II
+Q: 
+```
+public List<List<Integer>> permuteUnique(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> lists = new ArrayList<>();
+    lists.add(new ArrayList<Integer>());
+    helper(lists, nums, 0);
+    return lists;
+}
+
+private void helper(List<List<Integer>> lists, int[] nums, int start) {
+    if(start == nums.length) {
+        return ;
+    }
+    List<List<Integer>> updates = new ArrayList<>();
+    for(List<Integer> list:lists) {
+        for(int i=0; i<=list.size(); i++) {
+            ArrayList<Integer> update = new ArrayList<>(list);
+            update.add(i, nums[start]);
+            if(!updates.contains(update)) {
+                updates.add(update);
+            }
+        }
+    }
+    lists.clear();
+    lists.addAll(updates);
+    helper(lists, nums, start+1);
+}
+```
+
+8. N-Queens, N-Queens II
+Q: The n-queens puzzle is the problem of placing n queens on an n×n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle. Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space respectively.
+```
+public List<List<String>> solveNQueens(int n) {
+    List<List<String>> lists = new ArrayList<>();
+    LinkedList<String> list = new LinkedList<>();
+    boolean[][] visit = new boolean[n][n];
+    char[][] board = new char[n][n];
+    
+    for(int i=0; i<n; i++) {
+        for(int j=0; j<n; j++) {
+            board[i][j] = '.';
+        }
+    }
+    
+    helper(lists, list, visit, board, 0, n);
+    
+    return lists;
+}
+
+private void helper(List<List<String>> lists, LinkedList<String> list, boolean[][] visit, char[][] board, int row, int n) {
+    if(row==n) {
+        lists.add(new LinkedList<String>(list));
+        return ;
+    }
+    for(int i=0; i<n; i++) {
+        if(isValid(visit, row, i)) {
+            visit[row][i] = true;
+            board[row][i] = 'Q';
+            list.add(new String(board[row]));
+            helper(lists, list, visit, board, row+1, n);
+            list.removeLast();
+            board[row][i] = '.';
+            visit[row][i] = false;
+        }
+    }
+}
+
+private boolean isValid(boolean[][] visit, int row, int col) {
+    int n = visit.length;
+    for(int i=0; i<n; i++) {
+        if(visit[row][i] || visit[i][col]) {
+            return false;
+        }
+        // no need to check row >= current row because they stay with no changes
+        if(row-i>=0 && col-i>=0 && visit[row-i][col-i]) {
+            return false;
+        }
+        if(row-i>=0 && col+i<n && visit[row-i][col+i]) {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+9. Combinations
+Q: Given two integers n and k, return all possible combinations of k numbers out of 1 ... n.
+```
+public List<List<Integer>> combine(int n, int k) {
+    List<List<Integer>> lists = new ArrayList<>();
+    List<Integer> list = new ArrayList<>();
+    
+    helper(n, k, 0, lists, list);
+    
+    return lists;
+}
+
+private void helper(int n, int k, int start, List<List<Integer>> lists, List<Integer> list) {
+    if(k==0) {
+        lists.add(new ArrayList<Integer>(list));
+        return ;
+    }
+    for(int i=start; i<n; i++) {
+        list.add(i+1);
+        helper(n, k-1, i+1, lists, list);
+        list.remove(list.size()-1);
+    }
+}
+```
+
+10. Subsets
+Q: Given a set of distinct integers, nums, return all possible subsets. Note: Elements in a subset must be in non-descending order. The solution set must not contain duplicate subsets.
+```
+public List<List<Integer>> subsets(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> lists = new ArrayList<>();
+    List<Integer> list = new ArrayList<>();
+    lists.add(new ArrayList<>(list));
+    
+    helper(nums, 0, lists, list);
+    
+    return lists;
+}
+
+private void helper(int[] nums, int start, List<List<Integer>> lists, List<Integer> list) {
+    if(start==nums.length) {
+        return ;
+    }
+    for(int i=start; i<nums.length; i++) {
+        list.add(nums[i]);
+        lists.add(new ArrayList<>(list));
+        helper(nums, i+1, lists, list);
+        list.remove(list.size()-1);
+    }
+
+// bit manipulation ref: https://leetcode.com/discuss/9213/my-solution-using-bit-manipulation
+public List<List<Integer>> subsets(int[] S) {
+    Arrays.sort(S);
+    int totalNumber = 1 << S.length;
+    List<List<Integer>> collection = new ArrayList<List<Integer>>(totalNumber);
+    for (int i=0; i<totalNumber; i++) {
+        List<Integer> set = new LinkedList<Integer>();
+        for (int j=0; j<S.length; j++) {
+            if ((i & (1<<j)) != 0) {
+                set.add(S[j]);
+            }
+        }
+        collection.add(set);
+    }
+    return collection;
+}
+}
+```
+
+11. Word Search
+Q: Given a 2D board and a word, find if the word exists in the grid. The word can be constructed from letters of sequentially adjacent cell, where "adjacent" cells are those horizontally or vertically neighboring. The same letter cell may not be used more than once.
+```
+public boolean exist(char[][] board, String word) {
+    for(int i=0; i<board.length; i++) {
+        for(int j=0; j<board[0].length; j++) {
+            if(helper(board, word, i, j, 0)) {
+                return true;
+            }
+        }
+    }
+    
+    return false;
+}
+
+private boolean helper(char[][] board, String word, int row, int col, int idx) {
+    if(word.length()==idx) {
+        return true;
+    }
+    if(row<board.length && row>=0 && 
+        col<board[0].length && col>=0 && 
+        board[row][col]==word.charAt(idx)) {
+        char a = board[row][col];
+        board[row][col] = '.';
+        if(helper(board, word, row-1, col, idx+1) ||
+            helper(board, word, row+1, col, idx+1) ||
+            helper(board, word, row, col-1, idx+1) ||
+            helper(board, word, row, col+1, idx+1)) {
+            return true;
+        }
+        board[row][col] = a;
+    }
+    
+    return false;
+}
+```
