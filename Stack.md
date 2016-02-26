@@ -1,0 +1,82 @@
+#Stack
+
+1. [Valid Parentheses](#valid-parentheses)
+2. [Simplify Path](#simplify-path)
+3. [Largest Rectangle in Histogram](#largest-rectangle-in-histogram)
+
+##Valid Parentheses   
+Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
+```
+public boolean isValid(String s) {
+    Stack<Character> stack = new Stack<>();
+    
+    for(Character c:s.toCharArray()) {
+        if(c=='(' || c=='[' || c=='{') {
+            stack.push(c);
+        } else {
+            if(stack.isEmpty() || Math.abs(c-stack.pop())>2) {
+                return false;
+            }
+        }
+    }
+    return stack.isEmpty();
+}
+```
+
+##Simplify Path   
+Q: Given an absolute path for a file (Unix-style), simplify it.   
+```
+public String simplifyPath(String path) {
+    Stack<String> stack = new Stack<>();
+    for(String str:path.split("/")) {
+        if(str.equals(".") || str.equals("")) {
+            continue;
+        } else if(str.equals("..")) {
+            if(!stack.empty()) {
+                stack.pop();
+            }
+        } else {
+            stack.push(str);
+        }
+    }
+    
+    StringBuilder sb = new StringBuilder();
+    if(stack.empty() && path.length()>0) {
+        sb.append('/');
+    }
+    while(!stack.empty()) {
+        sb.insert(0,stack.pop());
+        sb.insert(0,'/');
+    }
+    
+    return sb.toString();
+}
+```
+
+##Largest Rectangle in Histogram   
+Q: Given n non-negative integers representing the histogram's bar height where the width of each bar is 1, find the area of largest rectangle in the histogram. For example, Given heights = [2,1,5,6,2,3], return 10.   
+```
+public int largestRectangleArea(int[] heights) {
+    LinkedList<Integer> idx = new LinkedList<>();
+    int area = 0;
+    for(int i=0; i<heights.length; i++) {
+        if(idx.isEmpty()) {
+            idx.add(i);
+            area = Math.max((i+1)*heights[i], area);
+        } else {
+            while(!idx.isEmpty() && heights[idx.peekLast()]>heights[i]) {
+                int h = heights[idx.pollLast()];
+                int w = idx.isEmpty()?i:i-idx.peekLast()-1;
+                area = Math.max(area, h*w);
+            }
+            idx.add(i);
+        }
+    }
+    while(!idx.isEmpty()) {
+        int h = heights[idx.pollLast()];
+        int w = idx.isEmpty()?heights.length:heights.length-idx.peekLast()-1;
+        area = Math.max(area, h*w);
+    }
+    return area;
+}
+```
