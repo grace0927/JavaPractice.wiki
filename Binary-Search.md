@@ -1,0 +1,266 @@
+#Binary Search
+
+1. [Divide Two Integers](#divide-two-integers)
+2. [Search for a Range](#search-for-a-range)
+3. [Search Insert Position](#ssarch-insert-position)
+4. [Search in Rotated Sorted Array](#search-in-rotated-sorted-array)
+5. [Pow(x, n)](#pow-x-n)
+6. [Sqrt(x)](#sqrt-x)
+7. [Search a 2D Matrix](#search-a-2d-matrix)
+
+##Divide Two Integers   
+Q: Divide two integers without using multiplication, division and mod operator. If it is overflow, return MAX_INT.   
+```
+public int divide(int dividend, int divisor) {
+    if(divisor==0) {
+        return Integer.MAX_VALUE;
+    }
+    long sum = 0;
+    int cnt = 0;
+    boolean sign = false;
+    long end = dividend;
+    long sor = divisor;
+    if(sor<0&&end>0 || sor>0&&end<0) {
+        sign = true;
+        if(sor<0) {
+            sor = -sor;
+        } else {
+            end = -end;
+        }
+    }
+    if(sor<0&&end<0) {
+        sor = -sor;
+        end = -end;
+    }
+    
+    while(sum<=end) {
+        long base = sor;
+        long prev = 0;
+        int cBase = 1;
+        int cPrev = 0;
+        while(end-base>=sum) {
+            prev = base;
+            base += base;
+            cPrev = cBase;
+            cBase += cBase;
+        }
+        if(prev == 0) {
+            break;
+        }
+        sum += prev;
+        if(sign&&Integer.MAX_VALUE-cPrev+1<=cnt) {
+            return Integer.MIN_VALUE;
+        } else if(Integer.MAX_VALUE-cPrev<=cnt) {
+            return Integer.MAX_VALUE;
+        }
+        cnt += cPrev;
+    }
+    
+    return (sign)?-cnt:cnt;
+}
+```
+
+##Search for a Range   
+Q: Given a sorted array of integers, find the starting and ending position of a given target value. Your algorithm's runtime complexity must be in the order of O(log n). If the target is not found in the array, return [-1, -1].   
+For example,   
+Given [5, 7, 7, 8, 8, 10] and target value 8,   
+return [3, 4].   
+```
+public int[] searchRange(int[] nums, int target) {
+    int[] res = new int[]{-1, -1};
+    if(nums.length==0 || nums[0]>target || nums[nums.length-1]<target) {
+        return res;
+    }
+    int left = findTarget(nums, target, true);
+    int right = findTarget(nums, target, false);
+    if(nums[left]==target) {
+        res[0]=left;
+        res[1]=right;
+    }
+    
+    return res;
+}
+
+private int findTarget(int[] nums, int target, boolean direction) {
+    int start = 0;
+    int end = nums.length;
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(nums[mid]>target) {
+            end = mid;
+        } else if(nums[mid]<target) {
+            start = mid;
+        } else {
+            if(direction) {
+                end = mid;
+            } else {
+                start = mid;
+            }
+        }
+    }
+    return (nums[start]==target)?start:end;
+}
+```
+
+##Search Insert Position   
+Q: Given a sorted array and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order. You may assume no duplicates in the array.   
+Here are few examples.   
+[1,3,5,6], 5 → 2   
+[1,3,5,6], 2 → 1   
+[1,3,5,6], 7 → 4   
+[1,3,5,6], 0 → 0   
+```
+public int searchInsert(int[] nums, int target) {
+    if(nums.length==0 || nums[0]>=target) {
+        return 0;
+    }
+    int start = 0;
+    int end = nums.length-1;
+    while(start<end-1) {
+        int mid = start + (end-start)/2;
+        if(nums[mid]==target) {
+            return mid;
+        } else if(nums[mid]>target) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    return (nums[end]>=target)?end:end+1;
+}
+```
+
+##Search in Rotated Sorted Array   
+Q: Suppose a sorted array is rotated at some pivot unknown to you beforehand. (i.e., 0 1 2 4 5 6 7 might become 4 5 6 7 0 1 2). You are given a target value to search. If found in the array return its index, otherwise return -1. You may assume no duplicate exists in the array.   
+```
+public int search(int[] nums, int target) {
+    int start=0, end=nums.length-1;
+    if(nums[start]<nums[end]) {
+        return binarySearch(nums, target, start, end);
+    }
+    while(start<end-1 && nums[start]>nums[end]) {
+        int pivot = start + (end-start)/2;
+        if(nums[pivot]>nums[end]) {
+            start = pivot;
+        } else {
+            end = pivot;
+        }
+    }
+    int left = binarySearch(nums, target, 0, start);
+    int right = binarySearch(nums, target, end, nums.length-1);
+    return (left==-1&&right==-1)?-1:Math.max(left, right);
+}
+
+private int binarySearch(int[] nums, int target, int start, int end) {
+    if(nums[start]>target||nums[end]<target) {
+        return -1;
+    }
+    if(nums[start]==target) {
+        return start;
+    } else if(nums[end]==target) {
+        return end;
+    }
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(nums[mid]==target) {
+            return mid;
+        } else if(nums[mid]>target) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    return -1;
+}
+```
+
+##Pow(x, n)   
+Q: Implement pow(x, n).   
+```
+public double myPow(double x, int n) {
+    if(n<0) {
+        n = -n;
+        x = 1/x;
+    }
+    double[] base = new double[32];
+    base[0] = x;
+    double sum = 1;
+    int mask = 1;
+    if((mask&n) != 0) {
+        sum *= base[0];
+    }
+    for(int i=1; i<32; i++) {
+        mask *= 2;
+        base[i] = base[i-1]*base[i-1];
+        if((mask&n) != 0) {
+            sum *= base[i];
+        }
+    }
+    return sum;
+}
+```
+
+#Sqrt(x)   
+Q: Implement int sqrt(int x). Compute and return the square root of x.   
+```
+public int mySqrt(int x) {
+    if(x==0) return 0;
+    int start = 1, end = x;
+    
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(mid>x/mid) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    
+    return start;
+}
+```
+
+##Search a 2D Matrix   
+Q: Write an efficient algorithm that searches for a value in an m x n matrix. This matrix has the following properties: Integers in each row are sorted from left to right. The first integer of each row is greater than the last integer of the previous row.   
+```
+public boolean searchMatrix(int[][] matrix, int target) {
+    int row = matrix.length;
+    if(row==0) {
+        return false;
+    }
+    int col = matrix[0].length;
+    
+    // search in row
+    int[] arr = new int[row];
+    for(int i=0; i<row; i++) {
+        arr[i] = matrix[i][0];
+    }
+    int rIdx = search(arr, target);
+    
+    // search in col
+    int cIdx = search(matrix[rIdx], target);
+    
+    return (matrix[rIdx][cIdx]==target);
+}
+
+private int search(int[] arr, int target) {
+    if(target<=arr[0]) {
+        return 0;
+    } else if(target>=arr[arr.length-1]) {
+        return arr.length-1;
+    }
+    int start = 0;
+    int end = arr.length-1;
+    while(start<end-1) {
+        int mid = start + (end-start)/2;
+        if(arr[mid]==target) {
+            return mid;
+        } else if(arr[mid]>target) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    return start;
+}
+```
