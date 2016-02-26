@@ -1,3 +1,4 @@
 [[Home|Home]]
-...[[LeetCode|Home]]
-......[[Two Pointer|Two-Pointer]]
+##LeetCode  
+* [[Two Pointer|Two-Pointer]]
+* [[Two Pointer|Two-Pointer]]
