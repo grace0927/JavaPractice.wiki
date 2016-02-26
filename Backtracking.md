@@ -1,16 +1,16 @@
 # Backtracking
 
-1. [Letter Combinations of a Phone Number](#letter-combinations-of-a-phone-number)
-2. [Generate Parentheses](#generate-parentheses)
-3. [Sudoku Solver](#sudoku-solver)
-4. [Combination Sum](#combination-sum)
-5. [Combination Sum II](#combination-sum-ii)
-6. [Permutations](#permutations)
-7. [Permutations II](#permutations-ii)
-8. [N-Queens, N-Queens II](#n-queens-n-queens-ii)
-9. [Combinations](#combinations)
-10.[ Subsets](#subsets)
-11.[ Word Search](#word-search)
+1. [Letter Combinations of a Phone Number](#letter-combinations-of-a-phone-number)   
+2. [Generate Parentheses](#generate-parentheses)   
+3. [Sudoku Solver](#sudoku-solver)   
+4. [Combination Sum](#combination-sum)   
+5. [Combination Sum II](#combination-sum-ii)   
+6. [Permutations](#permutations)   
+7. [Permutations II](#permutations-ii)   
+8. [N-Queens, N-Queens II](#n-queens-n-queens-ii)   
+9. [Combinations](#combinations)   
+10.[ Subsets](#subsets)   
+11.[ Word Search](#word-search)   
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
