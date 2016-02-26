@@ -1,13 +1,13 @@
 #String
-1. [Longest Palindromic Substring](#Longest Palindromic Substring)
-2. [ZigZag Conversion](#ZigZag Conversion)
-3. [Longest Common Prefix](#Longest Common Prefix)
-4. [String to Integer (atoi)](#String to Integer (atoi))
-5. [Count and Say](#Count and Say)
-6. [Multiply Strings](#Multiply Strings)
-7. [Length of Last Word](#Length of Last Word)
-8. [Add Binary](#Add Binary)
-9. [Text Justification](#Text Justification)
+1. [Longest Palindromic Substring](#longest-palindromic-substring)
+2. [ZigZag Conversion](#zigzag-conversion)
+3. [Longest Common Prefix](#longest-common-prefix)
+4. [String to Integer (atoi)](#string-to-integer)
+5. [Count and Say](#count-and-say)
+6. [Multiply Strings](#multiply-strings)
+7. [Length of Last Word](#length-of-last-word)
+8. [Add Binary](#add-binary)
+9. [Text Justification](#text-justification)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
