@@ -11,6 +11,8 @@
 9. [Combinations](#combinations)   
 10. [Subsets](#subsets)   
 11. [Word Search](#word-search)   
+12. [Gray Code](#gray-code)
+13. [Subsets II](#subsets-ii)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -429,5 +431,64 @@ private boolean helper(char[][] board, String word, int row, int col, int idx) {
     }
     
     return false;
+}
+```
+
+## Gray Code
+The gray code is a binary numeral system where two successive values differ in only one bit. Given a non-negative integer n representing the total number of bits in the code, print the sequence of gray code. A gray code sequence must begin with 0.   
+
+For example, given n = 2, return [0,1,3,2]. Its gray code sequence is:   
+00 - 0   
+01 - 1   
+11 - 3   
+10 - 2   
+Note:   
+For a given n, a gray code sequence is not uniquely defined. For example, [0,2,3,1] is also a valid gray code sequence according to the above definition.For now, the judge is able to judge based on one instance of gray code sequence.   
+```
+public List<Integer> grayCode(int n) {
+    List<Integer> list = new ArrayList<>();
+    
+    if(n==0) {
+        list.add(0);
+    } else {
+        ListIterator<Integer> it = grayCode(n-1).listIterator();
+        while(it.hasNext()) {
+            list.add(it.next());
+        }
+        int base = 1<<(n-1);
+        while(it.hasPrevious()) {
+            list.add(it.previous()+base);
+        }
+    }
+    
+    return list;
+}
+```
+
+## Subsets II
+Q: Given a collection of integers that might contain duplicates, nums, return all possible subsets. Note: Elements in a subset must be in non-descending order. The solution set must not contain duplicate subsets.
+```
+public List<List<Integer>> subsetsWithDup(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> lists = new ArrayList<>();
+    LinkedList<Integer> list = new LinkedList<>();
+    lists.add(new LinkedList<Integer>());
+    helper(lists, list, nums, 0);
+    return lists;
+}
+
+private void helper(List<List<Integer>> lists, LinkedList<Integer> list, int[] nums, int start) {
+    if(start==nums.length) {
+        return ;
+    }
+    for(int i=start; i<nums.length; i++) {
+        if(i>start && nums[i]==nums[i-1]) {
+            continue;
+        }
+        list.add(nums[i]);
+        lists.add(new LinkedList<Integer>(list));
+        helper(lists, list, nums, i+1);
+        list.removeLast();
+    }
 }
 ```
