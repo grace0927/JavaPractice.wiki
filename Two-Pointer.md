@@ -1,18 +1,18 @@
 # Two Pointer
 
 1. [Container With Most Water](#container-with-most-water)  
-2. [3Sum](## 3Sum)  
-3. [3Sum Closest](## 3Sum Closest)
-4. [4Sum](## 4Sum)
-5. [Remove Nth Node From End of List](## Remove Nth Node From End of List)
-6. [Remove Duplicates from Sorted Array](## Remove Duplicates from Sorted Array)
-7. [Remove Element](## Remove Element)
-8. [Implement strStr()](## Implement strStr())
-9. [Trapping Rain Water](## Trapping Rain Water)
-10. [Rotate List](## Rotate List)
-11. [Sort Colors](## Sort Colors)
-12. [Remove Duplicates from Sorted Array II](## Remove Duplicates from Sorted Array II)
-13. [Partition List](## Partition List)
+2. [3Sum](#3Sum)  
+3. [3Sum Closest](#3Sum-closest)
+4. [4Sum](#4Sum)
+5. [Remove Nth Node From End of List](#remove-nth-node-from-end-of-list)
+6. [Remove Duplicates from Sorted Array](#remove-duplicates-from-sorted-array)
+7. [Remove Element](#remove-element)
+8. [Implement strStr()](#implement-strStr())
+9. [Trapping Rain Water](#trapping-rain-water)
+10. [Rotate List](#rotate-list)
+11. [Sort Colors](#sort-colors)
+12. [Remove Duplicates from Sorted Array II](#remove-duplicates-from-sorted-array-iI)
+13. [Partition List](#partition-list)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
