@@ -1,6 +1,19 @@
 # Backtracking
-1. Letter Combinations of a Phone Number
-Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.
+
+1. [Letter Combinations of a Phone Number](#letter-combinations-of-a-phone-number)
+2. [Generate Parentheses](#generate-parentheses)
+3. [Sudoku Solver](#sudoku-solver)
+4. [Combination Sum](#combination-sum)
+5. [Combination Sum II](#combination-sum-ii)
+6. [Permutations](#permutations)
+7. [Permutations II](#permutations-ii)
+8. [N-Queens, N-Queens II](#n-queens-n-queens-ii)
+9. [Combinations](#combinations)
+10.[ Subsets](#subsets)
+11.[ Word Search](#word-search)
+
+##Letter Combinations of a Phone Number   
+Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
 ```
 public List<String> letterCombinations(String digits) {
     if(digits.length()==0) {
@@ -37,8 +50,8 @@ public List<String> helper(String digits, HashMap<Integer, char[]> map) {
 }
 ```
 
-2. Generate Parentheses
-Q: Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses. For example, given n = 3, a solution set is: "((()))", "(()())", "(())()", "()(())", "()()()"
+##Generate Parentheses   
+Q: Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses. For example, given n = 3, a solution set is: "((()))", "(()())", "(())()", "()(())", "()()()"   
 ```
 public List<String> generateParenthesis(int n) {
     List<String> list = new ArrayList<>();
@@ -69,8 +82,8 @@ private void helper(int left, int right, StringBuilder sb, List<String> list) {
 }
 ```
 
-3. Sudoku Solver
-Q: Write a program to solve a Sudoku puzzle by filling the empty cells. Empty cells are indicated by the character '.'. You may assume that there will be only one unique solution.
+##Sudoku Solver   
+Q: Write a program to solve a Sudoku puzzle by filling the empty cells. Empty cells are indicated by the character '.'. You may assume that there will be only one unique solution.   
 ```
 public void solveSudoku(char[][] board) {
     solver(board);
@@ -129,8 +142,8 @@ private boolean isValid(char[][] board, int row, int col, char val) {
 }
 ```
 
-4. Combination Sum
-Q: Given a set of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. The same repeated number may be chosen from C unlimited number of times. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 2,3,6,7 and target 7, A solution set is: [7] [2, 2, 3] 
+##Combination Sum   
+Q: Given a set of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. The same repeated number may be chosen from C unlimited number of times. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 2,3,6,7 and target 7, A solution set is: [7] [2, 2, 3]    
 ```
 public List<List<Integer>> combinationSum(int[] candidates, int target) {
     Arrays.sort(candidates);
@@ -162,8 +175,8 @@ private void helper(List<List<Integer>> list, ArrayList<Integer> row, int[] cand
 }
 ```
 
-5. Combination Sum II
-Q: Given a collection of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. Each number in C may only be used once in the combination. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 10,1,2,7,6,1,5 and target 8, A solution set is: [1, 7] [1, 2, 5] [2, 6] [1, 1, 6] 
+##Combination Sum II   
+Q: Given a collection of candidate numbers (C) and a target number (T), find all unique combinations in C where the candidate numbers sums to T. Each number in C may only be used once in the combination. Note: All numbers (including target) will be positive integers. Elements in a combination (a1, a2, … , ak) must be in non-descending order. (ie, a1 ≤ a2 ≤ … ≤ ak). The solution set must not contain duplicate combinations. For example, given candidate set 10,1,2,7,6,1,5 and target 8, A solution set is: [1, 7] [1, 2, 5] [2, 6] [1, 1, 6]    
 ```
 public List<List<Integer>> combinationSum2(int[] candidates, int target) {
         Arrays.sort(candidates);
@@ -201,8 +214,8 @@ private void helper(List<List<Integer>> list, ArrayList<Integer> row, int[] cand
 }
 ```
 
-6. Permutations
-Q: Given a collection of distinct numbers, return all possible permutations. For example,[1,2,3] have the following permutations: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], and [3,2,1].
+##Permutations   
+Q: Given a collection of distinct numbers, return all possible permutations. For example,[1,2,3] have the following permutations: [1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], and [3,2,1].   
 ```
 public List<List<Integer>> permute(int[] nums) {
     List<List<Integer>> lists = new ArrayList<>();
@@ -226,7 +239,7 @@ private void helper(List<List<Integer>> lists, LinkedList<Integer> list, int[] n
 }
 ```
 
-7. Permutations II
+##Permutations II   
 Q: 
 ```
 public List<List<Integer>> permuteUnique(int[] nums) {
@@ -257,8 +270,8 @@ private void helper(List<List<Integer>> lists, int[] nums, int start) {
 }
 ```
 
-8. N-Queens, N-Queens II
-Q: The n-queens puzzle is the problem of placing n queens on an n×n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle. Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space respectively.
+##N-Queens, N-Queens II   
+Q: The n-queens puzzle is the problem of placing n queens on an n×n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle. Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space respectively.   
 ```
 public List<List<String>> solveNQueens(int n) {
     List<List<String>> lists = new ArrayList<>();
@@ -313,8 +326,8 @@ private boolean isValid(boolean[][] visit, int row, int col) {
 }
 ```
 
-9. Combinations
-Q: Given two integers n and k, return all possible combinations of k numbers out of 1 ... n.
+##Combinations   
+Q: Given two integers n and k, return all possible combinations of k numbers out of 1 ... n.   
 ```
 public List<List<Integer>> combine(int n, int k) {
     List<List<Integer>> lists = new ArrayList<>();
@@ -338,8 +351,8 @@ private void helper(int n, int k, int start, List<List<Integer>> lists, List<Int
 }
 ```
 
-10. Subsets
-Q: Given a set of distinct integers, nums, return all possible subsets. Note: Elements in a subset must be in non-descending order. The solution set must not contain duplicate subsets.
+##Subsets   
+Q: Given a set of distinct integers, nums, return all possible subsets. Note: Elements in a subset must be in non-descending order. The solution set must not contain duplicate subsets.   
 ```
 public List<List<Integer>> subsets(int[] nums) {
     Arrays.sort(nums);
@@ -382,8 +395,8 @@ public List<List<Integer>> subsets(int[] S) {
 }
 ```
 
-11. Word Search
-Q: Given a 2D board and a word, find if the word exists in the grid. The word can be constructed from letters of sequentially adjacent cell, where "adjacent" cells are those horizontally or vertically neighboring. The same letter cell may not be used more than once.
+##Word Search   
+Q: Given a 2D board and a word, find if the word exists in the grid. The word can be constructed from letters of sequentially adjacent cell, where "adjacent" cells are those horizontally or vertically neighboring. The same letter cell may not be used more than once.   
 ```
 public boolean exist(char[][] board, String word) {
     for(int i=0; i<board.length; i++) {
