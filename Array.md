@@ -1,5 +1,16 @@
 #Array
 
+1. [First Missing Positive](#first-missing-positive)
+2. [Rotate Image](#rotate-image)
+3. [Spiral Matrix](#spiral-matrix)
+4. [Next Permutation](#next-permutation)
+5. [Spiral Matrix II](#spiral-matrix-ii)
+6. [Merge Intervals](#merge-intervals)
+7. [Insert Interval](#insert-interval)
+8. [Maximum Subarray](#maximum-subarray)
+9. [Plus One](#plus-one)
+10. [Set Matrix Zeroes](#set-matrix-zeroes)
+
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
 ```
