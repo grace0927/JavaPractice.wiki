@@ -4,8 +4,8 @@
 2. [Search for a Range](#search-for-a-range)
 3. [Search Insert Position](#search-insert-position)
 4. [Search in Rotated Sorted Array](#search-in-rotated-sorted-array)
-5. [Pow(x, n)](#pow-x-n)
-6. [Sqrt(x)](#sqrt-x)
+5. [Pow(x, n)](#powx-n)
+6. [Sqrt(x)](#sqrtx)
 7. [Search a 2D Matrix](#search-a-2d-matrix)
 
 ##Divide Two Integers   
