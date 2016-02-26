@@ -1,0 +1,165 @@
+# Dynamic Programming
+
+1. [Longest Valid Parentheses](#longest-valid-parentheses)
+2. [Unique Paths](#unique-paths)
+3. [Unique Paths II](#unique-paths-ii)
+4. [Minimum Path Sum](#minimum-path-sum)
+5. [Climbing Stairs](#climbing-stairs)
+6. [Edit Distance](#edit-distance)
+
+##Longest Valid Parentheses   
+Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
+```
+public int longestValidParentheses(String s) {
+    if(s.length()<=1) {
+        return 0;
+    }
+    int len = 0;
+    int[] dp = new int[s.length()];
+    int left = 0;
+    int right = 0;
+    for(int i=0; i<s.length(); i++) {
+        char c = s.charAt(i);
+        if(c=='(') {
+            left++;
+        } else {
+            if(left>0) {
+                dp[i] = dp[i-1]+2;
+                left--;
+                dp[i] += (i-dp[i]>0)?dp[i-dp[i]]:0;
+            }
+        }
+        len = Math.max(len, dp[i]);
+    }
+    return len;
+}
+```
+
+##Unique Paths   
+Q: A robot is located at the top-left corner of a m x n grid (marked 'Start' in the diagram below). The robot can only move either down or right at any point in time. The robot is trying to reach the bottom-right corner of the grid (marked 'Finish' in the diagram below). How many possible unique paths are there?   
+```
+public int uniquePaths(int m, int n) {
+    int[][] dp = new int[m][n];
+    
+    // initialize
+    for(int i=0; i<m; i++) {
+        dp[i][0] = 1;
+    }
+    for(int i=0; i<n; i++) {
+        dp[0][i] = 1;
+    }
+    
+    // dynamic programming
+    for(int i=1; i<m; i++) {
+        for(int j=1; j<n; j++) {
+            dp[i][j] = dp[i-1][j]+dp[i][j-1];
+        }
+    }
+    
+    return dp[m-1][n-1];
+}
+```
+
+##Unique Paths II   
+Q: Follow up for "Unique Paths": Now consider if some obstacles are added to the grids. How many unique paths would there be? An obstacle and empty space is marked as 1 and 0 respectively in the grid.   
+```
+public int uniquePathsWithObstacles(int[][] obstacleGrid) {
+    int row=obstacleGrid.length;
+    if(row==0) {
+        return 0;
+    }
+    int col=obstacleGrid[0].length;
+    int[][] dp = new int[row][col];
+    
+    // initialize
+    boolean block = false;
+    for(int i=0; i<row; i++) {
+        if(obstacleGrid[i][0]==1) {
+            block = true;
+        }
+        dp[i][0] = (block)?0:1;
+    }
+    block = false;
+    for(int i=0; i<col; i++) {
+        if(obstacleGrid[0][i]==1) {
+            block = true;
+        }
+        dp[0][i] = (block)?0:1;
+    }
+    
+    // dynamic programming
+    for(int i=1; i<row; i++) {
+        for(int j=1; j<col; j++) {
+            dp[i][j] = (obstacleGrid[i][j]==1)?0:dp[i-1][j]+dp[i][j-1];
+        }
+    }
+    
+    return dp[row-1][col-1];
+}
+```
+
+##Minimum Path Sum   
+Q: Given a m x n grid filled with non-negative numbers, find a path from top left to bottom right which minimizes the sum of all numbers along its path. Note: You can only move either down or right at any point in time.   
+```
+public int minPathSum(int[][] grid) {
+    if(grid.length==0) {
+        return 0;
+    }
+    int row = grid.length;
+    int col = grid[0].length;
+    int[] dp = new int[col];
+    
+    for(int i=0; i<row; i++) {
+        dp[0] += grid[i][0];
+        for(int j=1; j<col; j++) {
+            int offset = (i==0)?dp[j-1]:Math.min(dp[j-1], dp[j]);
+            dp[j] = offset+grid[i][j];
+        }
+    }
+    
+    return dp[col-1];
+}
+```
+
+##Climbing Stairs   
+Q: You are climbing a stair case. It takes n steps to reach to the top. Each time you can either climb 1 or 2 steps. In how many distinct ways can you climb to the top?   
+```
+public int climbStairs(int n) {
+    if(n<=1) {
+        return 1;
+    }
+    
+    int prev=1, cur=2;
+    for(int i=2; i<n; i++) {
+        int tmp = cur+prev;
+        prev = cur;
+        cur = tmp;
+    }
+    
+    return cur;
+}
+```
+
+##Edit Distance   
+Q: Given two words word1 and word2, find the minimum number of steps required to convert word1 to word2. (each operation is counted as 1 step.) You have the following 3 operations permitted on a word: a) Insert a character b) Delete a character c) Replace a character   
+```
+public int minDistance(String word1, String word2) {
+    int row=word1.length(), col=word2.length();
+    int[][] dp = new int[row+1][col+1];
+    
+    for(int i=0; i<=col; i++) {
+        dp[0][i] = i;
+    }
+    
+    for(int i=1; i<=row; i++) {
+        dp[i][0] = i;
+        for(int j=1; j<=col; j++) {
+            dp[i][j] = (word1.charAt(i-1)==word2.charAt(j-1))?dp[i-1][j-1]:dp[i-1][j-1]+1;
+            dp[i][j] = Math.min(dp[i][j], dp[i-1][j]+1);
+            dp[i][j] = Math.min(dp[i][j], dp[i][j-1]+1);
+        }
+    }
+    
+    return dp[row][col];
+}
+```
