@@ -1,0 +1,371 @@
+#String
+1. [Longest Palindromic Substring](#Longest Palindromic Substring)
+2. [ZigZag Conversion](#ZigZag Conversion)
+3. [Longest Common Prefix](#Longest Common Prefix)
+4. [String to Integer (atoi)](#String to Integer (atoi))
+5. [Count and Say](#Count and Say)
+6. [Multiply Strings](#Multiply Strings)
+7. [Length of Last Word](#Length of Last Word)
+8. [Add Binary](#Add Binary)
+9. [Text Justification](#Text Justification)
+
+##Longest Palindromic Substring
+Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
+A: My thought is to use dp to store the possible substring that is palindrome. With incresing length, we can mark the later one as the longest palindrome.   
+```
+public String longestPalindrome(String s) {
+    int len = s.length();
+    boolean[][] dp = new boolean[len][len];
+    int start = 0;
+    int end = 0;
+    
+    for(int i=0; i<len; i++) {
+        dp[i][i] = true;
+        start = i;
+        end = i+1;
+    }
+    
+    for(int i=1; i<len; i++) {
+        for(int j=0; j<len && i+j<len; j++) {
+            if(s.charAt(j)==s.charAt(i+j)) {
+                dp[j][i+j] = true;
+                if(i>1) {
+                    dp[j][i+j] &= dp[j+1][i+j-1];
+                }
+                if(dp[j][i+j]) {
+                    start = j;
+                    end = i+j+1;
+                }
+            }
+        }
+    }
+    
+    return s.substring(start, end);
+}
+```
+
+# ZigZag Conversion   
+Q: The string "PAYPALISHIRING" is written in a zigzag pattern on a given number of rows like this: (you may want to display this pattern in a fixed font for better legibility)   
+P   A   H   N   
+A P L S I I G   
+Y   I   R   
+And then read line by line: "PAHNAPLSIIGYIR"   
+Write the code that will take a string and make this conversion given a number of rows:   
+string convert(string text, int nRows);   
+convert("PAYPALISHIRING", 3) should return "PAHNAPLSIIGYIR".   
+```
+public String convert(String s, int numRows) {
+    if(numRows == 1) {
+        return s;
+    }
+    int len = s.length();
+    List<StringBuilder> list = new ArrayList<>();
+    StringBuilder sb = new StringBuilder();
+    
+    for(int i=0; i<numRows; i++) {
+        list.add(new StringBuilder());
+    }
+    for(int i=0; i<len; i++) {
+        int idx = i%(numRows+numRows-2);
+        if(idx>=numRows) {
+            idx = numRows+numRows-2-idx;
+        }
+        list.get(idx).append(s.charAt(i));
+    }
+    for(int i=0; i<numRows; i++) {
+        sb.append(list.get(i));
+    }
+    
+    return sb.toString();
+}
+```
+
+#Longest Common Prefix   
+```
+public String longestCommonPrefix(String[] strs) {
+    if(strs.length <= 0) {
+        return "";
+    }
+    
+    for(int i=1; i<strs.length; i++) {
+        if(strs[i].length()<strs[0].length()) {
+            strs[0] = strs[0].substring(0, strs[i].length());
+        }
+        for(int j=0; j<strs[i].length(); j++) {
+            if(j<strs[0].length() && strs[0].charAt(j)!=strs[i].charAt(j)) {
+                strs[0] = strs[0].substring(0, j);
+                break;
+            }
+        }
+    }
+    return strs[0];
+}
+```
+
+#String to Integer (atoi)   
+```
+public int myAtoi(String str) {
+    int len = str.length();
+    if(len==0) {
+        return 0;
+    }
+    int pnt = 0;
+    long sum = 0;
+    int sign = 1;
+    while(pnt<len && str.charAt(pnt)==' ') {
+        pnt++;
+    }
+    if(pnt<len && (str.charAt(pnt)=='+' || str.charAt(pnt)=='-')) {
+        sign = (str.charAt(pnt)=='+')?1:-1;
+        pnt++;
+    }
+    while(pnt<len && str.charAt(pnt)>='0' && str.charAt(pnt)<='9') {
+        sum = sum*10+str.charAt(pnt)-'0';
+        if(sum>Integer.MAX_VALUE || sum*sign<Integer.MIN_VALUE) {
+            return (sign<0)?Integer.MIN_VALUE:Integer.MAX_VALUE;
+        }
+        pnt++;
+    }
+    return (int)sum*sign;
+}
+```
+
+#Count and Say   
+Q: The count-and-say sequence is the sequence of integers beginning as follows:   
+1, 11, 21, 1211, 111221, ... 1 is read off as "one 1" or 11. 11 is read off as "two 1s" or 21. 21 is read off as "one 2, then one 1" or 1211. Given an integer n, generate the nth sequence. Note: The sequence of integers will be represented as a string.   
+```
+public String countAndSay(int n) {
+    if(n==0) {
+        return new String("");
+    }
+    String str = "1";
+    for(int i=1; i<n; i++) {
+        char c = 0;
+        long cnt = 0;
+        StringBuilder sb = new StringBuilder();
+        for(char a:str.toCharArray()) {
+            if(a==c) {
+                cnt++;
+            } else {
+                if(cnt!=0) {
+                    sb.append(Long.toString(cnt));
+                    sb.append(c);
+                }
+                c = a;
+                cnt = 1;
+            }
+        }
+        if(cnt!=0) {
+            sb.append(Long.toString(cnt));
+            sb.append(c);
+        }
+        str = sb.toString();
+    }
+    return str;
+}
+```
+
+#Multiply Strings   
+Q: Given two numbers represented as strings, return multiplication of the numbers as a string. Note: The numbers can be arbitrarily large and are non-negative.   
+```
+public String multiply(String num1, String num2) {
+    if(num1.equals("0") || num2.equals("0")) {
+        return "0";
+    }
+    String res = new String("");
+    
+    for(int i=0; i<num2.length(); i++) {
+        StringBuilder sb = new StringBuilder();
+        for(int j=i+1; j<num2.length(); j++) {
+            sb.append('0');
+        }
+        res = add(res, multiply(num1, num2.charAt(i))+sb.toString());
+    }
+    
+    return res;
+}
+
+private String multiply(String num, char a) {
+    StringBuilder sb = new StringBuilder();
+    int cur2 = a-'0';
+    int pnt = num.length()-1;
+    int cur = 0;
+    
+    while(pnt>=0) {
+        int cur1 = num.charAt(pnt)-'0';
+        cur += cur1*cur2;
+        sb.insert(0, cur%10);
+        cur /= 10;
+        pnt--;
+    }
+    if(cur>0) {
+        sb.insert(0, cur);
+    }
+    
+    return sb.toString();
+}
+
+private String add(String a, String b) {
+    int pntA = a.length()-1;
+    int pntB = b.length()-1;
+    StringBuilder sb = new StringBuilder();
+    int cur = 0;
+    boolean flag = false;
+    while(pntA>=0 && pntB>=0) {
+        int curA = a.charAt(pntA)-'0';
+        int curB = b.charAt(pntB)-'0';
+        cur = curA+curB;
+        if(flag) {
+            cur += 1;
+            flag = false;
+        }
+        if(cur>=10) {
+            cur -= 10;
+            flag = true;
+        }
+        sb.insert(0, cur);
+        pntA--;
+        pntB--;
+    }
+    while(pntA>=0) {
+        int curA = a.charAt(pntA)-'0';
+        if(flag) {
+            curA += 1;
+            flag = false;
+        }
+        if(curA>=10) {
+            curA -= 10;
+            flag = true;
+        }
+        sb.insert(0, curA);
+        pntA--;
+    }
+    while(pntB>=0) {
+        int curB = b.charAt(pntB)-'0';
+        if(flag) {
+            curB += 1;
+            flag = false;
+        }
+        if(curB>=10) {
+            curB -= 10;
+            flag = true;
+        }
+        sb.insert(0, curB);
+        pntB--;
+    }
+    if(flag) {
+        sb.insert(0, '1');
+    }
+    
+    return sb.toString();
+}
+```
+
+#Length of Last Word   
+Q:Given a string s consists of upper/lower-case alphabets and empty space characters ' ', return the length of last word in the string. If the last word does not exist, return 0. Note: A word is defined as a character sequence consists of non-space characters only.   
+```
+public int lengthOfLastWord(String s) {
+    char[] c = s.toCharArray();
+    int len = 0;
+    boolean start = false;
+    for(int i=c.length-1; i>=0; i--) {
+        if(c[i]==' ') {
+            if(start) {
+                return len;
+            }
+            continue;
+        } else {
+            start = true;
+            len++;
+        }
+    }
+    return len;
+}
+```
+
+#Add Binary   
+Q: Given two binary strings, return their sum (also a binary string).   
+```
+public String addBinary(String a, String b) {
+    int pntA=a.length()-1, pntB=b.length()-1, offset=0;
+    StringBuilder sb = new StringBuilder();
+    while(pntA>=0 || pntB>=0) {
+        int cur = offset;
+        if(pntA>=0) {
+            cur += a.charAt(pntA)-'0';
+            pntA--;
+        }
+        if(pntB>=0) {
+            cur += b.charAt(pntB)-'0';
+            pntB--;
+        }
+        offset = cur/2;
+        cur %= 2;
+        sb.insert(0, (char)(cur+'0'));
+    }
+    if(offset>0) {
+        sb.insert(0, '1');
+    }
+    return sb.toString();
+}
+```
+
+#Text Justification   
+Q: Given an array of words and a length L, format the text such that each line has exactly L characters and is fully (left and right) justified. You should pack your words in a greedy approach; that is, pack as many words as you can in each line. Pad extra spaces ' ' when necessary so that each line has exactly L characters. Extra spaces between words should be distributed as evenly as possible. If the number of spaces on a line do not divide evenly between words, the empty slots on the left will be assigned more spaces than the slots on the right. For the last line of text, it should be left justified and no extra space is inserted between words.   
+```
+public List<String> fullJustify(String[] words, int maxWidth) {
+    int cnt=0, len=0;
+    List<String> list = new ArrayList<>();
+    
+    for(int i=0; i<words.length; i++) {
+        int next = len+words[i].length();
+        if(next==maxWidth) {
+            StringBuilder sb = new StringBuilder();
+            for(int j=i-cnt; j<i; j++) {
+                sb.append(words[j]);
+                sb.append(' ');
+            }
+            sb.append(words[i]);
+            list.add(sb.toString());
+            cnt = 0;
+            len = 0;
+        } else if(next>maxWidth) {
+            int mnt = maxWidth-len+1;
+            StringBuilder sb = new StringBuilder();
+            for(int j=i-cnt; j<i-1; j++) {
+                sb.append(words[j]);
+                sb.append(' ');
+                for(int k=0,limit=(mnt%(i-j-1)==0)?mnt/(i-j-1):mnt/(i-j-1)+1; k<limit; k++) {
+                    sb.append(' ');
+                }
+                mnt -= (mnt%(i-j-1)==0)?mnt/(i-j-1):mnt/(i-j-1)+1;
+            }
+            sb.append(words[i-1]);
+            while(sb.length()<maxWidth) {
+                sb.append(' ');
+            }
+            list.add(sb.toString());
+            len = words[i].length()+1;
+            cnt = 1;
+        } else {
+            len += words[i].length()+1;
+            cnt++;
+        }
+    }
+    if(len>0) {
+        int i = words.length;
+        StringBuilder sb = new StringBuilder();
+        for(int j=i-cnt; j<i-1; j++) {
+            sb.append(words[j]);
+            sb.append(' ');
+        }
+        sb.append(words[i-1]);
+        while(sb.length()<maxWidth) {
+            sb.append(' ');
+        }
+        list.add(sb.toString());
+    }
+    
+    return list;
+}
+```
