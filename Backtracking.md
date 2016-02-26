@@ -9,8 +9,8 @@
 7. [Permutations II](#permutations-ii)   
 8. [N-Queens, N-Queens II](#n-queens-n-queens-ii)   
 9. [Combinations](#combinations)   
-10.[ Subsets](#subsets)   
-11.[ Word Search](#word-search)   
+10.[Subsets](#subsets)   
+11.[Word Search](#word-search)   
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
