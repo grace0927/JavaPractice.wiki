@@ -6,6 +6,7 @@
 4. [Reverse Nodes in k-Group](#reverse-nodes-in-k-group)
 5. [Remove Duplicates from Sorted List II](#remove-duplicates-from-sorted-list-ii)
 6. [Remove Duplicates from Sorted List](#remove-duplicates-from-sorted-list)
+7. [Reverse Linked List II](#reverse-linked-list-ii)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -174,7 +175,7 @@ public ListNode deleteDuplicates(ListNode head) {
 }
 ```
 
-#Remove Duplicates from Sorted List   
+##Remove Duplicates from Sorted List   
 Q: Given a sorted linked list, delete all duplicates such that each element appear only once. For example, Given 1->1->2, return 1->2. Given 1->1->2->3->3, return 1->2->3.   
 ```
 public ListNode deleteDuplicates(ListNode head) {
@@ -187,5 +188,41 @@ public ListNode deleteDuplicates(ListNode head) {
         }
     }
     return head;
+}
+```
+
+##Reverse Linked List II
+Q: Reverse a linked list from position m to n. Do it in-place and in one-pass.   
+For example:   
+Given 1->2->3->4->5->NULL, m = 2 and n = 4,   
+return 1->4->3->2->5->NULL.   
+Note:   
+Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.   
+```
+public ListNode reverseBetween(ListNode head, int m, int n) {
+    ListNode dummy = new ListNode(0);
+    dummy.next = head;
+    ListNode pnt = dummy;
+    while(pnt!=null && m>1) {
+        pnt = pnt.next;
+        m--;
+        n--;
+    }
+    ListNode pos=pnt, prev=null;
+    pnt = pnt.next;
+    while(pnt!=null && n>1) {
+        ListNode tmp = pnt.next;
+        pnt.next = prev;
+        prev = pnt;
+        pnt = tmp;
+        n--;
+    }
+    if(pos.next!=null) {
+        pos.next.next = pnt.next;
+        pnt.next = (prev!=null)?prev:pnt.next;
+        pos.next = pnt;
+    }
+    
+    return dummy.next;
 }
 ```

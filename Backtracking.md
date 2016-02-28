@@ -13,6 +13,7 @@
 11. [Word Search](#word-search)   
 12. [Gray Code](#gray-code)
 13. [Subsets II](#subsets-ii)
+14. [Restore IP Addresses](#restore-ip-address)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -489,6 +490,36 @@ private void helper(List<List<Integer>> lists, LinkedList<Integer> list, int[] n
         lists.add(new LinkedList<Integer>(list));
         helper(lists, list, nums, i+1);
         list.removeLast();
+    }
+}
+```
+
+## Restore IP Addresses
+Q: Given a string containing only digits, restore it by returning all possible valid IP address combinations.   
+```
+public List<String> restoreIpAddresses(String s) {
+    List<String> list = new ArrayList<>();
+    StringBuilder sb = new StringBuilder(s);
+    helper(list, sb, 0, 0);
+    return list;
+}
+
+private void helper(List<String> list, StringBuilder sb, int start, int cnt) {
+    if(cnt==3) {
+        if(start>=sb.length()-3 && start<sb.length() 
+            && Integer.parseInt(sb.substring(start))<256
+            && !(start!=sb.length()-1 && sb.charAt(start)=='0')) {
+            list.add(sb.toString());
+        }
+        return ;
+    }
+    for(int i=start+1; i<sb.length() && Integer.parseInt(sb.substring(start, i))<256; i++) {
+        if(i>start+1 && sb.charAt(start)=='0') {
+            break;
+        }
+        sb.insert(i, '.');
+        helper(list, sb, i+1, cnt+1);
+        sb.deleteCharAt(i);
     }
 }
 ```
