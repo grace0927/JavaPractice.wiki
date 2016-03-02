@@ -4,6 +4,7 @@
 2. [Longest Substring Without Repeating Characters](#longest-substring-without-repeating-characters)
 3. [Valid Sudoku](#valid-sudoku)
 4. [Group Anagrams](#group-anagrams)
+5. [Substring with Concatenation of All Words](#substring-with-concatenation-of-all-words)
 
 
 ##Two Sum
@@ -130,5 +131,66 @@ public List<List<String>> groupAnagrams(String[] strs) {
         lists.add(map.get(s));
     }
     return lists;
+}
+```
+
+##Substring with Concatenation of All Words
+Q: You are given a string, s, and a list of words, words, that are all of the same length. Find all starting indices of substring(s) in s that is a concatenation of each word in words exactly once and without any intervening characters.   
+```
+public List<Integer> findSubstring(String s, String[] words) {
+    List<Integer> list = new ArrayList<>();
+    if(words.length==0) {
+        return list;
+    }
+    int len = words[0].length();
+    if(len>s.length()) {
+        return list;
+    }
+    
+    HashMap<String, Integer> set = new HashMap<>();
+    for(int i=0; i<words.length; i++) {
+        int cnt = (set.containsKey(words[i]))?set.get(words[i])+1:1;
+        set.put(words[i], cnt);
+    }
+    HashMap<String, Integer> map = new HashMap<>();
+    for(int i=0; i<len; i++) {
+        int start = i;
+        int pnt = start;
+        int cnt = 0;
+        while(pnt<=s.length()-len) {
+            String cur = s.substring(pnt, pnt+len);
+            if(set.containsKey(cur)) {
+                int c = (map.containsKey(cur))?map.get(cur)+1:1;
+                map.put(cur, c);
+                if(set.get(cur)>=map.get(cur)) {
+                    cnt++;
+                    if(cnt==words.length) {
+                        list.add(start);
+                        String tmp = s.substring(start, start+len);
+                        map.put(tmp, map.get(tmp)-1);
+                        start += len;
+                        cnt--;
+                    }
+                } else {
+                    // duplicate
+                    while(set.get(cur)<map.get(cur)) {
+                        String tmp = s.substring(start, start+len);
+                        map.put(tmp, map.get(tmp)-1);
+                        start += len;
+                        cnt--;
+                    }
+                    cnt++;
+                }
+            } else {
+                map.clear();
+                cnt = 0;
+                start = pnt+len;
+            }
+            pnt += len;
+        }
+        map.clear();
+    }
+    
+    return list;
 }
 ```
