@@ -3,6 +3,7 @@
 1. [Binary Tree Level Order Traversal](#binary-tree-level-order-traversal)
 2. [Binary Tree Zigzag Level Order Traversal](#binary-tree-zigzag-level-order-traversal)
 3. [Maximum Depth of Binary Tree](#maximum-depth-of-binary-tree)
+4. [Binary Tree Level Order Traversal II](#binary-tree-level-order-traversal-ii)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -112,6 +113,35 @@ public int maxDepth(TreeNode root) {
 }
 ```
 
-
+## Binary Tree Level Order Traversal II
+Q: Given a binary tree, return the bottom-up level order traversal of its nodes' values. (ie, from left to right, level by level from leaf to root).   
+```
+public List<List<Integer>> levelOrderBottom(TreeNode root) {
+    List<List<Integer>> lists = new ArrayList<>();
+    if(root==null) {
+        return lists;
+    }
+    
+    LinkedList<TreeNode> queue = new LinkedList<>();
+    queue.add(root);
+    while(!queue.isEmpty()) {
+        List<Integer> list = new ArrayList<>();
+        LinkedList<TreeNode> tmp = new LinkedList<>();
+        for(TreeNode node:queue) {
+            list.add(node.val);
+            if(node.left!=null) {
+                tmp.add(node.left);
+            }
+            if(node.right!=null) {
+                tmp.add(node.right);
+            }
+        }
+        lists.add(0, list);
+        queue = tmp;
+    }
+    
+    return lists;
+}
+```
 
 

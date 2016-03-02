@@ -4,6 +4,10 @@
 2. [Validate Binary Search Tree](#validate-binary-search-tree)
 3. [Symmetric Tree](#symmetric-tree)
 4. [Construct Binary Tree from Preorder and Inorder Traversal](#construct-binary-tree-from-preorder-and-inorder-traversal)
+5. [Construct Binary Tree from Inorder and Postorder Traversal](#construct-binary-tree-from-inorder-and-postorder-traversal)
+6. [Convert Sorted Array to Binary Search Tree](#convert-sorted-array-to-binary-search-tree)
+7. [Balanced Binary Tree](#balanced-binary-tree)
+8. [Convert Sorted List to Binary Search Tree](#convert-sorted-list-to-binary-search-tree)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -190,4 +194,116 @@ private TreeNode helper(int pnt, int is, int ie, int[] preorder, HashMap<Integer
     return root;
 }
 ```
+
+
+##Construct Binary Tree from Inorder and Postorder Traversal
+Q: Given inorder and postorder traversal of a tree, construct the binary tree. Note: You may assume that duplicates do not exist in the tree.   
+```
+// recursive
+public TreeNode buildTree(int[] inorder, int[] postorder) {
+    if(inorder.length==0) {
+        return null;
+    }
+    
+    HashMap<Integer, Integer> map = new HashMap<>();
+    for(int i=0; i<inorder.length; i++) {
+        map.put(inorder[i], i);
+    }
+    
+    return helper(postorder, 0, postorder.length-1, 0, inorder.length-1, map);
+}
+
+private TreeNode helper(int[] postorder, int ps, int pe, int is, int ie, HashMap<Integer, Integer> map) {
+    if(ps>pe || is>ie) {
+        return null;
+    }
+    
+    TreeNode root = new TreeNode(postorder[pe]);
+    int idx = map.get(postorder[pe]);
+    root.left = helper(postorder, ps, ps+idx-is-1, is, idx-1, map);
+    root.right = helper(postorder, ps+idx-is, pe-1, idx+1, ie, map);
+    
+    return root;
+}
+```
+
+## Convert Sorted Array to Binary Search Tree
+Q: Given an array where elements are sorted in ascending order, convert it to a height balanced BST.   
+```
+public TreeNode sortedArrayToBST(int[] nums) {
+    return helper(nums, 0, nums.length);
+}
+
+private TreeNode helper(int[] nums, int s, int e) {
+    if(s>=e) {
+        return null;
+    }
+    
+    int mid = s+(e-s)/2;
+    TreeNode root = new TreeNode(nums[mid]);
+    root.left = helper(nums, s, mid);
+    root.right = helper(nums, mid+1, e);
+    
+    return root;
+}
+```
+
+##Balanced Binary Tree
+Q: Given a binary tree, determine if it is height-balanced. For this problem, a height-balanced binary tree is defined as a binary tree in which the depth of the two subtrees of every node never differ by more than 1.
+```
+public boolean isBalanced(TreeNode root) {
+    return helper(root, new HashMap<TreeNode, Integer>());
+}
+
+private boolean helper(TreeNode node, HashMap<TreeNode, Integer> map) {
+    if(node==null) {
+        map.put(node, 0);
+        return true;
+    }
+    
+    boolean left = helper(node.left, map);
+    boolean right = helper(node.right, map);
+    
+    map.put(node, Math.max(map.get(node.left), map.get(node.right))+1);
+    
+    return left && right && (Math.abs(map.get(node.left)-map.get(node.right))<2);
+}
+```
+
+##Convert Sorted List to Binary Search Tree
+Q: Given a singly linked list where elements are sorted in ascending order, convert it to a height balanced BST.   
+```
+public TreeNode sortedListToBST(ListNode head) {
+    int cnt = 0;
+    ListNode pnt = head;
+    while(pnt!=null) {
+        pnt = pnt.next;
+        cnt++;
+    }
+    return helper(head, cnt);
+}
+
+private TreeNode helper(ListNode head, int cnt) {
+    if(head==null || cnt<=0) {
+        return null;
+    }
+    
+    int mid = cnt/2;
+    ListNode pnt = head;
+    while(mid>0) {
+        pnt = pnt.next;
+        mid--;
+    }
+    ListNode right = pnt.next;
+    pnt.next = null;
+    TreeNode root = new TreeNode(pnt.val);
+    root.left = helper(head, cnt/2);
+    root.right = helper(right, cnt-cnt/2-1);
+    
+    return root;
+}
+```
+
+
+
 
