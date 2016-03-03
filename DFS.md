@@ -12,6 +12,7 @@
 10. [Path Sum](#path-sum)
 11. [Path Sum II](#path-sum-ii)
 12. [Flatten Binary Tree to Linked List](#flatten-binary-tree-to-linked-list)
+13. [Recover Binary Search Tree](#recover-binary-search-tree)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -388,7 +389,44 @@ public void flatten(TreeNode root) {
 }
 ```
 
+## Recover Binary Search Tree
+Q: Two elements of a binary search tree (BST) are swapped by mistake. Recover the tree without changing its structure. Note: A solution using O(n) space is pretty straight forward. Could you devise a constant space solution?   
+```
+// inorder traversal
+public void recoverTree(TreeNode root) {
+    ArrayList<TreeNode> list = new ArrayList<>();
+    traverse(root, list);
+    TreeNode a=null, b=null;
+    for(int i=0; i<list.size()-1; i++) {
+        if(a==null && list.get(i).val>list.get(i+1).val) {
+            a = list.get(i);
+        }
+        if(a!=null && list.get(i).val>list.get(i+1).val) {
+            b = list.get(i+1);
+        }
+    }
+    swap(a,b);
+}
 
+private void traverse(TreeNode root, ArrayList<TreeNode> list) {
+    if(root.left!=null) {
+        traverse(root.left, list);
+    }
+    list.add(root);
+    if(root.right!=null) {
+        traverse(root.right, list);
+    }
+}
+
+private void swap(TreeNode a, TreeNode b) {
+    int tmp = a.val;
+    a.val = b.val;
+    b.val = tmp;
+}
+
+// morris traversal
+// ref: https://leetcode.com/discuss/26310/detail-explain-about-morris-traversal-finds-incorrect-pointer
+```
 
 
 

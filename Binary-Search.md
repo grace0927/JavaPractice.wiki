@@ -7,6 +7,7 @@
 5. [Pow(x, n)](#powx-n)
 6. [Sqrt(x)](#sqrtx)
 7. [Search a 2D Matrix](#search-a-2d-matrix)
+8. [Search in Rotated Sorted Array II](#search-in-rotated-sorted-array-ii)
 
 ##Divide Two Integers   
 Q: Divide two integers without using multiplication, division and mod operator. If it is overflow, return MAX_INT.   
@@ -262,5 +263,54 @@ private int search(int[] arr, int target) {
         }
     }
     return start;
+}
+```
+
+## Search in Rotated Sorted Array II
+Q: Follow up for "Search in Rotated Sorted Array": What if duplicates are allowed? Would this affect the run-time complexity? How and why? Write a function to determine if a given target is in the array.   
+```
+public boolean search(int[] nums, int target) {
+    return helper(nums, target, 0, nums.length-1);
+}
+
+private boolean helper(int[] nums, int target, int start, int end) {
+    if(nums[start]<nums[end]) {
+        return binarySearch(nums, target, start, end);
+    }
+    
+    while(start<end-1 && nums[start]>=nums[end]) {
+        int pivot = start + (end-start)/2;
+        if(nums[pivot]>nums[end]) {
+            start = pivot;
+        } else if(nums[pivot]<nums[end]) {
+            end = pivot;
+        } else {
+            return helper(nums, target, start, pivot) || helper(nums, target, pivot+1, end);
+        }
+    }
+    
+    return binarySearch(nums, target, 0, start) || binarySearch(nums, target, end, nums.length-1);
+}
+
+private boolean binarySearch(int[] nums, int target, int start, int end) {
+    if(nums[start]>target||nums[end]<target) {
+        return false;
+    }
+    if(nums[start]==target) {
+        return true;
+    } else if(nums[end]==target) {
+        return true;
+    }
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(nums[mid]==target) {
+            return true;
+        } else if(nums[mid]>target) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    return false;
 }
 ```
