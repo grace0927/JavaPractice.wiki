@@ -8,6 +8,10 @@
 6. [Convert Sorted Array to Binary Search Tree](#convert-sorted-array-to-binary-search-tree)
 7. [Balanced Binary Tree](#balanced-binary-tree)
 8. [Convert Sorted List to Binary Search Tree](#convert-sorted-list-to-binary-search-tree)
+9. [Minimum Depth of Binary Tree](#minimum-depth-of-binary-tree)
+10. [Path Sum](#path-sum)
+11. [Path Sum II](#path-sum-ii)
+12. [Flatten Binary Tree to Linked List](#flatten-binary-tree-to-linked-list)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -303,6 +307,90 @@ private TreeNode helper(ListNode head, int cnt) {
     return root;
 }
 ```
+
+## Minimum Depth of Binary Tree
+Q: Given a binary tree, find its minimum depth. The minimum depth is the number of nodes along the shortest path from the root node down to the nearest leaf node.   
+```
+public int minDepth(TreeNode root) {
+    if(root==null) {
+        return 0;
+    } else if(root.left==null && root.right==null) {
+        return 1;
+    }
+    
+    int left=(root.left==null)?Integer.MAX_VALUE:minDepth(root.left);
+    int right=(root.right==null)?Integer.MAX_VALUE:minDepth(root.right);
+    
+    return Math.min(left, right)+1;
+}
+```
+
+##Path Sum
+Q: Given a binary tree and a sum, determine if the tree has a root-to-leaf path such that adding up all the values along the path equals the given sum.   
+```
+public boolean hasPathSum(TreeNode root, int sum) {
+    if((root!=null) && ((root.left==null && root.right==null && root.val==sum)
+        || (root.left!=null && hasPathSum(root.left, sum-root.val))
+        || (root.right!=null && hasPathSum(root.right, sum-root.val)))) {
+        return true;
+    }
+    return false;
+}
+```
+
+## Path Sum II
+Q: Given a binary tree and a sum, find all root-to-leaf paths where each path's sum equals the given sum.   
+```
+public List<List<Integer>> pathSum(TreeNode root, int sum) {
+    List<List<Integer>> lists = new ArrayList<>();
+    if(root==null) {
+        return lists;
+    }
+    helper(lists, new LinkedList<Integer>(), root, sum);
+    return lists;
+}
+
+private void helper(List<List<Integer>> lists, LinkedList<Integer> list, TreeNode root, int sum) {
+    list.add(root.val);
+    if(sum==root.val && root.left==null && root.right==null) {
+        lists.add(new LinkedList<Integer>(list));
+        list.pollLast();
+        return ;
+    }
+    
+    if(root.left!=null) {
+        helper(lists, list, root.left, sum-root.val);
+    }
+    if(root.right!=null) {
+        helper(lists, list, root.right, sum-root.val);
+    }
+    
+    list.pollLast();
+}
+```
+
+## Flatten Binary Tree to Linked List
+Q: Given a binary tree, flatten it to a linked list in-place.   
+```
+public void flatten(TreeNode root) {
+    if(root==null) {
+        return ;
+    }
+    flatten(root.right);
+    TreeNode tmp = root.right;
+    flatten(root.left);
+    root.right = root.left;
+    root.left = null;
+    while(root.right!=null) {
+        root = root.right;
+    }
+    root.right = tmp;
+}
+```
+
+
+
+
 
 
 
