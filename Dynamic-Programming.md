@@ -9,6 +9,7 @@
 7. [Unique Binary Search Trees](#unique-binary-search-trees)
 8. [Unique Binary Search Trees II](#unique-binary-search-trees-ii)
 9. [Decode Ways](#decode-ways)
+10. [Triangle](#triangle)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -242,3 +243,27 @@ public int numDecodings(String s) {
     return dp[0];
 }
 ```
+
+##Triangle
+Q: Given a triangle, find the minimum path sum from top to bottom. Each step you may move to adjacent numbers on the row below. Bonus point if you are able to do this using only O(n) extra space, where n is the total number of rows in the triangle.   
+```
+public int minimumTotal(List<List<Integer>> triangle) {
+    if(triangle.size()==0) {
+        return 0;
+    }
+    int[] dp = new int[triangle.size()];
+    for(int i=0; i<triangle.size(); i++) {
+        dp[i] = triangle.get(triangle.size()-1).get(i);
+    }
+    for(int i=triangle.size()-2; i>=0; i--) {
+        List<Integer> cur = triangle.get(i);
+        List<Integer> pre = triangle.get(i+1);
+        for(int j=0; j<cur.size(); j++) {
+            dp[j] = cur.get(j)+Math.min(dp[j], dp[j+1]);
+        }
+    }
+    return dp[0];
+}
+```
+
+

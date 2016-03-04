@@ -10,6 +10,8 @@
 8. [Maximum Subarray](#maximum-subarray)
 9. [Plus One](#plus-one)
 10. [Set Matrix Zeroes](#set-matrix-zeroes)
+11. [Pascal's Triangle](#pascals-triangle)
+12. [Pascal's Triangle II](#pascals-triangle-ii)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -374,3 +376,50 @@ public void setZeroes(int[][] matrix) {
     }
 }
 ```
+
+##Pascal's Triangle
+Q: Given numRows, generate the first numRows of Pascal's triangle.   
+```
+public List<List<Integer>> generate(int numRows) {
+    LinkedList<List<Integer>> lists = new LinkedList<>();
+    if(numRows>0) {
+        List<Integer> list = new ArrayList<>();
+        list.add(1);
+        lists.add(list);
+        for(int i=2; i<=numRows; i++) {
+            ArrayList<Integer> row = new ArrayList<>();
+            row.add(1);
+            for(int j=0; j<i-2; j++) {
+                row.add(lists.peekLast().get(j)+lists.peekLast().get(j+1));
+            }
+            row.add(1);
+            lists.add(row);
+        }
+    }
+    return lists;
+}
+```
+
+##Pascal's Triangle II
+Q: Given an index k, return the kth row of the Pascal's triangle. For example, given k = 3, Return [1,3,3,1]. Note: Could you optimize your algorithm to use only O(k) extra space?   
+```
+public List<Integer> getRow(int rowIndex) {
+    if(rowIndex<0) {
+        return null;
+    }
+    Integer[] res = new Integer[rowIndex+1];
+    res[0] = 1;
+    for(int i=1; i<=rowIndex; i++) {
+        res[i] = 0;
+        for(int j=i; j>0; j--) {
+            res[j] += res[j-1]; 
+        }
+    }
+    
+    return Arrays.asList(res);
+}
+```
+
+
+
+

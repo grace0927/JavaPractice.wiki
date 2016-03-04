@@ -13,6 +13,8 @@
 11. [Path Sum II](#path-sum-ii)
 12. [Flatten Binary Tree to Linked List](#flatten-binary-tree-to-linked-list)
 13. [Recover Binary Search Tree](#recover-binary-search-tree)
+14. [Populating Next Right Pointers in Each Node](#populating-next-right-pointers-in-each-node)
+15. [Populating Next Right Pointers in Each Node II](#polulating-next-right-pointers-in-each-node-ii)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -428,6 +430,84 @@ private void swap(TreeNode a, TreeNode b) {
 // ref: https://leetcode.com/discuss/26310/detail-explain-about-morris-traversal-finds-incorrect-pointer
 ```
 
+##Populating Next Right Pointers in Each Node
+Q: Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL. Initially, all next pointers are set to NULL. You may only use constant extra space.
+You may assume that it is a perfect binary tree (ie, all leaves are at the same level, and every parent has two children).   
+```
+public void connect(TreeLinkNode root) {
+    if(root!=null) {
+        LinkedList<TreeLinkNode> stack = new LinkedList<>();
+        stack.add(root);
+        while(!stack.isEmpty()) {
+            TreeLinkNode tmp = stack.pollLast();
+            if(tmp.left!=null) {
+                tmp.left.next = tmp.right;
+                stack.add(tmp.left);
+            }
+            if(tmp.right!=null) {
+                tmp.right.next = (tmp.next!=null)?tmp.next.left:null;
+                stack.add(tmp.right);
+            }
+        }
+    }
+}
+// o(1) space
+public void connect(TreeLinkNode root) {
+    while(root!=null && root.left!=null) {
+        root.left.next = root.right;
+        root.right.next = (root.next==null)?null:root.next.left;
+        connect(root.right);
+        root = root.left;
+    }
+}
+```
+
+## Populating Next Right Pointers in Each Node II
+Q: Follow up for problem "Populating Next Right Pointers in Each Node". What if the given tree could be any binary tree? Would your previous solution still work? Note: You may only use constant extra space.   
+```
+public void connect(TreeLinkNode root) {
+    while(root!=null) {
+        TreeLinkNode tmp = root;
+        TreeLinkNode first = null;
+        // connect next level & find first node
+        while(tmp!=null && tmp.left==null && tmp.right==null) {
+            tmp = tmp.next;
+        }
+        if(tmp!=null) {
+            first = (tmp.left==null)?tmp.right:tmp.left;
+        }
+        
+        TreeLinkNode pre = null;
+        while(tmp!=null) {
+            while(tmp!=null && tmp.left==null && tmp.right==null) {
+                tmp = tmp.next;
+            }
+            if(tmp!=null) {
+                if(tmp.left!=null) {
+                    if(pre==null) {
+                        pre = tmp.left;
+                    } else {
+                        pre.next = tmp.left;
+                        pre = pre.next;
+                    }
+                }
+                if(tmp.right!=null) {
+                    if(pre==null) {
+                        pre = tmp.right;
+                    } else {
+                        pre.next = tmp.right;
+                        pre = pre.next;
+                    }
+                }
+                
+                tmp = tmp.next;
+            }
+        }
+        
+        root = first;
+    }
+}
+```
 
 
 
