@@ -14,6 +14,7 @@
 12. [Remove Duplicates from Sorted Array II](#remove-duplicates-from-sorted-array-ii)
 13. [Partition List](#partition-list)
 14. [Merge Sorted Array](#merge-sorted-array)
+15. [Valid Palindrome](#valid-palindrome)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -434,3 +435,32 @@ public void merge(int[] nums1, int m, int[] nums2, int n) {
     }
 }
 ```
+
+## Valid Palindrome
+Q: Given a string, determine if it is a palindrome, considering only alphanumeric characters and ignoring cases. Have you consider that the string might be empty? This is a good question to ask during an interview.   
+```
+public boolean isPalindrome(String s) {
+    s = s.toLowerCase();
+    int head=0, end=s.length()-1;
+    while(head<end) {
+        while(head<end && !isValid(s.charAt(head))) {
+            head++;
+        }
+        while(head<end && !isValid(s.charAt(end))) {
+            end--;
+        }
+        if(s.charAt(head)!=s.charAt(end)) {
+            return false;
+        }
+        head++;
+        end--;
+    }
+    return true;
+}
+
+private boolean isValid(char a) {
+    return (a>='a' && a<='z') || (a>='0' && a<='9');
+}
+```
+
+
