@@ -4,6 +4,9 @@
 2. [Binary Tree Zigzag Level Order Traversal](#binary-tree-zigzag-level-order-traversal)
 3. [Maximum Depth of Binary Tree](#maximum-depth-of-binary-tree)
 4. [Binary Tree Level Order Traversal II](#binary-tree-level-order-traversal-ii)
+5. [Word Ladder](#word-ladder)
+6. [Sum Root to Leaf Numbers](#sum-root-to-leaf-numbers)
+7. [Surrounded Regions](#surrounded-regions)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -143,5 +146,120 @@ public List<List<Integer>> levelOrderBottom(TreeNode root) {
     return lists;
 }
 ```
+
+## Word Ladder
+Q: Given two words (beginWord and endWord), and a dictionary's word list, find the length of shortest transformation sequence from beginWord to endWord, such that: Only one letter can be changed at a time Each intermediate word must exist in the word list For example, Given: beginWord = "hit" endWord = "cog" wordList = ["hot","dot","dog","lot","log"] As one shortest transformation is "hit" -> "hot" -> "dot" -> "dog" -> "cog", return its length 5. Note: Return 0 if there is no such transformation sequence. All words have the same length. All words contain only lowercase alphabetic characters.   
+```
+public int ladderLength(String beginWord, String endWord, Set<String> wordList) {
+    StringBuilder sb = new StringBuilder(beginWord);
+    Set<String> set = new HashSet<>();
+    int level = 1;
+    
+    set.add(beginWord);
+    while(!set.isEmpty()) {
+        Set<String> tmp = new HashSet<>();
+        for(String cur:set) {
+            char[] arr = cur.toCharArray();
+            for(int i=0; i<arr.length; i++) {
+                char c = arr[i];
+                for(char a='a'; a<='z'; a++) {
+                    arr[i] = a;
+                    String str = new String(arr);
+                    if(str.equals(endWord)) {
+                        return (a==c)?level:level+1;
+                    }
+                    if(wordList.contains(str)) {
+                        tmp.add(str);
+                        wordList.remove(str);
+                    }
+                }
+                arr[i] = c;
+            }
+        }
+        level++;
+        set = tmp;
+    }
+    
+    return 0;
+}
+```
+
+## Sum Root to Leaf Numbers
+Q: Given a binary tree containing digits from 0-9 only, each root-to-leaf path could represent a number. An example is the root-to-leaf path 1->2->3 which represents the number 123.Find the total sum of all root-to-leaf numbers.   
+```
+public int sumNumbers(TreeNode root) {
+    LinkedList<TreeNode> queue = new LinkedList<>();
+    if(root!=null) {
+        queue.add(root);
+    }
+    int sum = 0;
+    while(!queue.isEmpty()) {
+        TreeNode pnt = queue.poll();
+        if(pnt.left!=null) {
+            pnt.left.val += pnt.val*10;
+            queue.add(pnt.left);
+        }
+        if(pnt.right!=null) {
+            pnt.right.val += pnt.val*10;
+            queue.add(pnt.right);
+        }
+        if(pnt.left==null && pnt.right==null) {
+            sum += pnt.val;
+        }
+    }
+    return sum;
+}
+```
+
+## Surrounded Regions
+Q: Given a 2D board containing 'X' and 'O', capture all regions surrounded by 'X'. A region is captured by flipping all 'O's into 'X's in that surrounded region.   
+```
+public void solve(char[][] board) {
+    if(board.length<=1 || board[0].length<=1) {
+        return ;
+    }
+    int row=board.length, col=board[0].length;
+    
+    LinkedList<Integer> queR = new LinkedList<>();
+    LinkedList<Integer> queC = new LinkedList<>();
+    
+    // find safe O and mark them
+    for(int i=0; i<col; i++) {
+        validate(board, 0, i, queR, queC);
+        validate(board, row-1, i, queR, queC);
+    }
+    for(int i=0; i<row; i++) {
+        validate(board, i, 0, queR, queC);
+        validate(board, i, col-1, queR, queC);
+    }
+    while(!queR.isEmpty()) {
+        int r=queR.poll(), c=queC.poll();
+        validate(board, r-1, c, queR, queC);
+        validate(board, r+1, c, queR, queC);
+        validate(board, r, c-1, queR, queC);
+        validate(board, r, c+1, queR, queC);
+    }
+    
+    // flip
+    for(int i=0; i<row; i++) {
+        for(int j=0; j<col; j++) {
+            if(board[i][j]!='X') {
+                board[i][j] = (board[i][j]=='|')?'O':'X';
+            }
+        }
+    }
+}
+
+private void validate(char[][] board, int r, int c, LinkedList<Integer> queR, LinkedList<Integer> queC) {
+    if(r>=0 && r<board.length && c>=0 && c<board[0].length && board[r][c]=='O') {
+        board[r][c] = '|';
+        queR.add(r);
+        queC.add(c);
+    }
+}
+```
+
+
+
 
 
