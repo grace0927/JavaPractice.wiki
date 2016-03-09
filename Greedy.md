@@ -3,6 +3,8 @@
 1. [Jump Game](#jump-game)
 2. [Jump Game II](#jump-game-ii)
 3. [Best Time to Buy and Sell Stock II](#best-time-to-buy-and-sell-stock-ii)
+4. [Candy](#candy)
+5. [Gas Station](#gas-station)
 
 ##Jump Game   
 Q: Given an array of non-negative integers, you are initially positioned at the first index of the array. Each element in the array represents your maximum jump length at that position. Determine if you are able to reach the last index. For example:A = [2,3,1,1,4], return true.A = [3,2,1,0,4], return false.   
@@ -58,5 +60,57 @@ public int maxProfit(int[] prices) {
     return profit;
 }
 ```
+
+##Candy
+Q: There are N children standing in a line. Each child is assigned a rating value. You are giving candies to these children subjected to the following requirements: Each child must have at least one candy. Children with a higher rating get more candies than their neighbors. What is the minimum candies you must give?   
+```
+public int candy(int[] ratings) {
+    int n=ratings.length, candy=ratings.length;
+    if(n<2) {
+        return n;
+    }
+    int[] arr = new int[n];
+    
+    for(int i=1; i<n; i++) {
+        if(ratings[i]>ratings[i-1]) {
+            arr[i] = arr[i-1]+1;
+        }
+    }
+    for(int i=n-2; i>=0; i--) {
+        if(ratings[i]>ratings[i+1] && arr[i]<=arr[i+1]) {
+            arr[i] = arr[i+1]+1;
+        }
+    }
+    for(int i=0; i<n; i++) {
+        candy += arr[i];
+    }
+    
+    return candy;
+}
+```
+
+## Gas Station
+Q: There are N gas stations along a circular route, where the amount of gas at station i is gas[i]. You have a car with an unlimited gas tank and it costs cost[i] of gas to travel from station i to its next station (i+1). You begin the journey with an empty tank at one of the gas stations. Return the starting gas station's index if you can travel around the circuit once, otherwise return -1. Note: The solution is guaranteed to be unique.   
+```
+public int canCompleteCircuit(int[] gas, int[] cost) {
+    int pnt=0, start=0, tank=0;
+    while(start<gas.length) {
+        tank += gas[pnt]-cost[pnt];
+        if(tank<0) {
+            if(start == pnt+1) {
+                return -1;
+            }
+            start = pnt+1;
+            tank = 0;
+        } else if(start==((pnt+1)%gas.length)) {
+            return start;
+        }
+        pnt = (pnt+1)%gas.length;
+    }
+    return -1;
+}
+```
+
+
 
 

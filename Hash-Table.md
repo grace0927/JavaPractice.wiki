@@ -5,6 +5,7 @@
 3. [Valid Sudoku](#valid-sudoku)
 4. [Group Anagrams](#group-anagrams)
 5. [Substring with Concatenation of All Words](#substring-with-concatenation-of-all-words)
+6. [Copy List with Random Pointer](#copy-list-with-random-pointer)
 
 
 ##Two Sum
@@ -194,3 +195,35 @@ public List<Integer> findSubstring(String s, String[] words) {
     return list;
 }
 ```
+
+##Copy List with Random Pointer
+Q: A linked list is given such that each node contains an additional random pointer which could point to any node in the list or null. Return a deep copy of the list.   
+```
+public RandomListNode copyRandomList(RandomListNode head) {
+    HashMap<RandomListNode, RandomListNode> map = new HashMap<>();
+    
+    RandomListNode pnt = head;
+    while(pnt!=null) {
+        if(!map.containsKey(pnt)) {
+            RandomListNode cur = new RandomListNode(pnt.label);
+            map.put(pnt, cur);
+        }
+        if(pnt.next!=null && !map.containsKey(pnt.next)) {
+            RandomListNode next = new RandomListNode(pnt.next.label);
+            map.put(pnt.next, next);
+        }
+        if(pnt.random!=null && !map.containsKey(pnt.random)) {
+            RandomListNode random = new RandomListNode(pnt.random.label);
+            map.put(pnt.random, random);
+        }
+        map.get(pnt).random = (pnt.random==null)?null:map.get(pnt.random);
+        map.get(pnt).next = (pnt.next==null)?null:map.get(pnt.next);
+        pnt = pnt.next;
+    }
+    
+    return map.get(head);
+}
+```
+
+
+

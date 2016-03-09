@@ -11,6 +11,7 @@
 9. [Decode Ways](#decode-ways)
 10. [Triangle](#triangle)
 11. [Best Time to Buy and Sell Stock](#best-time-to-buy-and-sell-stock)
+12. [Word Break](#word-break)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -282,3 +283,28 @@ public int maxProfit(int[] prices) {
     return profit;
 }
 ```
+
+##Word Break
+Q: Given a string s and a dictionary of words dict, determine if s can be segmented into a space-separated sequence of one or more dictionary words.   
+```
+public boolean wordBreak(String s, Set<String> wordDict) {
+    HashSet<Integer> set = new HashSet<>();
+    for(int i=1; i<=s.length(); i++) {
+        if(wordDict.contains(s.substring(0, i))) {
+            set.add(i);
+            continue;
+        }
+        for(int j:set) {
+            if(wordDict.contains(s.substring(j, i))) {
+                set.add(i);
+                break;
+            }
+        }
+    }
+    
+    return set.contains(s.length());
+}
+```
+
+
+

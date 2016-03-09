@@ -7,6 +7,7 @@
 5. [Word Ladder](#word-ladder)
 6. [Sum Root to Leaf Numbers](#sum-root-to-leaf-numbers)
 7. [Surrounded Regions](#surrounded-regions)
+8. [Clone Graph](#clone-graph)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -256,6 +257,39 @@ private void validate(char[][] board, int r, int c, LinkedList<Integer> queR, Li
         queR.add(r);
         queC.add(c);
     }
+}
+```
+
+## Clone Graph
+Q: Clone an undirected graph. Each node in the graph contains a label and a list of its neighbors. Nodes are labeled uniquely.   
+```
+public UndirectedGraphNode cloneGraph(UndirectedGraphNode node) {
+    if(node==null) {
+        return null;
+    }
+    
+    HashMap<Integer, UndirectedGraphNode> map = new HashMap<>();
+    LinkedList<UndirectedGraphNode> queue = new LinkedList<>();
+    queue.add(node);
+    
+    while(!queue.isEmpty()) {
+        UndirectedGraphNode head = queue.poll();
+        if(!map.containsKey(head.label)) {
+            map.put(head.label, new UndirectedGraphNode(head.label));
+        }
+        UndirectedGraphNode cur = map.get(head.label);
+        for(UndirectedGraphNode neighbor:head.neighbors) {
+            int label = neighbor.label;
+            if(!map.containsKey(label)) {
+                map.put(label, new UndirectedGraphNode(label));
+                queue.add(neighbor);
+            }
+            UndirectedGraphNode tmp = map.get(label);
+            cur.neighbors.add(tmp);
+        }
+    }
+    
+    return map.get(node.label);
 }
 ```
 
