@@ -14,6 +14,7 @@
 12. [Gray Code](#gray-code)
 13. [Subsets II](#subsets-ii)
 14. [Restore IP Addresses](#restore-ip-address)
+15. [Palindrome Partitioning](#palindrome-partitioning)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -523,3 +524,40 @@ private void helper(List<String> list, StringBuilder sb, int start, int cnt) {
     }
 }
 ```
+
+##Palindrome Partitioning
+Q: Given a string s, partition s such that every substring of the partition is a palindrome. Return all possible palindrome partitioning of s.   
+```
+public List<List<String>> partition(String s) {
+    List<List<String>> lists = new ArrayList<>();
+    List<String> list = new ArrayList<>();
+    helper(lists, list, s, 0);
+    return lists;
+}
+
+private void helper(List<List<String>> lists, List<String> list, String s, int start) {
+    if(start==s.length()) {
+        lists.add(new ArrayList<>(list));
+    }
+    for(int i=start+1; i<=s.length(); i++) {
+        String tmp = s.substring(start, i);
+        if(isPalindrome(tmp)) {
+            list.add(tmp);
+            helper(lists, list, s, i);
+            list.remove(list.size()-1);
+        }
+    }
+}
+
+private boolean isPalindrome(String s) {
+    for(int i=0; i<s.length()/2; i++) {
+        if(s.charAt(i)!=s.charAt(s.length()-1-i)) {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+
+

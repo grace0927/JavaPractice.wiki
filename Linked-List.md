@@ -7,6 +7,7 @@
 5. [Remove Duplicates from Sorted List II](#remove-duplicates-from-sorted-list-ii)
 6. [Remove Duplicates from Sorted List](#remove-duplicates-from-sorted-list)
 7. [Reverse Linked List II](#reverse-linked-list-ii)
+8. [Reorder List](#reorder-list)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -226,3 +227,44 @@ public ListNode reverseBetween(ListNode head, int m, int n) {
     return dummy.next;
 }
 ```
+
+##Reorder List
+Q: Given a singly linked list L: L0→L1→…→Ln-1→Ln, reorder it to: L0→Ln→L1→Ln-1→L2→Ln-2→… You must do this in-place without altering the nodes' values.   
+```
+public void reorderList(ListNode head) {
+    if(head==null || head.next==null) {
+        return ;
+    }
+    ListNode fast=head, slow=head, pre=slow;
+    // find middle node
+    while(fast!=null && fast.next!=null) {
+        fast = fast.next.next;
+        pre = slow;
+        slow = slow.next;
+    }
+    
+    // reverse second part
+    pre.next = null;
+    pre = null;
+    while(slow!=null) {
+        fast = slow.next;
+        slow.next = pre;
+        pre = slow;
+        slow = fast;
+    }
+    
+    // reconstruct list
+    fast = head;
+    while(fast!=null && pre!=null) {
+        slow = fast.next;
+        fast.next = pre;
+        fast = slow;
+        slow = pre.next;
+        pre.next = (fast!=null)?fast:slow;
+        pre = slow;
+    }
+}
+```
+
+
+

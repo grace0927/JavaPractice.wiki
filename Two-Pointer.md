@@ -15,6 +15,8 @@
 13. [Partition List](#partition-list)
 14. [Merge Sorted Array](#merge-sorted-array)
 15. [Valid Palindrome](#valid-palindrome)
+16. [Linked List Cycle](#linked-list-cycle)
+17. [Linked List Cycle II](#linked-list-cycle-ii)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -462,5 +464,44 @@ private boolean isValid(char a) {
     return (a>='a' && a<='z') || (a>='0' && a<='9');
 }
 ```
+
+## Linked List Cycle
+Q: Given a linked list, determine if it has a cycle in it.   
+```
+public boolean hasCycle(ListNode head) {
+    ListNode fast=head, slow=head;
+    while(fast!=null && fast.next!=null) {
+        fast = fast.next.next;
+        slow = slow.next;
+        if(slow==fast) {
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+## Linked List Cycle II
+Q: Given a linked list, return the node where the cycle begins. If there is no cycle, return null.   
+```
+public ListNode detectCycle(ListNode head) {
+    ListNode fast=head, slow=head;
+    while(fast!=null && fast.next!=null) {
+        fast = fast.next.next;
+        slow = slow.next;
+        if(fast==slow) {
+            slow = head;
+            while(slow!=fast) {
+                slow = slow.next;
+                fast = fast.next;
+            }
+            return fast;
+        }
+    }
+    return null;
+}
+```
+
+
 
 
