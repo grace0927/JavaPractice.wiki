@@ -8,6 +8,8 @@
 6. [Remove Duplicates from Sorted List](#remove-duplicates-from-sorted-list)
 7. [Reverse Linked List II](#reverse-linked-list-ii)
 8. [Reorder List](#reorder-list)
+9. [Insertion Sort List](#insertion-sort-list)
+10. [Sort List](#sort-list)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -265,6 +267,80 @@ public void reorderList(ListNode head) {
     }
 }
 ```
+
+## Insertion Sort List
+Q: Sort a linked list using insertion sort.   
+```
+public ListNode insertionSortList(ListNode head) {
+    if(head==null) {
+        return null;
+    }
+    ListNode pnt=head.next;
+    head.next=null;
+    while(pnt!=null) {
+        ListNode tmp = pnt.next;
+        pnt.next = null;
+        if(pnt.val<head.val) {
+            pnt.next = head;
+            head = pnt;
+        } else {
+            ListNode tp=head, pre=tp;
+            while(tp!=null && pnt.val>=tp.val) {
+                pre = tp;
+                tp = tp.next;
+            }
+            pre.next = pnt;
+            pnt.next = tp;
+        }
+        pnt = tmp;
+    }
+    return head;
+}
+```
+
+## Sort List
+Q: Sort a linked list in O(n log n) time using constant space complexity.   
+```
+public ListNode sortList(ListNode head) {
+    if(head==null || head.next==null) {
+        return head;
+    }
+    ListNode fast=head,slow=head,pre=slow;
+    while(fast!=null && fast.next!=null) {
+        fast = fast.next.next;
+        pre = slow;
+        slow = slow.next;
+    }
+    pre.next = null;
+    pre = sortList(head);
+    slow = sortList(slow);
+    
+    // merge
+    if(pre.val>slow.val) {
+        head = slow;
+        slow = slow.next;
+    } else {
+        head = pre;
+        pre = pre.next;
+    }
+    fast = head;
+    while(pre!=null && slow!=null) {
+        if(pre.val>slow.val) {
+            fast.next = slow;
+            slow = slow.next;
+        } else {
+            fast.next = pre;
+            pre = pre.next;
+        }
+        fast = fast.next;
+    }
+    fast.next = (pre!=null)?pre:slow;
+    
+    return head;
+}
+```
+
+
 
 
 

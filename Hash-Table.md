@@ -6,6 +6,8 @@
 4. [Group Anagrams](#group-anagrams)
 5. [Substring with Concatenation of All Words](#substring-with-concatenation-of-all-words)
 6. [Copy List with Random Pointer](#copy-list-with-random-pointer)
+7. [LRU Cache](#lru-cache)
+8. [Max Points on a Line](#max-points-on-a-line)
 
 
 ##Two Sum
@@ -222,6 +224,80 @@ public RandomListNode copyRandomList(RandomListNode head) {
     }
     
     return map.get(head);
+}
+```
+
+## LRU Cache
+Q: Design and implement a data structure for Least Recently Used (LRU) cache. It should support the following operations: get and set. get(key) - Get the value (will always be positive) of the key if the key exists in the cache, otherwise return -1. set(key, value) - Set or insert the value if the key is not already present. When the cache reached its capacity, it should invalidate the least recently used item before inserting a new item.   
+```
+public class LRUCache {
+    private int capacity = 0;
+    private HashMap<Integer, Integer> map;
+    private ArrayList<Integer> key;
+    
+    public LRUCache(int capacity) {
+        this.capacity = capacity;
+        map = new HashMap<>();
+        key = new ArrayList<>();
+    }
+    
+    public int get(int key) {
+        if(map.containsKey(key)) {
+            this.key.remove(this.key.indexOf(key));
+            this.key.add(key);
+        }
+        return (map.containsKey(key))?map.get(key):-1;
+    }
+    
+    public void set(int key, int value) {
+        if(map.containsKey(key)) {
+            this.key.remove(this.key.indexOf(key));
+        } else {
+            if(this.key.size()==capacity) {
+                map.remove(this.key.get(0));
+                this.key.remove(0);
+            }
+        }
+        
+        map.put(key, value);
+        this.key.add(key);
+    }
+}
+```
+
+## Max Points on a Line
+Q: Given n points on a 2D plane, find the maximum number of points that lie on the same straight line.   
+```
+public int maxPoints(Point[] points) {
+    HashMap<String, Integer> map = new HashMap<>();
+    int max = 0;
+    for(int i=0; i<points.length; i++) {
+        int base=1, tmp=0;
+        for(int j=i+1; j<points.length; j++) {
+            if(equals(points[i], points[j])) {
+                base++;
+                continue;
+            }
+            String k = cal(points[i], points[j]);
+            int t = (map.containsKey(k))?map.get(k)+1:1;
+            map.put(k, t);
+            tmp = Math.max(tmp, t);
+        }
+        max = Math.max(max, tmp+base);
+        map.clear();
+    }
+    return max;
+}
+
+private String cal(Point a, Point b) {
+    if(a.y==b.y) {
+        return "0";
+    }
+    return (a.x!=b.x)?Double.toString((double)(a.y-b.y)/(a.x-b.x)):"Inf";
+}
+
+private boolean equals(Point a, Point b) {
+    return (a.x==b.x)&&(a.y==b.y);
 }
 ```
 
