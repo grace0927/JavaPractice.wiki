@@ -3,11 +3,8 @@
 1. [Valid Parentheses](#valid-parentheses)
 2. [Simplify Path](#simplify-path)
 3. [Largest Rectangle in Histogram](#largest-rectangle-in-histogram)
-<<<<<<< HEAD
 4. [Min Stack](#min-stack)
-=======
-4. [Evaluate Reverse Polish Notation](#evaluate-reverse-polish-notation)
->>>>>>> origin/master
+5. [Evaluate Reverse Polish Notation](#evaluate-reverse-polish-notation)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -86,7 +83,6 @@ public int largestRectangleArea(int[] heights) {
 }
 ```
 
-<<<<<<< HEAD
 ##Min Stack
 Q: Design a stack that supports push, pop, top, and retrieving the minimum element in constant time. push(x) -- Push element x onto stack. pop() -- Removes the element on top of the stack. top() -- Get the top element. getMin() -- Retrieve the minimum element in the stack.   
 ```
@@ -117,7 +113,7 @@ class MinStack {
     }
 }
 ```
-=======
+
 ##Evaluate Reverse Polish Notation
 Q: Evaluate the value of an arithmetic expression in Reverse Polish Notation.Valid operators are +, -, *, /. Each operand may be an integer or another expression.   
 ```
@@ -156,6 +152,3 @@ private String cal(String as, String bs, String op) {
     return Long.toString(c);
 }
 ```
-
-
->>>>>>> origin/master

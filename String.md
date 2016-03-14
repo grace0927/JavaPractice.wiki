@@ -9,6 +9,7 @@
 8. [Add Binary](#add-binary)
 9. [Text Justification](#text-justification)
 10. [Reverse Words in a String](#reverse-words-in-a-string)
+11. [Compare Version Numbers](#compare-version-numbers)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -397,5 +398,36 @@ public String reverseWords(String s) {
         sb.deleteCharAt(sb.length()-1);
     }
     return sb.toString();
+}
+```
+
+## Compare Version Numbers
+Q: Compare two version numbers version1 and version2. If version1 > version2 return 1, if version1 < version2 return -1, otherwise return 0. You may assume that the version strings are non-empty and contain only digits and the . character. The . character does not represent a decimal point and is used to separate number sequences.   
+```
+public int compareVersion(String version1, String version2) {
+    String[] token1 = version1.split("\\.");
+    String[] token2 = version2.split("\\.");
+    int i=0;
+    for(i=0; i<token1.length && i<token2.length; i++) {
+        int val1=Integer.parseInt(token1[i]), val2=Integer.parseInt(token2[i]);
+        if(val1<val2) {
+            return -1;
+        } else if(val1>val2) {
+            return 1;
+        }
+    }
+    while(i<token1.length) {
+        if(Integer.parseInt(token1[i])!=0) {
+            return 1;
+        }
+        i++;
+    }
+    while(i<token2.length) {
+        if(Integer.parseInt(token2[i])!=0) {
+            return -1;
+        }
+        i++;
+    }
+    return 0;
 }
 ```

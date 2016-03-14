@@ -10,6 +10,7 @@
 8. [Reorder List](#reorder-list)
 9. [Insertion Sort List](#insertion-sort-list)
 10. [Sort List](#sort-list)
+11. [Intersection of Two Linked Lists](#intersection-of-two-linked-lists)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -340,7 +341,30 @@ public ListNode sortList(ListNode head) {
 }
 ```
 
-
+## Intersection of Two Linked Lists
+Q: Write a program to find the node at which the intersection of two singly linked lists begins. If the two linked lists have no intersection at all, return null. The linked lists must retain their original structure after the function returns. You may assume there are no cycles anywhere in the entire linked structure. Your code should preferably run in O(n) time and use only O(1) memory.   
+```
+public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+    if(headA==null || headB==null) {
+        return null;
+    }
+    ListNode pa=headA, pb=headB;
+    
+    while(pa!=null || pb!=null) {
+        pa = (pa==null)?headB:pa;
+        pb = (pb==null)?headA:pb;
+        while(pa!=null && pb!=null) {
+            if(pa==pb) {
+                return pa;
+            }
+            pa = pa.next;
+            pb = pb.next;
+        }
+    }
+    
+    return null;
+}
+```
 
 
 
