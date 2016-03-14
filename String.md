@@ -8,6 +8,7 @@
 7. [Length of Last Word](#length-of-last-word)
 8. [Add Binary](#add-binary)
 9. [Text Justification](#text-justification)
+10. [Reverse Words in a String](#reverse-words-in-a-string)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -367,5 +368,34 @@ public List<String> fullJustify(String[] words, int maxWidth) {
     }
     
     return list;
+}
+```
+
+##Reverse Words in a String
+Q: Given an input string, reverse the string word by word.
+```
+public String reverseWords(String s) {
+    LinkedList<Character> stack = new LinkedList<>();
+    StringBuilder sb = new StringBuilder();
+    for(int i=s.length()-1; i>=0; i--) {
+        char tmp = s.charAt(i);
+        if(tmp==' ') {
+            if(!stack.isEmpty()) {
+                stack.add(0, tmp);
+            }
+            while(!stack.isEmpty()) {
+                sb.append(stack.pollLast());
+            }
+        } else {
+            stack.add(tmp);
+        }
+    }
+    while(!stack.isEmpty()) {
+        sb.append(stack.pollLast());
+    }
+    if(sb.length()>0 && sb.charAt(sb.length()-1)==' ') {
+        sb.deleteCharAt(sb.length()-1);
+    }
+    return sb.toString();
 }
 ```

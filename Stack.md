@@ -3,6 +3,7 @@
 1. [Valid Parentheses](#valid-parentheses)
 2. [Simplify Path](#simplify-path)
 3. [Largest Rectangle in Histogram](#largest-rectangle-in-histogram)
+4. [Min Stack](#min-stack)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -78,5 +79,36 @@ public int largestRectangleArea(int[] heights) {
         area = Math.max(area, h*w);
     }
     return area;
+}
+```
+
+##Min Stack
+Q: Design a stack that supports push, pop, top, and retrieving the minimum element in constant time. push(x) -- Push element x onto stack. pop() -- Removes the element on top of the stack. top() -- Get the top element. getMin() -- Retrieve the minimum element in the stack.   
+```
+class MinStack {
+    LinkedList<Integer> min = new LinkedList<>();
+    LinkedList<Integer> stack = new LinkedList<>();
+    
+    public void push(int x) {
+        stack.add(x);
+        if(min.isEmpty() || x<=min.peekLast()) {
+            min.add(x);
+        } else {
+            min.add(min.peekLast());
+        }
+    }
+
+    public void pop() {
+        stack.pollLast();
+        min.pollLast();
+    }
+
+    public int top() {
+        return stack.peekLast();
+    }
+
+    public int getMin() {
+        return min.peekLast();
+    }
 }
 ```

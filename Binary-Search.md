@@ -8,6 +8,8 @@
 6. [Sqrt(x)](#sqrtx)
 7. [Search a 2D Matrix](#search-a-2d-matrix)
 8. [Search in Rotated Sorted Array II](#search-in-rotated-sorted-array-ii)
+9. [Find Minimum in Rotated Sorted Array](#find-minimum-in-rotated-sorted-array)
+10. [Find Minimum in Rotated Sorted Array II](#find-minimum-in-rotated-sorted-array-ii)
 
 ##Divide Two Integers   
 Q: Divide two integers without using multiplication, division and mod operator. If it is overflow, return MAX_INT.   
@@ -314,3 +316,44 @@ private boolean binarySearch(int[] nums, int target, int start, int end) {
     return false;
 }
 ```
+
+##Find Minimum in Rotated Sorted Array
+Q: Suppose a sorted array is rotated at some pivot unknown to you beforehand. (i.e., 0 1 2 4 5 6 7 might become 4 5 6 7 0 1 2). Find the minimum element.   
+```
+public int findMin(int[] nums) {
+    int n=nums.length, start=0, end=nums.length-1;
+    while(start<end-1 && nums[start]>nums[end]) {
+        int mid = start+(end-start)/2;
+        if(nums[mid]>nums[end]) {
+            start = mid;
+        } else {
+            end = mid;
+        }
+    }
+    return (nums[start]<nums[end])?nums[start]:nums[end];
+}
+```
+
+##Find Minimum in Rotated Sorted Array II
+Q: Suppose a sorted array is rotated at some pivot unknown to you beforehand. (i.e., 0 1 2 4 5 6 7 might become 4 5 6 7 0 1 2). Find the minimum element. The array may contain duplicates.   
+```
+public int findMin(int[] nums) {
+    return helper(nums, 0, nums.length-1);
+}
+
+private int helper(int[] nums, int start, int end) {
+    int n=nums.length;
+    while(start<end-1 && nums[start]>=nums[end]) {
+        int mid = start+(end-start)/2;
+        if(nums[mid]>nums[end]) {
+            start = mid;
+        } else if(nums[mid]==nums[end]) {
+            return Math.min(helper(nums, start, mid), helper(nums, mid+1, end));
+        } else {
+            end = mid;
+        }
+    }
+    return (nums[start]<nums[end])?nums[start]:nums[end];
+}
+```
+
