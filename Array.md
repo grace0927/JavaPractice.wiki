@@ -12,6 +12,7 @@
 10. [Set Matrix Zeroes](#set-matrix-zeroes)
 11. [Pascal's Triangle](#pascals-triangle)
 12. [Pascal's Triangle II](#pascals-triangle-ii)
+13. [Majority Element](#majority-element)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -417,6 +418,17 @@ public List<Integer> getRow(int rowIndex) {
     }
     
     return Arrays.asList(res);
+}
+```
+
+## Majority Element
+Q: Given an array of size n, find the majority element. The majority element is the element that appears more than ⌊ n/2 ⌋ times. You may assume that the array is non-empty and the majority element always exist in the array. 
+ref for multiple solutions: https://leetcode.com/discuss/42929/6-suggested-solutions-in-c-with-explanations     
+```
+public int majorityElement(int[] nums) {
+    int n = nums.length;
+    Arrays.sort(nums);
+    return nums[n/2];
 }
 ```
 
