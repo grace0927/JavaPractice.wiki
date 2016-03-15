@@ -5,6 +5,7 @@
 3. [Integer to Roman](#integer-to-roman)
 4. [Roman to Integer](#roman-to-integer)
 5. [Permutation Sequence](#permutation-sequence)
+6. [Excel Sheet Column Title](#excel-sheet-column-title)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -173,3 +174,18 @@ public String getPermutation(int n, int k) {
     return sb.toString();
 }
 ```
+
+##Excel Sheet Column Title
+Q: Given a positive integer, return its corresponding column title as appear in an Excel sheet.   
+```
+public String convertToTitle(int n) {
+    StringBuilder sb = new StringBuilder();
+    while(n>0) {
+        sb.insert(0, (char)('A'+(n-1)%26));
+        n = (n-1)/26;
+    }
+    return sb.toString();
+}
+```
+
+
