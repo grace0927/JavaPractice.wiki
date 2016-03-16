@@ -6,6 +6,7 @@
 4. [Roman to Integer](#roman-to-integer)
 5. [Permutation Sequence](#permutation-sequence)
 6. [Excel Sheet Column Title](#excel-sheet-column-title)
+7. [Excel Sheet Column Number](#excel-sheet-column-number)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -187,5 +188,19 @@ public String convertToTitle(int n) {
     return sb.toString();
 }
 ```
+
+##Excel Sheet Column Number
+Q: Given a column title as appear in an Excel sheet, return its corresponding column number.   
+```
+public int titleToNumber(String s) {
+    int base=1, res=0;
+    for(int i=s.length()-1; i>=0; i--) {
+        res += (s.charAt(i)-'A'+1)*base;
+        base *= 26;
+    }
+    return res;
+}
+```
+
 
 
