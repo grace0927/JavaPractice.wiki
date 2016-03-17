@@ -12,6 +12,7 @@
 10. [Triangle](#triangle)
 11. [Best Time to Buy and Sell Stock](#best-time-to-buy-and-sell-stock)
 12. [Word Break](#word-break)
+13. [House Robber](#house-robber)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -303,6 +304,23 @@ public boolean wordBreak(String s, Set<String> wordDict) {
     }
     
     return set.contains(s.length());
+}
+```
+
+##House Robber
+Q: You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed, the only constraint stopping you from robbing each of them is that adjacent houses have security system connected and it will automatically contact the police if two adjacent houses were broken into on the same night. Given a list of non-negative integers representing the amount of money of each house, determine the maximum amount of money you can rob tonight without alerting the police.   
+```
+public int rob(int[] nums) {
+    if(nums.length<2) {
+        return (nums.length==0)?0:nums[0];
+    }
+    int a=nums[0], b=Math.max(nums[1], nums[0]);
+    for(int i=2; i<nums.length; i++) {
+        int c = Math.max(a+nums[i], b);
+        a = b;
+        b = c;
+    }
+    return Math.max(a, b);
 }
 ```
 

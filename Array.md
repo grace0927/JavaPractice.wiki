@@ -13,6 +13,7 @@
 11. [Pascal's Triangle](#pascals-triangle)
 12. [Pascal's Triangle II](#pascals-triangle-ii)
 13. [Majority Element](#majority-element)
+14. [Rotate Array](#rotate-array)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -431,6 +432,40 @@ public int majorityElement(int[] nums) {
     return nums[n/2];
 }
 ```
+
+##Rotate Array
+Q: Rotate an array of n elements to the right by k steps.   
+```
+// rotate one by one
+public void rotate(int[] nums, int k) {
+    k %= nums.length;
+    int[] res = new int[k];
+    for(int i=0; i<k; i++) {
+        int n=nums[i], step=k;
+        while(i+step<nums.length) {
+            int tmp = nums[i+step];
+            nums[i+step] = n;
+            n = tmp;
+            step += k;
+        }
+        res[(i+step)%nums.length] = n;
+    }
+    for(int i=0; i<k; i++) {
+        nums[i] = res[i];
+    }
+}
+public void rotate(int[] nums, int k) {
+    k %= nums.length;
+    int[] res = new int[nums.length];
+    for(int i=0; i<nums.length; i++) {
+        res[(i+k)%nums.length] = nums[i];
+    }
+    for(int i=0; i<nums.length; i++) {
+        nums[i] = res[i];
+    }
+}
+```
+
 
 
 

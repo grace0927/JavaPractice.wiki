@@ -2,6 +2,8 @@
 
 1. [Single Number](#single-number)
 2. [Single Number II](#single-number-ii)
+3. [Reverse Bits](#reverse-bits)
+4. [Number of 1 Bits](#number-of-1-bits)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -34,3 +36,37 @@ public int singleNumber(int[] nums) {
     return res;
 }
 ```
+
+##Reverse Bits
+Q: Reverse bits of a given 32 bits unsigned integer. If this function is called many times, how would you optimize it?(use hash map)   
+```
+// you need treat n as an unsigned value
+public int reverseBits(int n) {
+    int res=0;
+    for(int i=0; i<32; i++) {
+        res += (1&n);
+        n >>>= 1;
+        if(i<31) {
+            res <<= 1;
+        }
+    }
+    return res;
+}
+```
+
+## Number of 1 Bits
+Q: Write a function that takes an unsigned integer and returns the number of ’1' bits it has (also known as the Hamming weight).   
+```
+// you need to treat n as an unsigned value
+public int hammingWeight(int n) {
+    int cnt=0;
+    for(int i=0; i<32; i++) {
+        cnt += ((n&1)==1)?1:0;
+        n >>>= 1;
+    }
+    return cnt;
+}
+```
+
+
+
