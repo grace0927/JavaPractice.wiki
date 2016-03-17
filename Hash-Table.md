@@ -8,6 +8,7 @@
 6. [Copy List with Random Pointer](#copy-list-with-random-pointer)
 7. [LRU Cache](#lru-cache)
 8. [Max Points on a Line](#max-points-on-a-line)
+9. [Fraction to Recurring Decimal](#fraction-to-recurring-decimal)
 
 
 ##Two Sum
@@ -301,5 +302,34 @@ private boolean equals(Point a, Point b) {
 }
 ```
 
-
+## Fraction to Recurring Decimal
+Q: Given two integers representing the numerator and denominator of a fraction, return the fraction in string format. If the fractional part is repeating, enclose the repeating part in parentheses.   
+```
+public String fractionToDecimal(int numerator, int denominator) {
+    StringBuilder sb = new StringBuilder();
+    if((numerator<0&&denominator>0) || (numerator>0&&denominator<0)) {
+        sb.append('-');
+    }
+    long num = Math.abs(numerator);
+    long den = Math.abs(denominator);
+    sb.append(Math.abs(num/den));
+    if(num%den == 0) {
+        return sb.toString();
+    }
+    sb.append('.');
+    HashMap<Long, Integer> map = new HashMap<>();
+    while(num%den!=0) {
+        num %= den;
+        num *= 10;
+        if(map.containsKey(num)) {
+            sb.insert(map.get(num).intValue()-1, '(');
+            sb.append(')');
+            return sb.toString();
+        }
+        sb.append(Math.abs(num/den));
+        map.put(num, sb.length());
+    }
+    return sb.toString();
+}
+```
 
