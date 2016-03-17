@@ -15,6 +15,7 @@
 13. [Recover Binary Search Tree](#recover-binary-search-tree)
 14. [Populating Next Right Pointers in Each Node](#populating-next-right-pointers-in-each-node)
 15. [Populating Next Right Pointers in Each Node II](#polulating-next-right-pointers-in-each-node-ii)
+16. [Number of Islands](#number-of-islands)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -508,6 +509,41 @@ public void connect(TreeLinkNode root) {
     }
 }
 ```
+
+## Number of Islands
+Q: Given a 2d grid map of '1's (land) and '0's (water), count the number of islands. An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.   
+```
+public int numIslands(char[][] grid) {
+    int res=0, m=grid.length;
+    if(m==0) {
+        return res;
+    }
+    int n = grid[0].length;
+    int[][] dp = new int[m][n];
+    for(int i=0; i<m; i++) {
+        for(int j=0; j<n; j++) {
+            if(grid[i][j]=='1') {
+                flip(grid, i, j);
+                res++;
+            }
+        }
+    }
+    return res;
+}
+
+private void flip(char[][] grid, int i, int j) {
+    grid[i][j] = '*';
+    for(int k=-1; k<2; k+=2) {
+        if(i+k>=0 && i+k<grid.length && grid[i+k][j]=='1') {
+            flip(grid, i+k, j);
+        }
+        if(j+k>=0 && j+k<grid[0].length && grid[i][j+k]=='1') {
+            flip(grid, i, j+k);
+        }
+    }
+}
+```
+
 
 
 
