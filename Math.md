@@ -7,6 +7,7 @@
 5. [Permutation Sequence](#permutation-sequence)
 6. [Excel Sheet Column Title](#excel-sheet-column-title)
 7. [Excel Sheet Column Number](#excel-sheet-column-number)
+8. [Factorial Trailing Zeroes](#factorial-trailing-zeros)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -202,5 +203,16 @@ public int titleToNumber(String s) {
 }
 ```
 
-
+##Factorial Trailing Zeroes
+Q: Given an integer n, return the number of trailing zeroes in n!. Note: Your solution should be in logarithmic time complexity.   
+```
+public int trailingZeroes(int n) {
+    long base=5, res=0;
+    while(n/base!=0) {
+        res += (n/base);
+        base *= 5;
+    }
+    return (int)res;
+}
+```
 
