@@ -5,6 +5,7 @@
 3. [Largest Rectangle in Histogram](#largest-rectangle-in-histogram)
 4. [Min Stack](#min-stack)
 5. [Evaluate Reverse Polish Notation](#evaluate-reverse-polish-notation)
+6. [Binary Search Tree Iterator](#binary-search-tree-iterator)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -152,3 +153,37 @@ private String cal(String as, String bs, String op) {
     return Long.toString(c);
 }
 ```
+
+##Binary Search Tree Iterator
+Q: Implement an iterator over a binary search tree (BST). Your iterator will be initialized with the root node of a BST. Calling next() will return the next smallest number in the BST. Note: next() and hasNext() should run in average O(1) time and uses O(h) memory, where h is the height of the tree.   
+```
+public class BSTIterator {
+    
+    private LinkedList<TreeNode> stack = new LinkedList<>();
+
+    public BSTIterator(TreeNode root) {
+        addNode(root);
+    }
+
+    /** @return whether we have a next smallest number */
+    public boolean hasNext() {
+        return !stack.isEmpty();
+    }
+
+    /** @return the next smallest number */
+    public int next() {
+        TreeNode node = stack.pollLast();
+        addNode(node.right);
+        return node.val;
+    }
+    
+    private void addNode(TreeNode root) {
+        while(root!=null) {
+            stack.add(root);
+            root = root.left;
+        }
+    }
+}
+```
+
+
