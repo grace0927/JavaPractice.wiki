@@ -4,6 +4,7 @@
 2. [Single Number II](#single-number-ii)
 3. [Reverse Bits](#reverse-bits)
 4. [Number of 1 Bits](#number-of-1-bits)
+5. [Bitwise AND of Numbers Range](#bitwise-and-of-numbers-range)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -67,6 +68,31 @@ public int hammingWeight(int n) {
     return cnt;
 }
 ```
+
+## Bitwise AND of Numbers Range
+Q: Given a range [m, n] where 0 <= m <= n <= 2147483647, return the bitwise AND of all numbers in this range, inclusive.   
+```
+public int rangeBitwiseAnd(int m, int n) {
+    if(m<n/2) {
+        return 0;
+    }
+    int res=m;
+    while(m<n) {
+        res &= (++m);
+    }
+    return res;
+}
+// better 
+public int rangeBitwiseAnd(int m, int n) {
+    int mask = Integer.MAX_VALUE;
+    while((m&mask)!=(n&mask)) {
+        mask <<= 1;
+    }
+    return m&mask;
+}
+```
+
+
 
 
 
