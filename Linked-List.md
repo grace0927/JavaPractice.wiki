@@ -11,6 +11,7 @@
 9. [Insertion Sort List](#insertion-sort-list)
 10. [Sort List](#sort-list)
 11. [Intersection of Two Linked Lists](#intersection-of-two-linked-lists)
+12. [Remove Linked List Elements](#remove-linked-list-elements)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -366,5 +367,22 @@ public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
 }
 ```
 
+##Remove Linked List Elements
+Q: Remove all elements from a linked list of integers that have value val.   
+```
+public ListNode removeElements(ListNode head, int val) {
+    ListNode dummy = new ListNode(0);
+    dummy.next = head;
+    ListNode pnt = dummy;
+    while(pnt.next!=null) {
+        if(pnt.next.val==val) {
+            pnt.next = pnt.next.next;
+        } else {
+            pnt = pnt.next;
+        }
+    }
+    return dummy.next;
+}
+```
 
 

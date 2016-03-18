@@ -9,6 +9,8 @@
 7. [LRU Cache](#lru-cache)
 8. [Max Points on a Line](#max-points-on-a-line)
 9. [Fraction to Recurring Decimal](#fraction-to-recurring-decimal)
+10. [Isomorphic Strings](#isomorphic-strings)
+11. [Count Primes](#count-primes)
 
 
 ##Two Sum
@@ -332,4 +334,45 @@ public String fractionToDecimal(int numerator, int denominator) {
     return sb.toString();
 }
 ```
+
+##Isomorphic Strings
+Q: Given two strings s and t, determine if they are isomorphic. Two strings are isomorphic if the characters in s can be replaced to get t. All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character but a character may map to itself.   
+```
+public boolean isIsomorphic(String s, String t) {
+    HashMap<Character, Character> sm = new HashMap<>();
+    HashMap<Character, Character> tm = new HashMap<>();
+    for(int i=0; i<s.length(); i++) {
+        if(!sm.containsKey(s.charAt(i))) {
+            sm.put(s.charAt(i), t.charAt(i));
+        }
+        if(!tm.containsKey(t.charAt(i))) {
+            tm.put(t.charAt(i), s.charAt(i));
+        }
+        if(sm.get(s.charAt(i))!=t.charAt(i) || tm.get(t.charAt(i))!=s.charAt(i)) {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+## Count Primes
+Q: Count the number of prime numbers less than a non-negative number, n.   
+```
+public int countPrimes(int n) {
+    boolean[] res = new boolean[n];
+    int cnt = 0;
+    for(int i=2; i<n; i++) {
+        if(!res[i]) {
+            cnt++;
+            for(int j=i; j<=n/i && i*j<n; j++) {
+                res[i*j] = true;
+            }
+        }
+    }
+    return cnt;
+}
+```
+
+
 
