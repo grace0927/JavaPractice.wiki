@@ -12,6 +12,7 @@
 10. [Isomorphic Strings](#isomorphic-strings)
 11. [Count Primes](#count-primes)
 12. [Happy Number](#happy-number)
+13. [Repeated DNA Sequences](#repeated-dna-sequences)
 
 
 ##Two Sum
@@ -395,6 +396,24 @@ public boolean isHappy(int n) {
     return true;
 }
 ```
+
+## Repeated DNA Sequences
+Q: All DNA is composed of a series of nucleotides abbreviated as A, C, G, and T, for example: "ACGAATTCCG". When studying DNA, it is sometimes useful to identify repeated sequences within the DNA. Write a function to find all the 10-letter-long sequences (substrings) that occur more than once in a DNA molecule.   
+```
+public List<String> findRepeatedDnaSequences(String s) {
+    List<String> list = new ArrayList<>();
+    HashMap<String, Integer> map = new HashMap<String, Integer>();
+    for(int i=0; i<=s.length()-10; i++) {
+        String str = s.substring(i, i+10);
+        if(map.containsKey(str) && map.get(str)==1) {
+            list.add(str);
+        }
+        map.put(str, map.containsKey(str)?map.get(str)+1:1);
+    }
+    return list;
+}
+```
+
 
 
 
