@@ -12,6 +12,7 @@
 10. [Sort List](#sort-list)
 11. [Intersection of Two Linked Lists](#intersection-of-two-linked-lists)
 12. [Remove Linked List Elements](#remove-linked-list-elements)
+13. [Reverse Linked List](#reverse-linked-list)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -384,5 +385,21 @@ public ListNode removeElements(ListNode head, int val) {
     return dummy.next;
 }
 ```
+
+## Reverse Linked List
+Q: Reverse a singly linked list.   
+```
+public ListNode reverseList(ListNode head) {
+    ListNode slow=null, fast=head;
+    while(fast!=null) {
+        ListNode tmp = fast.next;
+        fast.next = slow;
+        slow = fast;
+        fast = tmp;
+    }
+    return slow;
+}
+```
+
 
 
