@@ -17,6 +17,7 @@
 15. [Valid Palindrome](#valid-palindrome)
 16. [Linked List Cycle](#linked-list-cycle)
 17. [Linked List Cycle II](#linked-list-cycle-ii)
+18. [Minimum Size Subarray Sum](#minimum-size-subarray-sum)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -502,6 +503,34 @@ public ListNode detectCycle(ListNode head) {
 }
 ```
 
-
+## Minimum Size Subarray Sum
+Q: Given an array of n positive integers and a positive integer s, find the minimal length of a subarray of which the sum ≥ s. If there isn't one, return 0 instead.   
+```
+// O(n)
+public int minSubArrayLen(int s, int[] nums) {
+    int sum=0,slow=0,fast=0,min=Integer.MAX_VALUE;
+    while(fast<nums.length) {
+        sum += nums[fast];
+        while(sum>=s) {
+            min = Math.min(min, fast-slow+1);
+            sum -= nums[slow++];
+        }
+        fast++;
+    }
+    return (slow==0)?0:min;
+}
+// O(nLogn) ref: https://leetcode.com/discuss/35378/solutions-java-with-time-complexity-nlogn-with-explanation
+private int solveNLogN(int s, int[] nums) {
+    int[] sums = new int[nums.length + 1];
+    for (int i = 1; i < sums.length; i++) sums[i] = sums[i - 1] + nums[i - 1];
+    int minLen = Integer.MAX_VALUE;
+    for (int i = 0; i < sums.length; i++) {
+        int end = binarySearch(i + 1, sums.length - 1, sums[i] + s, sums);
+        if (end == sums.length) break;
+        if (end - i < minLen) minLen = end - i;
+    }
+    return minLen == Integer.MAX_VALUE ? 0 : minLen;
+}
+```
 
 

@@ -389,6 +389,7 @@ public ListNode removeElements(ListNode head, int val) {
 ## Reverse Linked List
 Q: Reverse a singly linked list.   
 ```
+// iteratively
 public ListNode reverseList(ListNode head) {
     ListNode slow=null, fast=head;
     while(fast!=null) {
@@ -398,6 +399,16 @@ public ListNode reverseList(ListNode head) {
         fast = tmp;
     }
     return slow;
+}
+// recursively
+public ListNode reverseList(ListNode head) {
+    if(head==null || head.next==null) {
+        return head;
+    }
+    ListNode res = reverseList(head.next);
+    head.next.next = head;
+    head.next = null;
+    return res;
 }
 ```
 
