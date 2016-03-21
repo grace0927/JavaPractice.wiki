@@ -16,6 +16,7 @@
 14. [Populating Next Right Pointers in Each Node](#populating-next-right-pointers-in-each-node)
 15. [Populating Next Right Pointers in Each Node II](#polulating-next-right-pointers-in-each-node-ii)
 16. [Number of Islands](#number-of-islands)
+17. [Course Schedule](#course-schedule)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -541,6 +542,47 @@ private void flip(char[][] grid, int i, int j) {
             flip(grid, i, j+k);
         }
     }
+}
+```
+
+## Course Schedule
+Q: There are a total of n courses you have to take, labeled from 0 to n - 1. Some courses may have prerequisites, for example to take course 0 you have to first take course 1, which is expressed as a pair: [0,1] Given the total number of courses and a list of prerequisite pairs, is it possible for you to finish all courses? ref: https://en.wikipedia.org/wiki/Topological_sorting#Algorithms   
+```
+public boolean canFinish(int numCourses, int[][] prerequisites) {
+    HashMap<Integer, LinkedList<Integer>> map = new HashMap<>();
+    for(int i=0; i<numCourses; i++) {
+        map.put(i, new LinkedList<Integer>());
+    }
+    for(int i=0; i<prerequisites.length; i++) {
+        map.get(prerequisites[i][0]).add(prerequisites[i][1]);
+    }
+    
+    boolean[] visit = new boolean[numCourses];
+    boolean[] check = new boolean[numCourses];
+    for(int i=0; i<numCourses; i++) {
+        visit[i] = true;
+        if(!check[i] && !valid(visit, i, map, check)) {
+            return false;
+        }
+        check[i] = true;
+        visit[i] = false;
+    }
+    return true;
+}
+
+private boolean valid(boolean[] visit, int node, HashMap<Integer, LinkedList<Integer>> map, boolean[] check) {
+    for(int a:map.get(node)) {
+        if(visit[a]) {
+            return false;
+        }
+        visit[a] = true;
+        if(!check[a] && !valid(visit, a, map, check)) {
+            return false;
+        }
+        check[a] = true;
+        visit[a] = false;
+    }
+    return true;
 }
 ```
 
