@@ -15,6 +15,7 @@
 13. [Subsets II](#subsets-ii)
 14. [Restore IP Addresses](#restore-ip-address)
 15. [Palindrome Partitioning](#palindrome-partitioning)
+16. [Add and Search Word - Data structure design](#add-and-search-word-data-structure-design)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -556,6 +557,66 @@ private boolean isPalindrome(String s) {
         }
     }
     return true;
+}
+```
+
+##Add and Search Word - Data structure design
+Q: Design a data structure that supports the following two operations: void addWord(word) bool search(word) search(word) can search a literal word or a regular expression string containing only letters a-z or .. A . means it can represent any one letter.   
+```
+public class WordDictionary {
+    class TrieNode {
+        char val;
+        TrieNode[] map;
+        boolean end;
+        TrieNode(char a) {
+            val = a;
+            map = new TrieNode[26];
+            end = false;
+        }
+    }
+
+    TrieNode root = new TrieNode('#');
+
+    // Adds a word into the data structure.
+    public void addWord(String word) {
+        TrieNode pnt = root;
+        for(int i=0; i<word.length(); i++) {
+            int idx = word.charAt(i)-'a';
+            if(pnt.map[idx]==null) {
+                pnt.map[idx] = new TrieNode(word.charAt(i));
+            }
+            pnt = pnt.map[idx];
+        }
+        pnt.end = true;
+    }
+
+    // Returns if the word is in the data structure. A word could
+    // contain the dot character '.' to represent any one letter.
+    public boolean search(String word) {
+        return helper(root, word);
+    }
+    
+    private boolean helper(TrieNode pnt, String word) {
+        for(int i=0; i<word.length(); i++) {
+            char tmp = word.charAt(i);
+            if(tmp == '.') {
+                String str = word.substring(i+1);
+                for(TrieNode a:pnt.map) {
+                    if(a!=null && helper(a, str)) {
+                        return true;
+                    }
+                }
+                return false;
+            } else {
+                if(pnt.map[tmp-'a']==null) {
+                    return false;
+                }
+                pnt = pnt.map[tmp-'a'];
+            }
+        }
+        
+        return pnt.end;
+    }
 }
 ```
 
