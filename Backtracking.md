@@ -16,6 +16,7 @@
 14. [Restore IP Addresses](#restore-ip-address)
 15. [Palindrome Partitioning](#palindrome-partitioning)
 16. [Add and Search Word - Data structure design](#add-and-search-word-data-structure-design)
+17. [Combination Sum III](#combination-sum-iii)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -619,6 +620,31 @@ public class WordDictionary {
     }
 }
 ```
+
+##Combination Sum III
+Q: Find all possible combinations of k numbers that add up to a number n, given that only numbers from 1 to 9 can be used and each combination should be a unique set of numbers. Ensure that numbers within the set are sorted in ascending order.   
+```
+public List<List<Integer>> combinationSum3(int k, int n) {
+    List<List<Integer>> lists = new ArrayList<>();
+    List<Integer> list = new ArrayList<>();
+    helper(lists, list, k, n, 1);
+    return lists;
+}
+private void helper(List<List<Integer>> lists, List<Integer> list, int k, int n, int start) {
+    if(k==0) {
+        if(n==0) {
+            lists.add(new ArrayList<Integer>(list));
+        }
+        return ;
+    }
+    for(int i=start; i<=9 && i<=n; i++) {
+        list.add(i);
+        helper(lists, list, k-1, n-i, i+1);
+        list.remove(list.size()-1);
+    }
+}
+```
+
 
 
 

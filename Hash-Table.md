@@ -14,6 +14,8 @@
 12. [Happy Number](#happy-number)
 13. [Repeated DNA Sequences](#repeated-dna-sequences)
 14. [Contains Duplicate](#contains-duplicate)
+15. [Contains Duplicate II](#contains-duplicate-ii)
+16. [Contains Duplicate III](#contains-duplicate-iii)
 
 
 ##Two Sum
@@ -429,6 +431,73 @@ public boolean containsDuplicate(int[] nums) {
     return false;
 }
 ```
+
+##Contains Duplicate II
+Q: Given an array of integers and an integer k, find out whether there are two distinct indices i and j in the array such that nums[i] = nums[j] and the difference between i and j is at most k.   
+```
+public boolean containsNearbyDuplicate(int[] nums, int k) {
+    HashSet<Integer> set = new HashSet<>();
+    for(int i=0, j=0; i<nums.length; i++) {
+        if(i-j>k) {
+            set.remove(nums[j++]);
+        }
+        if(set.contains(nums[i])) {
+            return true;
+        }
+        set.add(nums[i]);
+    }
+    return false;
+}
+```
+
+##Contains Duplicate III
+Q: Given an array of integers, find out whether there are two distinct indices i and j in the array such that the difference between nums[i] and nums[j] is at most t and the difference between i and j is at most k.   
+```
+// bucket sort
+public boolean containsNearbyAlmostDuplicate(int[] nums, int k, int t) {
+    if(k<1 || t<0) {
+        return false;
+    }
+    HashMap<Long, Long> map = new HashMap<>();
+    for(int i=0; i<nums.length; i++) {
+        long value = (long)nums[i]-Integer.MIN_VALUE;
+        long key = value/((long)t+1);
+        if(map.containsKey(key)) {
+            return true;
+        } else if(map.containsKey(key-1) && value-map.get(key-1)<=t) {
+            return true;
+        } else if(map.containsKey(key+1) && map.get(key+1)-value<=t) {
+            return true;
+        }
+        if(i>=k) {
+            map.remove(((long)nums[i-k]-Integer.MIN_VALUE)/((long)t+1));
+        }
+        map.put(key, value);
+    }
+    return false;
+}
+// BST
+public boolean containsNearbyAlmostDuplicate(int[] nums, int k, int t) {
+    if(nums.length <= 1) {
+        return false;
+    }
+    
+    TreeSet<Integer> set = new TreeSet<>();
+    for(int i=0; i<nums.length; i++) {
+        int cur = nums[i];
+        if((set.floor(cur)!=null && cur<=set.floor(cur)+t) || (set.ceiling(cur)!=null && cur>=set.ceiling(cur)-t)) {
+            return true;
+        }
+        set.add(cur);
+        if(i >= k) {
+            set.remove(nums[i-k]);
+        }
+    }
+    
+    return false;
+}
+```
+
 
 
 
