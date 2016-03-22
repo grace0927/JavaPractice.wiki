@@ -13,6 +13,7 @@
 11. [Count Primes](#count-primes)
 12. [Happy Number](#happy-number)
 13. [Repeated DNA Sequences](#repeated-dna-sequences)
+14. [Contains Duplicate](#contains-duplicate)
 
 
 ##Two Sum
@@ -411,6 +412,21 @@ public List<String> findRepeatedDnaSequences(String s) {
         map.put(str, map.containsKey(str)?map.get(str)+1:1);
     }
     return list;
+}
+```
+
+##Contains Duplicate
+Q: Given an array of integers, find if the array contains any duplicates. Your function should return true if any value appears at least twice in the array, and it should return false if every element is distinct.   
+```
+public boolean containsDuplicate(int[] nums) {
+    HashSet<Integer> set = new HashSet<>();
+    for(int n:nums) {
+        if(set.contains(n)) {
+            return true;
+        }
+        set.add(n);
+    }
+    return false;
 }
 ```
 
