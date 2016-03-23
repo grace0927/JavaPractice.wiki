@@ -8,6 +8,8 @@
 6. [Excel Sheet Column Title](#excel-sheet-column-title)
 7. [Excel Sheet Column Number](#excel-sheet-column-number)
 8. [Factorial Trailing Zeroes](#factorial-trailing-zeros)
+9. [Rectangle Area](#rectangle-area)
+10. [Basic Calculator](#basic-calculator)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -215,4 +217,73 @@ public int trailingZeroes(int n) {
     return (int)res;
 }
 ```
+
+##Rectangle Area
+Q: Find the total area covered by two rectilinear rectangles in a 2D plane. Each rectangle is defined by its bottom left corner and top right corner as shown in the figure. Rectangle Area Assume that the total area is never beyond the maximum possible value of int.     
+```
+public int computeArea(int A, int B, int C, int D, int E, int F, int G, int H) {
+    if(E>C || G<A || F>D || H<B) {
+        return (D-B)*(C-A)+(H-F)*(G-E);
+    }
+    int lx = Math.max(A, E);
+    int ly = Math.max(B, F);
+    int rx = Math.min(C, G);
+    int ry = Math.min(D, H);
+    return (D-B)*(C-A)+(H-F)*(G-E)-(rx-lx)*(ry-ly);
+}
+```
+
+## Basic Calculator
+Q: Implement a basic calculator to evaluate a simple expression string. The expression string may contain open ( and closing parentheses ), the plus + or minus sign -, non-negative integers and empty spaces . You may assume that the given expression is always valid.   
+```
+public int calculate(String s) {
+    LinkedList<String> num = new LinkedList<>();
+    LinkedList<Character> op = new LinkedList<>();
+    for(int i=0; i<s.length(); i++) {
+        char a = s.charAt(i);
+        switch(a) {
+            case '(':
+                op.add(a);
+                break;
+            case '+':
+                opLast(num, op);
+                op.add(a);
+                break;
+            case '-':
+                opLast(num, op);
+                op.add(a);
+                break;
+            case ')':
+                opLast(num, op);
+                op.pollLast();
+                opLast(num, op);
+                break;
+            case ' ':
+                break;
+            default:
+                if(i>0 && s.charAt(i-1)>='0' && s.charAt(i-1)<='9') {
+                    num.add(num.pollLast()+a);
+                } else {
+                    num.add(""+a);
+                }
+        }
+    }
+    opLast(num, op);
+    return Integer.parseInt(num.pollLast());
+}
+
+private void opLast(LinkedList<String> num, LinkedList<Character> op) {
+    while(!op.isEmpty() && op.peekLast()!='(') {
+        num.add(helper(num.pollLast(), op.pollLast(), num.pollLast()));
+    }
+}
+
+private String helper(String c, char b, String a) {
+    Long d = (b=='+')?(Long.parseLong(a)+Long.parseLong(c)):(Long.parseLong(a)-Long.parseLong(c));
+    return String.valueOf(d);
+}
+```
+
+
+
 
