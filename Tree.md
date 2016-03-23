@@ -3,6 +3,7 @@
 1. [Binary Tree Inorder Traversal](#binary-tree-inorder-traversal)
 2. [Binary Tree Preorder Traversal](#binary-tree-preorder-traversal)
 3. [Binary Tree Postorder Traversal](#binary-tree-postorder-traversal)
+4. [Count Complete Tree Nodes](#count-complete-tree-nodes)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -93,6 +94,38 @@ public List<Integer> postorderTraversal(TreeNode root) {
     return trvl;
 }
 ```
+
+##Count Complete Tree Nodes
+Q: Given a complete binary tree, count the number of nodes. Definition of a complete binary tree from Wikipedia: In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.   
+```
+public int countNodes(TreeNode root) {
+    int res=0,h=0;
+    int left = height(root);
+    while(left>0) {
+        left--;
+        int right = height(root.right);
+        h++;
+        root = (left==right)?root.right:root.left;
+        int cnt = (left>0)?(1<<(left-1)):0;
+        res += (left==right)?(cnt):0;
+    }
+    return (h==0)?0:res+sum(h-1)+1;
+}
+
+public int height(TreeNode root) {
+    int h=0;
+    while(root!=null) {
+        h++;
+        root = root.left;
+    }
+    return h;
+}
+
+public int sum(int height) {
+    return (1<<height)-1;
+}
+```
+
 
 
 
