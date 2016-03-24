@@ -10,6 +10,7 @@
 9. [Text Justification](#text-justification)
 10. [Reverse Words in a String](#reverse-words-in-a-string)
 11. [Compare Version Numbers](#compare-version-numbers)
+12. [Basic Calculator II](#basic-calculator-ii)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -431,3 +432,109 @@ public int compareVersion(String version1, String version2) {
     return 0;
 }
 ```
+
+##Basic Calculator II
+Q: Implement a basic calculator to evaluate a simple expression string. The expression string contains only non-negative integers, +, -, *, / operators and empty spaces . The integer division should truncate toward zero. You may assume that the given expression is always valid.   
+```
+class OperatorFactory {
+    private static Operator op;
+    public static Operator getOp(char a) {
+        switch(a) {
+            case '+':
+                op = new Add();
+                break;
+            case '-':
+                op = new Sub();
+                break;
+            case '*':
+                op = new Mul();
+                break;
+            case '/':
+                op = new De();
+                break;
+        }
+        return op;
+    }
+}
+
+class Operator {
+    public String calculate(String b, String a) {
+        return "";
+    }
+}
+class Add extends Operator {
+    public String calculate(String b, String a) {
+        Long c = Long.parseLong(a)+Long.parseLong(b);
+        return String.valueOf(c);
+    }
+}
+class Sub extends Operator {
+    public String calculate(String b, String a) {
+        Long c = Long.parseLong(a)-Long.parseLong(b);
+        return String.valueOf(c);
+    }
+}
+class Mul extends Operator {
+    public String calculate(String b, String a) {
+        Long c = Long.parseLong(a)*Long.parseLong(b);
+        return String.valueOf(c);
+    }
+}
+class De extends Operator {
+    public String calculate(String b, String a) {
+        Long c = Long.parseLong(a)/Long.parseLong(b);
+        return String.valueOf(c);
+    }
+}
+public class Solution {
+    public int calculate(String s) {
+        LinkedList<String> num = new LinkedList<>();
+        LinkedList<Character> op = new LinkedList<>();
+        for(int i=0; i<s.length(); i++) {
+            char c = s.charAt(i);
+            if(isOp(c)) {
+                if(!op.isEmpty() && isAdvanceOp(op.peekLast())) {
+                    num.add(calculate(num.pollLast(), op.pollLast(), num.pollLast()));
+                }
+                op.add(c);
+            } else if(isDigit(s, i)) {
+                if(i>0 && isDigit(s, i-1)) {
+                    num.add(num.pollLast()+c);
+                } else {
+                    num.add(""+c);
+                }
+            }
+        }
+        if(!op.isEmpty() && isAdvanceOp(op.peekLast())) {
+            num.add(calculate(num.pollLast(), op.pollLast(), num.pollLast()));
+        }
+        while(!op.isEmpty()) {
+            String a = num.poll();
+            String b = num.poll();
+            num.add(0, calculate(b, op.poll(), a));
+        }
+        return Integer.parseInt(num.poll());
+    }
+    
+    private boolean isOp(char a) {
+        return a=='*'||a=='/'||a=='+'||a=='-';
+    }
+    
+    private boolean isDigit(String a, int idx) {
+        return a.charAt(idx)>='0' && a.charAt(idx)<='9';
+    }
+    
+    private boolean isAdvanceOp(char a) {
+        return a=='*'||a=='/';
+    }
+    
+    private String calculate(String b, char op, String a) {
+        Operator operator = OperatorFactory.getOp(op);
+        return operator.calculate(b, a);
+    }
+    
+}
+```
+
+
+

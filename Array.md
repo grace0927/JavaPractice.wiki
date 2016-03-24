@@ -14,6 +14,7 @@
 12. [Pascal's Triangle II](#pascals-triangle-ii)
 13. [Majority Element](#majority-element)
 14. [Rotate Array](#rotate-array)
+15. [Summary Ranges](#summary-ranges)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -465,6 +466,30 @@ public void rotate(int[] nums, int k) {
     }
 }
 ```
+
+## Summary Ranges
+Q: Given a sorted integer array without duplicates, return the summary of its ranges.   
+```
+public List<String> summaryRanges(int[] nums) {
+    List<String> list = new ArrayList<>();
+    if(nums.length==0) {
+        return list;
+    }
+    int cur=nums[0], start=nums[0];
+    for(int i=1; i<nums.length; i++) {
+        if(nums[i]!=cur+1) {
+            String s = (start==cur)?""+cur:""+start+"->"+cur;
+            list.add(s);
+            start = nums[i];
+        }
+        cur = nums[i];
+    }
+    String s = (start==cur)?""+cur:""+start+"->"+cur;
+    list.add(s);
+    return list;
+}
+```
+
 
 
 
