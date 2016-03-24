@@ -4,6 +4,7 @@
 2. [Binary Tree Preorder Traversal](#binary-tree-preorder-traversal)
 3. [Binary Tree Postorder Traversal](#binary-tree-postorder-traversal)
 4. [Count Complete Tree Nodes](#count-complete-tree-nodes)
+5. [Invert Binary Tree](#invert-binary-tree)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -125,6 +126,22 @@ public int sum(int height) {
     return (1<<height)-1;
 }
 ```
+
+## Invert Binary Tree
+Q: Invert a binary tree.   
+```
+public TreeNode invertTree(TreeNode root) {
+    if(root!=null) {
+        TreeNode tmp = root.left;
+        root.left = root.right;
+        root.right = tmp;
+        invertTree(root.left);
+        invertTree(root.right);
+    }
+    return root;
+}
+```
+
 
 
 
