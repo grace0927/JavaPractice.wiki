@@ -5,6 +5,7 @@
 3. [Binary Tree Postorder Traversal](#binary-tree-postorder-traversal)
 4. [Count Complete Tree Nodes](#count-complete-tree-nodes)
 5. [Invert Binary Tree](#invert-binary-tree)
+6. [Kth Smallest Element in a BST](#kth-smallest-element-in-a-bst)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -141,6 +142,26 @@ public TreeNode invertTree(TreeNode root) {
     return root;
 }
 ```
+
+## Kth Smallest Element in a BST
+Q: Given a binary search tree, write a function kthSmallest to find the kth smallest element in it. Note: You may assume k is always valid, 1 ≤ k ≤ BST's total elements. Follow up: What if the BST is modified (insert/delete operations) often and you need to find the kth smallest frequently? How would you optimize the kthSmallest routine?   
+better solution ref: http://www.geeksforgeeks.org/find-k-th-smallest-element-in-bst-order-statistics-in-bst/   
+```
+public int kthSmallest(TreeNode root, int k) {
+    List<Integer> list = new ArrayList<>();
+    preorder(root, list);
+    return list.get(k-1);
+}
+private void preorder(TreeNode root, List<Integer> list) {
+    if(root==null) {
+        return ;
+    }
+    preorder(root.left, list);
+    list.add(root.val);
+    preorder(root.right, list);
+}
+```
+
 
 
 

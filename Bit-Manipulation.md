@@ -1,10 +1,11 @@
-#Greedy
+#Bit Manipulation
 
 1. [Single Number](#single-number)
 2. [Single Number II](#single-number-ii)
 3. [Reverse Bits](#reverse-bits)
 4. [Number of 1 Bits](#number-of-1-bits)
 5. [Bitwise AND of Numbers Range](#bitwise-and-of-numbers-range)
+6. [Power of Two](#power-of-two)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -92,6 +93,13 @@ public int rangeBitwiseAnd(int m, int n) {
 }
 ```
 
+##Power of Two
+Q: Given an integer, write a function to determine if it is a power of two.   
+```
+public boolean isPowerOfTwo(int n) {
+    return (n<=0)?false:(n&(n-1))==0;
+}
+```
 
 
 
