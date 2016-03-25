@@ -7,6 +7,7 @@
 5. [Evaluate Reverse Polish Notation](#evaluate-reverse-polish-notation)
 6. [Binary Search Tree Iterator](#binary-search-tree-iterator)
 7. [Implement Stack using Queues](#implement-stack-using-queues)
+8. [Implement Queue using Stacks](#implement-queue-using-stacks)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -221,6 +222,42 @@ class MyStack {
     }
 }
 ```
+
+##Implement Queue using Stacks
+Q: Implement the following operations of a queue using stacks. push(x) -- Push element x to the back of queue. pop() -- Removes the element from in front of queue. peek() -- Get the front element. empty() -- Return whether the queue is empty. Notes: You must use only standard operations of a stack -- which means only push to top, peek/pop from top, size, and is empty operations are valid. Depending on your language, stack may not be supported natively. You may simulate a stack by using a list or deque (double-ended queue), as long as you use only standard operations of a stack. You may assume that all operations are valid (for example, no pop or peek operations will be called on an empty queue).   
+```
+class MyQueue {
+    Stack<Integer> stack = new Stack<>();
+    
+    // Push element x to the back of queue.
+    public void push(int x) {
+        Stack<Integer> tmp = new Stack<>();
+        while(!stack.isEmpty()) {
+            tmp.push(stack.pop());
+        }
+        stack.push(x);
+        while(!tmp.isEmpty()) {
+            stack.push(tmp.pop());
+        }
+    }
+
+    // Removes the element from in front of queue.
+    public void pop() {
+        stack.pop();
+    }
+
+    // Get the front element.
+    public int peek() {
+        return stack.peek();
+    }
+
+    // Return whether the queue is empty.
+    public boolean empty() {
+        return stack.isEmpty();
+    }
+}
+```
+
 
 
 
