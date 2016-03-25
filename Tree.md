@@ -6,6 +6,7 @@
 4. [Count Complete Tree Nodes](#count-complete-tree-nodes)
 5. [Invert Binary Tree](#invert-binary-tree)
 6. [Kth Smallest Element in a BST](#kth-smallest-element-in-a-bst)
+7. [Lowest Common Ancestor of a Binary Search Tree](#lowest-common-ancestor-of-a-binary-search-tree)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -161,6 +162,18 @@ private void preorder(TreeNode root, List<Integer> list) {
     preorder(root.right, list);
 }
 ```
+
+##Lowest Common Ancestor of a Binary Search Tree
+Q: Given a binary search tree (BST), find the lowest common ancestor (LCA) of two given nodes in the BST. According to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes v and w as the lowest node in T that has both v and w as descendants (where we allow a node to be a descendant of itself).”   
+```
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    while((p.val>root.val && q.val>root.val) || (p.val<root.val && q.val<root.val)) {
+        root = (p.val>root.val && q.val>root.val)?root.right:root.left;
+    }
+    return root;
+}
+```
+
 
 
 
