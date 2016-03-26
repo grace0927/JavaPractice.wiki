@@ -13,6 +13,7 @@
 11. [Intersection of Two Linked Lists](#intersection-of-two-linked-lists)
 12. [Remove Linked List Elements](#remove-linked-list-elements)
 13. [Reverse Linked List](#reverse-linked-list)
+14. [Delete Node in a Linked List](#delete-node-in-a-linked-list)
 
 #Add Two Numbers   
 Q: You are given two linked lists representing two non-negative numbers. The digits are stored in reverse order and each of their nodes contain a single digit. Add the two numbers and return it as a linked list.   
@@ -411,6 +412,20 @@ public ListNode reverseList(ListNode head) {
     return res;
 }
 ```
+
+##Delete Node in a Linked List
+Q: Write a function to delete a node (except the tail) in a singly linked list, given only access to that node. Supposed the linked list is 1 -> 2 -> 3 -> 4 and you are given the third node with value 3, the linked list should become 1 -> 2 -> 4 after calling your function.   
+```
+public void deleteNode(ListNode node) {
+    while(node!=null && node.next!=null && node.next.next!=null) {
+        node.val = node.next.val;
+        node = node.next;
+    }
+    node.val = node.next.val;
+    node.next = null;
+}
+```
+
 
 
 
