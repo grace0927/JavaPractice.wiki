@@ -15,6 +15,7 @@
 13. [Majority Element](#majority-element)
 14. [Rotate Array](#rotate-array)
 15. [Summary Ranges](#summary-ranges)
+16. [Product of Array Except Self](#product-of-array-except-self)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -487,6 +488,25 @@ public List<String> summaryRanges(int[] nums) {
     String s = (start==cur)?""+cur:""+start+"->"+cur;
     list.add(s);
     return list;
+}
+```
+
+##Product of Array Except Self
+Q: Given an array of n integers where n > 1, nums, return an array output such that output[i] is equal to the product of all the elements of nums except nums[i]. Solve it without division and in O(n). For example, given [1,2,3,4], return [24,12,8,6]. Follow up: Could you solve it with constant space complexity? (Note: The output array does not count as extra space for the purpose of space complexity analysis.)   
+```
+public int[] productExceptSelf(int[] nums) {
+    int[] res = new int[nums.length];
+    for(int i=0; i<nums.length; i++) {
+        res[i] = (i>0)?res[i-1]*nums[i]:nums[i];
+    }
+    for(int i=nums.length-2; i>=0; i--) {
+        nums[i] *= nums[i+1];
+    }
+    for(int i=0; i<nums.length; i++) {
+        nums[i] = res[i];
+        res[i] = (i>0)?(i==nums.length-1)?nums[i-1]:nums[i-1]*nums[i+1]:nums[i+1];
+    }
+    return res;
 }
 ```
 
