@@ -16,6 +16,7 @@
 14. [Contains Duplicate](#contains-duplicate)
 15. [Contains Duplicate II](#contains-duplicate-ii)
 16. [Contains Duplicate III](#contains-duplicate-iii)
+17. [Valid Anagram](#valid-anagram)
 
 
 ##Two Sum
@@ -495,6 +496,27 @@ public boolean containsNearbyAlmostDuplicate(int[] nums, int k, int t) {
     }
     
     return false;
+}
+```
+
+##Valid Anagram
+Q: Given two strings s and t, write a function to determine if t is an anagram of s. Note: You may assume the string contains only lowercase alphabets. Follow up: What if the inputs contain unicode characters? How would you adapt your solution to such case?   
+```
+public boolean isAnagram(String s, String t) {
+    if(s.length()!=t.length()) {
+        return false;
+    }
+    int[] set = new int[26];
+    for(int i=0; i<s.length(); i++) {
+        set[s.charAt(i)-'a']++;
+        set[t.charAt(i)-'a']--;
+    }
+    for(int i=0; i<26; i++) {
+        if(set[i]!=0) {
+            return false;
+        }
+    }
+    return true;
 }
 ```
 

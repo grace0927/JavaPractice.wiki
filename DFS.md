@@ -17,6 +17,7 @@
 15. [Populating Next Right Pointers in Each Node II](#polulating-next-right-pointers-in-each-node-ii)
 16. [Number of Islands](#number-of-islands)
 17. [Course Schedule](#course-schedule)
+18. [Binary Tree Paths](#binary-tree-paths)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -585,6 +586,46 @@ private boolean valid(boolean[] visit, int node, HashMap<Integer, LinkedList<Int
     return true;
 }
 ```
+
+##Binary Tree Paths
+Q: Given a binary tree, return all root-to-leaf paths.   
+```
+public List<String> binaryTreePaths(TreeNode root) {
+    List<String> list = new ArrayList<>();
+    if(root==null) {
+        return list;
+    }
+    
+    HashMap<TreeNode, String> map = new HashMap<>();
+    LinkedList<TreeNode> queue = new LinkedList<>();
+    queue.add(root);
+    while(!queue.isEmpty()) {
+        // bfs
+        TreeNode node = queue.poll();
+        // dfs
+        // TreeNode node = queue.pollLast();
+        if(!map.containsKey(node)) {
+            map.put(node, ""+node.val);
+        }
+        if(node.left==null && node.right==null) {
+            // leaf
+            list.add(map.get(node));
+        } else {
+            if(node.left!=null) {
+                queue.add(node.left);
+                map.put(node.left, map.get(node)+"->"+node.left.val);
+            }
+            if(node.right!=null) {
+                queue.add(node.right);
+                map.put(node.right, map.get(node)+"->"+node.right.val);
+            }
+        }
+    }
+    
+    return list;
+}
+```
+
 
 
 
