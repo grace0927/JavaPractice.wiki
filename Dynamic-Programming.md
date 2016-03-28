@@ -14,6 +14,7 @@
 12. [Word Break](#word-break)
 13. [House Robber](#house-robber)
 14. [Counting Bits](#counting-bits)
+15. [House Robber II](#house-robber-ii)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -353,6 +354,29 @@ public int[] countBits(int num) {
     return res;
 }
 ```
+
+##House Robber II
+Q: Note: This is an extension of House Robber. After robbing those houses on that street, the thief has found himself a new place for his thievery so that he will not get too much attention. This time, all houses at this place are arranged in a circle. That means the first house is the neighbor of the last one. Meanwhile, the security system for these houses remain the same as for those in the previous street. Given a list of non-negative integers representing the amount of money of each house, determine the maximum amount of money you can rob tonight without alerting the police.   
+```
+public int rob(int[] nums) {
+    int n=nums.length, res=0;
+    if(n<=1) {
+        return (n==1)?nums[0]:0;
+    }
+    int[] dp = new int[n];
+    for(int i=0; i<n-1; i++) {
+        dp[i] = (i>1)?Math.max(dp[i-2]+nums[i], dp[i-1]):(i==0)?nums[i]:Math.max(nums[i], nums[i-1]);
+    }
+    res = dp[n-2];
+    dp[0] = 0;
+    for(int i=1; i<n; i++) {
+        dp[i] = (i>1)?Math.max(dp[i-2]+nums[i], dp[i-1]):nums[i];
+    }
+    res = Math.max(res, dp[n-1]);
+    return res;
+}
+```
+
 
 
 
