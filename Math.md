@@ -10,6 +10,7 @@
 8. [Factorial Trailing Zeroes](#factorial-trailing-zeros)
 9. [Rectangle Area](#rectangle-area)
 10. [Basic Calculator](#basic-calculator)
+11. [Add Digits](#add-digits)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -283,6 +284,23 @@ private String helper(String c, char b, String a) {
     return String.valueOf(d);
 }
 ```
+
+##Add Digits
+Q: Given a non-negative integer num, repeatedly add all its digits until the result has only one digit. Follow up: Could you do it without any loop/recursion in O(1) runtime?    
+```
+public int addDigits(int num) {
+    int res = 0;
+    while(num>0) {
+        res += num%10;
+        num /= 10;
+    }
+    return (res<10)?res:addDigits(res);
+}
+public int addDigits(int num) {
+    return (num%9==0&&num>0)?9:num%9;
+}
+```
+
 
 
 
