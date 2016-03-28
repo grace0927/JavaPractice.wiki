@@ -6,6 +6,7 @@
 4. [Number of 1 Bits](#number-of-1-bits)
 5. [Bitwise AND of Numbers Range](#bitwise-and-of-numbers-range)
 6. [Power of Two](#power-of-two)
+7. [Single Number III](#single-number-iii)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -100,6 +101,53 @@ public boolean isPowerOfTwo(int n) {
     return (n<=0)?false:(n&(n-1))==0;
 }
 ```
+
+##Single Number III
+Q: Given an array of numbers nums, in which exactly two elements appear only once and all the other elements appear exactly twice. Find the two elements that appear only once. The order of the result is not important. So in the above example, [5, 3] is also correct. Your algorithm should run in linear runtime complexity. Could you implement it using only constant space complexity?   
+```
+public int[] singleNumber(int[] nums) {
+    int sum=0;
+    int[] res = new int[2];
+    for(int i=0; i<nums.length; i++) {
+        sum ^= nums[i];
+    }
+    
+    for(int i=0; i<32; i++) {
+        int mask = 1<<i;
+        if((sum&mask)!=0) {
+            for(int num:nums) {
+                if((num&mask)==0) {
+                    res[0] ^= num;
+                } else {
+                    res[1] ^= num;
+                }
+            }
+            return res;
+        }
+    }
+    return res;
+}
+// ref: https://leetcode.com/discuss/52351/accepted-java-space-easy-solution-with-detail-explanations
+public int[] singleNumber(int[] nums) {
+    int sum=0;
+    int[] res = new int[2];
+    for(int i=0; i<nums.length; i++) {
+        sum ^= nums[i];
+    }
+    // get the last set bit
+    sum &= -sum;
+    
+    for(int num:nums) {
+        if((num&sum)==0) {
+            res[0] ^= num;
+        } else {
+            res[1] ^= num;
+        }
+    }
+    return res;
+}
+```
+
 
 
 
