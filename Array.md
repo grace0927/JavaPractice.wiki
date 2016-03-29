@@ -16,6 +16,7 @@
 14. [Rotate Array](#rotate-array)
 15. [Summary Ranges](#summary-ranges)
 16. [Product of Array Except Self](#product-of-array-except-self)
+17. [Missing Number](#missing-number)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -507,6 +508,29 @@ public int[] productExceptSelf(int[] nums) {
         res[i] = (i>0)?(i==nums.length-1)?nums[i-1]:nums[i-1]*nums[i+1]:nums[i+1];
     }
     return res;
+}
+```
+
+##Missing Number
+Q: Given an array containing n distinct numbers taken from 0, 1, 2, ..., n, find the one that is missing from the array. Your algorithm should run in linear runtime complexity. Could you implement it using only constant extra space complexity?   
+```
+public int missingNumber(int[] nums) {
+    int idx=0;
+    while(idx<nums.length) {
+        if(idx==nums[idx] || nums[idx]>=nums.length) {
+            idx++;
+        } else {
+            int tmp = nums[nums[idx]];
+            nums[nums[idx]] = nums[idx];
+            nums[idx] = tmp;
+        }
+    }
+    for(int i=0; i<nums.length; i++) {
+        if(i!=nums[i]) {
+            return i;
+        }
+    }
+    return nums.length;
 }
 ```
 

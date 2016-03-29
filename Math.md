@@ -11,6 +11,8 @@
 9. [Rectangle Area](#rectangle-area)
 10. [Basic Calculator](#basic-calculator)
 11. [Add Digits](#add-digits)
+12. [Ugly Number](#ugly-number)
+13. [Ugly Number II](#ugly-number-ii)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -300,6 +302,53 @@ public int addDigits(int num) {
     return (num%9==0&&num>0)?9:num%9;
 }
 ```
+
+##Ugly Number
+Q: Write a program to check whether a given number is an ugly number. Ugly numbers are positive numbers whose prime factors only include 2, 3, 5. For example, 6, 8 are ugly while 14 is not ugly since it includes another prime factor 7. Note that 1 is typically treated as an ugly number.   
+```
+public boolean isUgly(int num) {
+    if(num<=0) {
+        return false;
+    }
+    num = helper(num, 5);
+    num = helper(num, 3);
+    num = helper(num, 2);
+    return num==1;
+}
+private int helper(int num, int prime) {
+    while(num%prime==0) {
+        num /= prime;
+    }
+    return num;
+}
+```
+
+##Ugly Number II
+Q: Write a program to find the n-th ugly number. Ugly numbers are positive numbers whose prime factors only include 2, 3, 5. For example, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12 is the sequence of the first 10 ugly numbers. Note that 1 is typically treated as an ugly number.   
+```
+public int nthUglyNumber(int n) {
+    int[] res = new int[n];
+    int[] dp = new int[3];
+    res[0] = 1;
+    for(int i=1; i<n; i++) {
+        int a=res[dp[0]]*2, b=res[dp[1]]*3, c=res[dp[2]]*5;
+        int min = Math.min(a, Math.min(b, c));
+        res[i] = min;
+        if(a==min) {
+            dp[0]++;
+        }
+        if(b==min) {
+            dp[1]++;
+        }
+        if(c==min) {
+            dp[2]++;
+        }
+    }
+    return res[n-1];
+}
+```
+
+
 
 
 
