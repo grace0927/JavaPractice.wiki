@@ -1,4 +1,4 @@
-#Stack
+#Stack & Queue
 
 1. [Valid Parentheses](#valid-parentheses)
 2. [Simplify Path](#simplify-path)
@@ -8,6 +8,7 @@
 6. [Binary Search Tree Iterator](#binary-search-tree-iterator)
 7. [Implement Stack using Queues](#implement-stack-using-queues)
 8. [Implement Queue using Stacks](#implement-queue-using-stacks)
+9. [Peeking Iterator](#peeking-iterator)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -258,6 +259,37 @@ class MyQueue {
 }
 ```
 
+##Peeking Iterator
+Q: Given an Iterator class interface with methods: next() and hasNext(), design and implement a PeekingIterator that support the peek() operation -- it essentially peek() at the element that will be returned by the next call to next(). Follow up: How would you extend your design to be generic and work with all types, not just integer?   
+```
+class PeekingIterator implements Iterator<Integer> {
+    Queue<Integer> queue = new LinkedList<>();
+
+    public PeekingIterator(Iterator<Integer> iterator) {
+        // initialize any member here.
+        while(iterator.hasNext()) {
+            queue.add(iterator.next());
+        }
+    }
+
+    // Returns the next element in the iteration without advancing the iterator.
+    public Integer peek() {
+        return queue.peek();
+    }
+
+    // hasNext() and next() should behave the same as in the Iterator interface.
+    // Override them if needed.
+    @Override
+    public Integer next() {
+        return queue.poll();
+    }
+
+    @Override
+    public boolean hasNext() {
+        return !queue.isEmpty();
+    }
+}
+```
 
 
 

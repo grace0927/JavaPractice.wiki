@@ -12,6 +12,7 @@
 10. [Find Minimum in Rotated Sorted Array II](#find-minimum-in-rotated-sorted-array-ii)
 11. [Search a 2D Matrix II](#search-a-2d-matrix-ii)
 12. [First Bad Version](#first-bad-version)
+13. [H-Index II](#h-index-ii)
 
 ##Divide Two Integers   
 Q: Divide two integers without using multiplication, division and mod operator. If it is overflow, return MAX_INT.   
@@ -414,5 +415,70 @@ public int firstBadVersion(int n) {
 }
 ```
 
+##H-Index II
+Q: Follow up for H-Index: What if the citations array is sorted in ascending order? Could you optimize your algorithm?   
+```
+public int hIndex(int[] citations) {
+    if(citations.length==0) {
+        return 0;
+    }
+    int start=0, end=citations[citations.length-1], n=citations.length;
+    int idx=binarySearch(citations, end);
+    if(idx<=n-end) {
+        return end;
+    }
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        idx=binarySearch(citations, mid);
+        if(idx<=n-mid) {
+            start = mid;
+        } else {
+            end = mid;
+        }
+    }
+    return start;
+}
+
+private int binarySearch(int[] arr, int target) {
+    int start=0, end=arr.length-1;
+    if(target<=arr[start]) {
+        return 0;
+    }
+    if(target>arr[end]) {
+        return end+1;
+    }
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(target>arr[mid]) {
+            start = mid;
+        } else {
+            end = mid;
+        }
+    }
+    return end;
+}
+
+// logn
+public int hIndex(int[] citations) {
+    int start = 0;
+    int end = citations.length-1;
+    
+    if(end<0 || citations[end]<1) {
+        return 0;
+    }
+    
+    while(start < end) {
+        int mid = start + (end-start)/2;
+        int h = citations.length-mid;
+        if(citations[mid] >= h) {
+            end = mid;
+        } else {
+            start = mid+1;
+        }
+    }
+    
+    return citations.length-end;
+}
+```
 
 

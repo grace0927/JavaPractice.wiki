@@ -11,6 +11,7 @@
 10. [Reverse Words in a String](#reverse-words-in-a-string)
 11. [Compare Version Numbers](#compare-version-numbers)
 12. [Basic Calculator II](#basic-calculator-ii)
+13. [Integer to English Words](#integer-to-english-words)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -535,6 +536,53 @@ public class Solution {
     
 }
 ```
+
+##Integer to English Words
+Q: Convert a non-negative integer to its english words representation. Given input is guaranteed to be less than 231 - 1.   
+```
+public String numberToWords(int num) {
+    if(num==0) {
+        return "Zero";
+    }
+    int idx=0;
+    String[] base = {"", "Thousand ", "Million ", "Billion "};
+    StringBuilder sb = new StringBuilder();
+    while(num>0) {
+        String a = say(num%1000);
+        if(!a.equals("")) {
+            sb.insert(0,a+base[idx]);
+        }
+        num /= 1000;
+        idx++;
+    }
+    sb.deleteCharAt(sb.length()-1);
+    return sb.toString();
+}
+
+private String say(int num) {
+    StringBuilder sb = new StringBuilder();
+    String[] one = {"", "One ", "Two ", "Three ", "Four ", "Five ", "Six ", "Seven ", "Eight ", "Nine "};
+    String[] teen = {"Ten ", "Eleven ", "Twelve ", "Thirteen ", "Fourteen ", "Fifteen ", "Sixteen ", "Seventeen ", "Eighteen ", "Nineteen "};
+    String[] ty = {"Twenty ", "Thirty ", "Forty ", "Fifty ", "Sixty ", "Seventy ", "Eighty ", "Ninety "};
+    if(num>=100) {
+        sb.append(one[num/100]+"Hundred ");
+        num %= 100;
+    }
+    if(num>=20) {
+        sb.append(ty[num/10-2]);
+        num %= 10;
+    }
+    if(num>=10) {
+        sb.append(teen[num-10]);
+        num = 0;
+    }
+    if(num>=0) {
+        sb.append(one[num]);
+    }
+    return sb.toString();
+}
+```
+
 
 
 

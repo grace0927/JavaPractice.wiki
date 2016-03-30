@@ -19,6 +19,7 @@
 17. [Linked List Cycle II](#linked-list-cycle-ii)
 18. [Minimum Size Subarray Sum](#minimum-size-subarray-sum)
 19. [Palindrome Linked List](#palindrome-linked-list)
+20. [Move Zeroes](#move-zeros)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -556,6 +557,24 @@ public boolean isPalindrome(ListNode head) {
         slow = slow.next;
     }
     return true;
+}
+```
+
+##Move Zeroes
+Q: Given an array nums, write a function to move all 0's to the end of it while maintaining the relative order of the non-zero elements. You must do this in-place without making a copy of the array. Minimize the total number of operations.   
+```
+public void moveZeroes(int[] nums) {
+    for(int i=0; i<nums.length; i++) {
+        int pnt=i;
+        while(nums[i]==0 && pnt<nums.length) {
+            int tmp = nums[pnt];
+            nums[pnt++]=nums[i];
+            nums[i] = tmp;
+        }
+        if(pnt==nums.length) {
+            return;
+        }
+    }
 }
 ```
 
