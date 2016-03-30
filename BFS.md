@@ -9,6 +9,7 @@
 7. [Surrounded Regions](#surrounded-regions)
 8. [Clone Graph](#clone-graph)
 9. [Binary Tree Right Side View](#binary-tree-right-side-view)
+10. [Perfect Squares](#perfect-squares)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -322,6 +323,40 @@ public List<Integer> rightSideView(TreeNode root) {
     return list;
 }
 ```
+
+##Perfect Squares
+Q: Given a positive integer n, find the least number of perfect square numbers (for example, 1, 4, 9, 16, ...) which sum to n. For example, given n = 12, return 3 because 12 = 4 + 4 + 4; given n = 13, return 2 because 13 = 4 + 9.   
+good ref: https://leetcode.com/discuss/58056/summary-of-different-solutions-bfs-static-and-mathematics   
+```
+public int numSquares(int n) {
+    if(n==1) {
+        return 1;
+    }
+    int[] square = new int[n/2];
+    for(int i=0; i<n/2; i++) {
+        square[i] = (i+1)*(i+1);
+    }
+    HashSet<Integer> set = new HashSet<>();
+    int level = 0;
+    set.add(0);
+    while(!set.contains(n)) {
+        HashSet<Integer> tmp = new HashSet<>();
+        for(int a:set) {
+            for(int i=0; i<n/2; i++) {
+                int s = a+square[i];
+                if(s>n) {
+                    break;
+                }
+                tmp.add(s);
+            }
+        }
+        set = tmp;
+        level++;
+    }
+    return level;
+}
+```
+
 
 
 
