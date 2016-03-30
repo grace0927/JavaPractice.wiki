@@ -11,6 +11,7 @@
 9. [Find Minimum in Rotated Sorted Array](#find-minimum-in-rotated-sorted-array)
 10. [Find Minimum in Rotated Sorted Array II](#find-minimum-in-rotated-sorted-array-ii)
 11. [Search a 2D Matrix II](#search-a-2d-matrix-ii)
+12. [First Bad Version](#first-bad-version)
 
 ##Divide Two Integers   
 Q: Divide two integers without using multiplication, division and mod operator. If it is overflow, return MAX_INT.   
@@ -392,5 +393,26 @@ private boolean binarySearch(int[] row, int target) {
     return false;
 }
 ```
+
+##First Bad Version
+Q: You are a product manager and currently leading a team to develop a new product. Unfortunately, the latest version of your product fails the quality check. Since each version is developed based on the previous version, all the versions after a bad version are also bad. Suppose you have n versions [1, 2, ..., n] and you want to find out the first bad one, which causes all the following ones to be bad. You are given an API bool isBadVersion(version) which will return whether version is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API.   
+```
+public int firstBadVersion(int n) {
+    int start=0, end=n;
+    if(isBadVersion(start)==true) {
+        return 0;
+    }
+    while(start<end-1) {
+        int mid = start+(end-start)/2;
+        if(isBadVersion(mid)) {
+            end = mid;
+        } else {
+            start = mid;
+        }
+    }
+    return end;
+}
+```
+
 
 
