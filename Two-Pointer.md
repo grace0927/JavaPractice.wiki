@@ -20,6 +20,7 @@
 18. [Minimum Size Subarray Sum](#minimum-size-subarray-sum)
 19. [Palindrome Linked List](#palindrome-linked-list)
 20. [Move Zeroes](#move-zeros)
+21. [Find the Duplicate Number](#find-the-duplicate-number)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -577,6 +578,43 @@ public void moveZeroes(int[] nums) {
     }
 }
 ```
+
+##Find the Duplicate Number
+Q: Given an array nums containing n + 1 integers where each integer is between 1 and n (inclusive), prove that at least one duplicate number must exist. Assume that there is only one duplicate number, find the duplicate one. Note: You must not modify the array (assume the array is read only). You must use only constant, O(1) extra space. Your runtime complexity should be less than O(n2). There is only one duplicate number in the array, but it could be repeated more than once.   
+```
+// can further improve to binary search
+public int findDuplicate(int[] nums) {
+    int n = nums.length-1;
+    for(int i=1; i<=n; i++) {
+        int cnt=0;
+        for(int j=0; j<n+1; j++) {
+            if(nums[j]==i) {
+                cnt++;
+            }
+        }
+        if(cnt>1) {
+            return i;
+        }
+    }
+    return n;        
+}
+// two pointer
+public int findDuplicate(int[] nums) {
+    int slow = nums[0];
+    int fast = nums[nums[0]];
+    while(slow!=fast) {
+        slow = nums[slow];
+        fast = nums[nums[fast]];
+    }
+    fast = 0;
+    while(slow!=fast) {
+        slow = nums[slow];
+        fast = nums[fast];
+    }
+    return slow;
+}
+```
+
 
 
 
