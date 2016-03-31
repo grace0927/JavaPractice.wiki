@@ -18,6 +18,7 @@
 16. [Contains Duplicate III](#contains-duplicate-iii)
 17. [Valid Anagram](#valid-anagram)
 18. [H-Index](#h-index)
+19. [Word Pattern](#word-pattern)
 
 
 ##Two Sum
@@ -543,6 +544,33 @@ public int hIndex(int[] citations) {
     return 0;
 }
 ```
+
+##Word Pattern
+Q: Given a pattern and a string str, find if str follows the same pattern. Here follow means a full match, such that there is a bijection between a letter in pattern and a non-empty word in str. Notes: You may assume pattern contains only lowercase letters, and str contains lowercase letters separated by a single space.   
+```
+public boolean wordPattern(String pattern, String str) {
+    HashMap<Character, String> aMap = new HashMap<>();
+    HashMap<String, Character> sMap = new HashMap<>();
+    String[] arr = str.split(" ");
+    if(pattern.length()!=arr.length) {
+        return false;
+    }
+    for(int i=0; i<arr.length; i++) {
+        Character a = pattern.charAt(i);
+        String s = arr[i];
+        if(aMap.containsKey(a) && !aMap.get(a).equals(s)) {
+            return false;
+        }
+        if(sMap.containsKey(s) && sMap.get(s)!=a) {
+            return false;
+        }
+        aMap.put(a, s);
+        sMap.put(s, a);
+    }
+    return true;
+}
+```
+
 
 
 
