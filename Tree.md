@@ -8,6 +8,7 @@
 6. [Kth Smallest Element in a BST](#kth-smallest-element-in-a-bst)
 7. [Lowest Common Ancestor of a Binary Search Tree](#lowest-common-ancestor-of-a-binary-search-tree)
 8. [Serialize and Deserialize Binary Tree](#serialize-and-deserialize-binary-tree)
+9. [Lowest Common Ancestor of a Binary Tree](#lowest-common-ancestor-of-a-binary-tree)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -223,6 +224,32 @@ public TreeNode deserialize(String data) {
 }
 ```
 
+##Lowest Common Ancestor of a Binary Tree
+Q: Given a binary tree, find the lowest common ancestor (LCA) of two given nodes in the tree. According to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes v and w as the lowest node in T that has both v and w as descendants (where we allow a node to be a descendant of itself).”   
+```
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    if(p==root || q==root) {
+        return root;
+    }
+    boolean pLeft = find(root.left, p);
+    boolean qLeft = find(root.left, q);
+    if(pLeft && qLeft) {
+        return lowestCommonAncestor(root.left, p, q);
+    } else if(!pLeft && !qLeft) {
+        return lowestCommonAncestor(root.right, p, q);
+    }
+    return root;
+}
+private boolean find(TreeNode root, TreeNode p) {
+    if(root==null) {
+        return false;
+    }
+    if(p==root) {
+        return true;
+    }
+    return find(root.left, p) || find(root.right, p);
+}
+```
 
 
 
