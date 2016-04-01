@@ -7,6 +7,7 @@
 5. [Invert Binary Tree](#invert-binary-tree)
 6. [Kth Smallest Element in a BST](#kth-smallest-element-in-a-bst)
 7. [Lowest Common Ancestor of a Binary Search Tree](#lowest-common-ancestor-of-a-binary-search-tree)
+8. [Serialize and Deserialize Binary Tree](#serialize-and-deserialize-binary-tree)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -173,6 +174,56 @@ public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
     return root;
 }
 ```
+
+##Serialize and Deserialize Binary Tree
+Q: Serialization is the process of converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link to be reconstructed later in the same or another computer environment. Design an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure. You do not necessarily need to follow this format, so please be creative and come up with different approaches yourself.   
+```
+// Encodes a tree to a single string.
+public String serialize(TreeNode root) {
+    StringBuilder sb = new StringBuilder();
+    LinkedList<TreeNode> list = new LinkedList<>();
+    list.add(root);
+    while(!list.isEmpty()) {
+        TreeNode node = list.poll();
+        if(node!=null) {
+            list.add(node.left);
+            list.add(node.right);
+            sb.append(node.val);
+            sb.append(",");
+        } else {
+            sb.append("null");
+            sb.append(",");
+        }
+    }
+    sb.deleteCharAt(sb.length()-1);
+    return sb.toString();
+}
+
+// Decodes your encoded data to tree.
+public TreeNode deserialize(String data) {
+    String[] s = data.split(",");
+    TreeNode root = (s[0].equals("null"))?null:new TreeNode(Integer.parseInt(s[0]));
+    LinkedList<TreeNode> list = new LinkedList<>();
+    list.add(root);
+    for(int i=1; i<s.length-1; i++) {
+        TreeNode left = (s[i].equals("null"))?null:new TreeNode(Integer.parseInt(s[i]));
+        TreeNode right = (s[i+1].equals("null"))?null:new TreeNode(Integer.parseInt(s[i+1]));
+        i++;
+        TreeNode node = list.poll();
+        node.left = left;
+        node.right = right;
+        if(left!=null) {
+            list.add(left);
+        }
+        if(right!=null) {
+            list.add(right);
+        }
+    }
+    return root;
+}
+```
+
+
 
 
 

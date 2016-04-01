@@ -15,6 +15,8 @@
 13. [House Robber](#house-robber)
 14. [Counting Bits](#counting-bits)
 15. [House Robber II](#house-robber-ii)
+16. [Range Sum Query - Immutable](#range-sum-query-immutable)
+17. [Longest Increasing Subsequence](#longest-increasing-subsequence)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -376,6 +378,46 @@ public int rob(int[] nums) {
     return res;
 }
 ```
+
+##Range Sum Query - Immutable
+Q: Given an integer array nums, find the sum of the elements between indices i and j (i ≤ j), inclusive. Note: You may assume that the array does not change. There are many calls to sumRange function.   
+```
+public class NumArray {
+    int[] sums;
+
+    public NumArray(int[] nums) {
+        this.sums = new int[nums.length];
+        for(int i=0; i<nums.length; i++) {
+            sums[i] = (i>0)?sums[i-1]+nums[i]:nums[i];
+        }
+    }
+
+    public int sumRange(int i, int j) {
+        return (i>0)?sums[j]-sums[i-1]:sums[j];
+    }
+}
+```
+
+##Longest Increasing Subsequence
+Q: Given an unsorted array of integers, find the length of longest increasing subsequence. Your algorithm should run in O(n2) complexity. Follow up: Could you improve it to O(n log n) time complexity?   
+better solution ref: https://leetcode.com/discuss/67609/short-java-solution-using-dp-o-n-log-n   
+```
+public int lengthOfLIS(int[] nums) {
+    int len=0, n=nums.length;
+    int[] dp = new int[n];
+    for(int i=n-1; i>=0; i--) {
+        dp[i] = 1;
+        for(int j=i+1; j<n; j++) {
+            int tmp = (nums[j]>nums[i])?dp[j]+1:1;
+            dp[i] = Math.max(tmp, dp[i]);
+        }
+        len = Math.max(len, dp[i]);
+    }
+    return len;
+}
+```
+
+
 
 
 
