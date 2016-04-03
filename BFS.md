@@ -10,6 +10,7 @@
 8. [Clone Graph](#clone-graph)
 9. [Binary Tree Right Side View](#binary-tree-right-side-view)
 10. [Perfect Squares](#perfect-squares)
+11. [Minimum Height Trees](#minimum-height-trees)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -357,6 +358,55 @@ public int numSquares(int n) {
 }
 ```
 
+##Minimum Height Trees
+Q: For a undirected graph with tree characteristics, we can choose any node as the root. The result graph is then a rooted tree. Among all possible rooted trees, those with minimum height are called minimum height trees (MHTs). Given such a graph, write a function to find all the MHTs and return a list of their root labels. Format The graph contains n nodes which are labeled from 0 to n - 1. You will be given the number n and a list of undirected edges (each edge is a pair of labels). You can assume that no duplicate edges will appear in edges. Since all edges are undirected, [0, 1] is the same as [1, 0] and thus will not appear together in edges.   
+```
+public List<Integer> findMinHeightTrees(int n, int[][] edges) {
+    int[] ret = new int[n];
+    HashMap<Integer, LinkedList<Integer>> map = new HashMap<>();
+    for(int i=0; i<edges.length; i++) {
+        ret[edges[i][0]]++;
+        ret[edges[i][1]]++;
+        if(!map.containsKey(edges[i][0])) {
+            map.put(edges[i][0], new LinkedList<>());
+        }
+        if(!map.containsKey(edges[i][1])) {
+            map.put(edges[i][1], new LinkedList<>());
+        }
+        map.get(edges[i][0]).add(edges[i][1]);
+        map.get(edges[i][1]).add(edges[i][0]);
+    }
+    
+    boolean[] visit = new boolean[n];
+    HashSet<Integer> set = helper(ret, visit);
+    List<Integer> res = new ArrayList<>(set);
+    while(!set.isEmpty()) {
+        for(int i:set) {
+            if(map.containsKey(i)) {
+                for(int j:map.get(i)) {
+                    ret[j]--;
+                }
+            }
+        }
+        set = helper(ret, visit);
+        if(!set.isEmpty()) {
+            res = new ArrayList<>(set);
+        }
+    }
+    return res;
+}
+private HashSet<Integer> helper(int[] ret, boolean[] visit) {
+    HashSet<Integer> set = new HashSet<>();
+    for(int i=0; i<ret.length; i++) {
+        if(!visit[i] && ret[i]<=1) {
+            set.add(i);
+            ret[i]--;
+            visit[i] = true;
+        }
+    }
+    return set;
+}
+```
 
 
 
