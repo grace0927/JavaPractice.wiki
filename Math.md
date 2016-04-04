@@ -14,6 +14,8 @@
 12. [Ugly Number](#ugly-number)
 13. [Ugly Number II](#ugly-number-ii)
 14. [Nim Game](#nim-game)
+15. [Super Ugly Number](#super-ugly-number)
+16. [Bulb Switcher](#bulb-switcher)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -356,6 +358,54 @@ public boolean canWinNim(int n) {
     return !(n%4==0);
 }
 ```
+
+##Super Ugly Number
+Q: Write a program to find the nth super ugly number. Super ugly numbers are positive numbers whose all prime factors are in the given prime list primes of size k. For example, [1, 2, 4, 7, 8, 13, 14, 16, 19, 26, 28, 32] is the sequence of the first 12 super ugly numbers given primes = [2, 7, 13, 19] of size 4. Note: (1) 1 is a super ugly number for any given primes. (2) The given numbers in primes are in ascending order. (3) 0 < k ≤ 100, 0 < n ≤ 106, 0 < primes[i] < 1000.   
+more solution ref: https://leetcode.com/discuss/81411/java-three-methods-23ms-58ms-with-heap-performance-explained   
+```
+public int nthSuperUglyNumber(int n, int[] primes) {
+    int[] dp = new int[n];
+    int[] iSet = new int[primes.length];
+    dp[0] = 1;
+    for(int i=1; i<n; i++) {
+        HashSet<Integer> set = new HashSet<>();
+        int min = Integer.MAX_VALUE;
+        for(int j=0; j<primes.length; j++) {
+            int tmp = dp[iSet[j]]*primes[j];
+            if(min>tmp) {
+                min = tmp;
+                set.clear();
+                set.add(j);
+            } else if(min==tmp) {
+                set.add(j);
+            }
+        }
+        for(int tmp:set) {
+            iSet[tmp]++;
+        }
+        dp[i] = min;
+    }
+    return dp[n-1];
+}
+```
+
+##Bulb Switcher
+Q: There are n bulbs that are initially off. You first turn on all the bulbs. Then, you turn off every second bulb. On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the ith round, you toggle every i bulb. For the nth round, you only toggle the last bulb. Find how many bulbs are on after n rounds.   
+```
+public int bulbSwitch(int n) {
+    int mnt=0, i=1;
+    while(i<=n) {
+        if(i*i<=n) {
+            mnt++;
+            i++;
+        } else {
+            return mnt;
+        }
+    }
+    return mnt;
+}
+```
+
 
 
 

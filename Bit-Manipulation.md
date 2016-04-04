@@ -7,6 +7,7 @@
 5. [Bitwise AND of Numbers Range](#bitwise-and-of-numbers-range)
 6. [Power of Two](#power-of-two)
 7. [Single Number III](#single-number-iii)
+8. [Maximum Product of Word Lengths](#maximum-product-of-word-lengths)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -148,7 +149,30 @@ public int[] singleNumber(int[] nums) {
 }
 ```
 
-
+##Maximum Product of Word Lengths
+Q: Given a string array words, find the maximum value of length(word[i]) * length(word[j]) where the two words do not share common letters. You may assume that each word will contain only lower case letters. If no such two words exist, return 0.   
+```
+public int maxProduct(String[] words) {
+    int len = 0;
+    int[] set = new int[words.length];
+    for(int i=0; i<words.length; i++) {
+        for(int j=0; j<words[i].length(); j++) {
+            set[i] |= 1<<(words[i].charAt(j)-'a');
+        }
+    }
+    
+    for(int i=0; i<words.length; i++) {
+        int len1=words[i].length(), len2=0;
+        for(int j=i+1; j<words.length; j++) {
+            if((set[i]&set[j]) == 0) {
+                len2 = Math.max(len2, words[j].length());
+            }
+        }
+        len = Math.max(len, len1*len2);
+    }
+    return len;
+}
+```
 
 
 
