@@ -18,6 +18,7 @@
 16. [Product of Array Except Self](#product-of-array-except-self)
 17. [Missing Number](#missing-number)
 18. [Game of Life](#game-of-life)
+19. [Increasing Triplet Subsequence](#increasing-triplet-subsequence)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -571,6 +572,30 @@ private void helper(int[][] board, int row, int col) {
     if(board[row][col]==0 && cnt==3) {
         board[row][col] = -1;
     }
+}
+```
+
+##Increasing Triplet Subsequence
+Q: Given an unsorted array return whether an increasing subsequence of length 3 exists or not in the array. Formally the function should: Return true if there exists i, j, k such that arr[i] < arr[j] < arr[k] given 0 ≤ i < j < k ≤ n-1 else return false. Your algorithm should run in O(n) time complexity and O(1) space complexity.   
+```
+public boolean increasingTriplet(int[] nums) {
+    int n=nums.length;
+    if(n<=2) {
+        return false;
+    }
+    
+    int min=nums[0], sec=Integer.MAX_VALUE;
+    for(int i=1; i<n; i++) {
+        if(nums[i]>min && nums[i]>sec) {
+            return true;
+        } else if(nums[i]<=min) {
+            min = nums[i];
+        } else if(nums[i]<sec) {
+            sec = nums[i];
+        }
+    }
+    
+    return false;
 }
 ```
 
