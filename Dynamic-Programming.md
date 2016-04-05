@@ -18,6 +18,7 @@
 16. [Range Sum Query - Immutable](#range-sum-query-immutable)
 17. [Longest Increasing Subsequence](#longest-increasing-subsequence)
 18. [Range Sum Query 2D - Immutable](#range-sum-query-2d-immutable)
+19. [Coin Change](#coin-change)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -452,6 +453,39 @@ public class NumMatrix {
 }
 
 ```
+
+##Coin Change
+Q: You are given coins of different denominations and a total amount of money amount. Write a function to compute the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.    
+```
+public int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount+1];
+    return helper(coins, amount, dp);
+}
+
+private int helper(int[] coins, int amount, int[] dp) {
+    if(amount<=0) {
+        return (amount==0)?0:-1;
+    }
+    
+    int res=Integer.MIN_VALUE;
+    for(int i=0; i<coins.length; i++) {
+        if(amount<coins[i]) {
+            continue;
+        }
+        int left = amount-coins[i];
+        int tmp = (dp[left]!=0)?dp[left]:helper(coins, left, dp);
+        if(tmp>=0) {
+            res = (res>=0)?Math.min(res, tmp+1):tmp+1;
+        }
+    }
+    
+    res = Math.max(res, -1);
+    dp[amount] = res;
+    
+    return res;
+}
+```
+
 
 
 
