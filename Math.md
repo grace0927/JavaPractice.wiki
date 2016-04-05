@@ -16,6 +16,7 @@
 14. [Nim Game](#nim-game)
 15. [Super Ugly Number](#super-ugly-number)
 16. [Bulb Switcher](#bulb-switcher)
+17. [Power of Three](#power-of-three)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -406,7 +407,17 @@ public int bulbSwitch(int n) {
 }
 ```
 
-
+##Power of Three
+Q: Given an integer, write a function to determine if it is a power of three.Follow up: Could you do it without using any loop / recursion?   
+good ref: https://leetcode.com/discuss/78532/summary-all-solutions-new-method-included-at-15-30pm-jan-8th   
+```
+public boolean isPowerOfThree(int n) {
+    while(n%3==0 && n>1) {
+        n/=3;
+    }
+    return n==1;
+}
+```
 
 
 

@@ -21,6 +21,7 @@
 19. [Palindrome Linked List](#palindrome-linked-list)
 20. [Move Zeroes](#move-zeros)
 21. [Find the Duplicate Number](#find-the-duplicate-number)
+22. [Odd Even Linked List](#odd-even-linked-list)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -614,6 +615,28 @@ public int findDuplicate(int[] nums) {
     return slow;
 }
 ```
+
+##Odd Even Linked List
+Q: Given a singly linked list, group all odd nodes together followed by the even nodes. Please note here we are talking about the node number and not the value in the nodes. You should try to do it in place. The program should run in O(1) space complexity and O(nodes) time complexity.   
+```
+public ListNode oddEvenList(ListNode head) {
+    if(head==null || head.next==null) {
+        return head;
+    }
+    ListNode odd=head, even=head.next, eHead=even;
+    while(even!=null && even.next!=null) {
+        ListNode on = odd.next.next;
+        ListNode en = even.next.next;
+        odd.next = on;
+        even.next = en;
+        odd = on;
+        even = en;
+    }
+    odd.next = eHead;
+    return head;
+}
+```
+
 
 
 

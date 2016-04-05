@@ -456,6 +456,7 @@ public class NumMatrix {
 
 ##Coin Change
 Q: You are given coins of different denominations and a total amount of money amount. Write a function to compute the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. You may assume that you have an infinite number of each kind of coin.    
+good solution ref: https://leetcode.com/discuss/76217/java-both-iterative-recursive-solutions-with-explanations   
 ```
 public int coinChange(int[] coins, int amount) {
     int[] dp = new int[amount+1];
