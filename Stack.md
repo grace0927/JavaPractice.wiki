@@ -9,6 +9,7 @@
 7. [Implement Stack using Queues](#implement-stack-using-queues)
 8. [Implement Queue using Stacks](#implement-queue-using-stacks)
 9. [Peeking Iterator](#peeking-iterator)
+10. [Verify Preorder Serialization of a Binary Tree](#verify-preorder-serialization-of-a-binary-tree)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -290,6 +291,34 @@ class PeekingIterator implements Iterator<Integer> {
     }
 }
 ```
+
+##Verify Preorder Serialization of a Binary Tree
+Q: One way to serialize a binary tree is to use pre-order traversal. When we encounter a non-null node, we record the node's value. If it is a null node, we record using a sentinel value such as #.   
+better sol ref: https://leetcode.com/discuss/83824/7-lines-easy-java-solution   
+```
+public boolean isValidSerialization(String preorder) {
+    LinkedList<Integer> stack = new LinkedList<>();
+    String[] arr = preorder.split(",");
+    for(int i=0; i<arr.length; i++) {
+        if(i>0 && stack.isEmpty()) {
+            return false;
+        }
+        if(!arr[i].equals("#")) {
+            stack.add(0);
+        } else {
+            while(!stack.isEmpty() && stack.peekLast()==1) {
+                stack.pollLast();
+            }
+            if(!stack.isEmpty()) {
+                stack.pollLast();
+                stack.add(1);
+            }
+        }
+    }
+    return stack.isEmpty();
+}
+```
+
 
 
 
