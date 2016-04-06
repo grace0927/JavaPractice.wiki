@@ -19,6 +19,7 @@
 17. [Longest Increasing Subsequence](#longest-increasing-subsequence)
 18. [Range Sum Query 2D - Immutable](#range-sum-query-2d-immutable)
 19. [Coin Change](#coin-change)
+20. [Maximal Square](#maximal-square)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -484,6 +485,36 @@ private int helper(int[] coins, int amount, int[] dp) {
     dp[amount] = res;
     
     return res;
+}
+```
+
+##Maximal Square
+Q: Given a 2D binary matrix filled with 0's and 1's, find the largest square containing all 1's and return its area.   
+```
+public int maximalSquare(char[][] matrix) {
+    int row=matrix.length;
+    if(row<=0) {
+        return 0;
+    }
+    int col=matrix[0].length, max=Integer.MIN_VALUE;
+    int[][] dp = new int[row][col];
+    for(int i=0; i<col; i++) {
+        dp[0][i] = (matrix[0][i]=='1')?1:0;
+        max = Math.max(max, dp[0][i]);
+    }
+    for(int i=1; i<row; i++) {
+        dp[i][0] = (matrix[i][0]=='1')?1:0;
+        max = Math.max(max, dp[i][0]);
+        for(int j=1; j<col; j++) {
+            if(matrix[i][j]=='1') {
+                int up = Math.min(dp[i-1][j], dp[i-1][j-1]);
+                int left = Math.min(dp[i][j-1], dp[i-1][j-1]);
+                dp[i][j] = Math.min(up, left)+1;
+            }
+            max = Math.max(max, dp[i][j]);
+        }
+    }
+    return max*max;
 }
 ```
 
