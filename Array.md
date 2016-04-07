@@ -19,6 +19,7 @@
 17. [Missing Number](#missing-number)
 18. [Game of Life](#game-of-life)
 19. [Increasing Triplet Subsequence](#increasing-triplet-subsequence)
+20. [Majority Element II](#majority-element-ii)
 
 ##First Missing Positive   
 Q: Given an unsorted integer array, find the first missing positive integer. For example, Given [1,2,0] return 3, and [3,4,-1,1] return 2. Your algorithm should run in O(n) time and uses constant space.   
@@ -596,6 +597,52 @@ public boolean increasingTriplet(int[] nums) {
     }
     
     return false;
+}
+```
+
+##Majority Element II
+Q: Given an integer array of size n, find all elements that appear more than ⌊ n/3 ⌋ times. The algorithm should run in linear time and in O(1) space.   
+good ref: http://www.geeksforgeeks.org/majority-element/   
+https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_majority_vote_algorithm   
+```
+public List<Integer> majorityElement(int[] nums) {
+    List<Integer> res = new ArrayList<>();
+    int num1=0, num2=0, cnt1=0, cnt2=0;
+    for(int i=0; i<nums.length; i++) {
+        if(nums[i]==num1) {
+            cnt1++;
+        } else if(nums[i]==num2) {
+            cnt2++;
+        } else if(cnt1==0) {
+            num1 = nums[i];
+            cnt1++;
+        } else if(cnt2==0) {
+            num2 = nums[i];
+            cnt2++;
+        } else {
+            cnt1--;
+            cnt2--;
+        }
+    }
+    
+    cnt1=0;
+    cnt2=0;
+    for(int i=0; i<nums.length; i++) {
+        if(nums[i]==num1) {
+            cnt1++;
+        } else if(nums[i]==num2) {
+            cnt2++;
+        }
+    }
+    
+    if(cnt1>nums.length/3) {
+        res.add(num1);
+    }
+    if(cnt2>nums.length/3) {
+        res.add(num2);
+    }
+    
+    return res;
 }
 ```
 

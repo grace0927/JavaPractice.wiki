@@ -17,6 +17,7 @@
 15. [Palindrome Partitioning](#palindrome-partitioning)
 16. [Add and Search Word - Data structure design](#add-and-search-word-data-structure-design)
 17. [Combination Sum III](#combination-sum-iii)
+18. [Additive Number](#additive-number)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -644,6 +645,56 @@ private void helper(List<List<Integer>> lists, List<Integer> list, int k, int n,
     }
 }
 ```
+
+##Additive Number
+Q: Additive number is a string whose digits can form additive sequence. A valid additive sequence should contain at least three numbers. Except for the first two numbers, each subsequent number in the sequence must be the sum of the preceding two. Note: Numbers in the additive sequence cannot have leading zeros, so sequence 1, 2, 03 or 1, 02, 3 is invalid. Given a string containing only digits '0'-'9', write a function to determine if it's an additive number. Follow up: How would you handle overflow for very large input integers?   
+```
+public boolean isAdditiveNumber(String num) {
+    int n=num.length();
+    if(n<3) {
+        return false;
+    }
+    
+    for(int i=1; i<=n/2; i++) {
+        if(num.charAt(0)=='0' && i>1) {
+            break;
+        }
+        String a = num.substring(0, i);
+        for(int j=i+1; j<=n/3*2+1; j++) {
+            if(num.charAt(i)=='0' && j>i+1) {
+                break;
+            }
+            String b = num.substring(i, j);
+            String c = helper(a, b, n);
+            if(c.equals(num)) {
+                return true;
+            }
+        }
+    }
+    
+    return false;
+}
+
+private String helper(String a, String b, int n) {
+    StringBuilder sb = new StringBuilder();
+    sb.append(a);
+    sb.append(b);
+    Long al = Long.parseLong(a);
+    Long bl = Long.parseLong(b);
+    if(sb.length()>=n) {
+        return "";
+    }
+    while(sb.length()<n) {
+        Long cl = al + bl;
+        String c = cl.toString();
+        sb.append(c);
+        al = bl;
+        bl = cl;
+    }
+    return sb.toString();
+}
+```
+
 
 
 

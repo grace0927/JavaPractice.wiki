@@ -20,6 +20,7 @@
 18. [Range Sum Query 2D - Immutable](#range-sum-query-2d-immutable)
 19. [Coin Change](#coin-change)
 20. [Maximal Square](#maximal-square)
+21. [Maximum Product Subarray](#maximum-product-subarray)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -517,6 +518,33 @@ public int maximalSquare(char[][] matrix) {
     return max*max;
 }
 ```
+
+##Maximum Product Subarray
+Q: Find the contiguous subarray within an array (containing at least one number) which has the largest product.   
+```
+public int maxProduct(int[] nums) {
+    int n=nums.length;
+    if(n==0) {
+        return 0;
+    }
+    
+    int max=1, min=1, res=Integer.MIN_VALUE;
+    for(int i=0; i<n; i++) {
+        if(nums[i]<0) {
+            int tmp = max;
+            max = Math.max(min*nums[i], nums[i]);
+            min = Math.min(tmp*nums[i], nums[i]);
+        } else {
+            max = Math.max(max*nums[i], nums[i]);
+            min = Math.min(min*nums[i], nums[i]);
+        }
+        res = Math.max(res, max);
+    }
+    
+    return res;
+}
+```
+
 
 
 

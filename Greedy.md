@@ -5,6 +5,7 @@
 3. [Best Time to Buy and Sell Stock II](#best-time-to-buy-and-sell-stock-ii)
 4. [Candy](#candy)
 5. [Gas Station](#gas-station)
+6. [Patching Array](#patching-array)
 
 ##Jump Game   
 Q: Given an array of non-negative integers, you are initially positioned at the first index of the array. Each element in the array represents your maximum jump length at that position. Determine if you are able to reach the last index. For example:A = [2,3,1,1,4], return true.A = [3,2,1,0,4], return false.   
@@ -110,6 +111,27 @@ public int canCompleteCircuit(int[] gas, int[] cost) {
     return -1;
 }
 ```
+
+##Patching Array
+Q: Given a sorted positive integer array nums and an integer n, add/patch elements to the array such that any number in range [1, n] inclusive can be formed by the sum of some elements in the array. Return the minimum number of patches required.   
+good ref: https://leetcode.com/discuss/83272/share-my-thinking-process   
+```
+public int minPatches(int[] nums, int n) {
+    long cnt=0, cur=1;
+    int pnt=0;
+    while(cur<=n) {
+        if(pnt<nums.length && cur>=nums[pnt]) {
+            cur += nums[pnt++];
+        } else {
+            cnt++;
+            cur += cur;
+        }
+    }
+    
+    return (int)cnt;
+}
+```
+
 
 
 
