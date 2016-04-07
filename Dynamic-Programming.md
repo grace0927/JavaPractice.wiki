@@ -21,6 +21,7 @@
 19. [Coin Change](#coin-change)
 20. [Maximal Square](#maximal-square)
 21. [Maximum Product Subarray](#maximum-product-subarray)
+22. [Best Time to Buy and Sell Stock with Cooldown](#best-time-to-buy-and-sell-stock-with-cooldown)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -542,6 +543,44 @@ public int maxProduct(int[] nums) {
     }
     
     return res;
+}
+```
+
+##Best Time to Buy and Sell Stock with Cooldown
+Q: Say you have an array for which the ith element is the price of a given stock on day i. Design an algorithm to find the maximum profit. You may complete as many transactions as you like (ie, buy one and sell one share of the stock multiple times) with the following restrictions: You may not engage in multiple transactions at the same time (ie, you must sell the stock before you buy again). After you sell your stock, you cannot buy stock on next day. (ie, cooldown 1 day)   
+good ref: https://leetcode.com/discuss/71354/share-my-thinking-process   
+https://leetcode.com/discuss/72030/share-my-dp-solution-by-state-machine-thinking   
+https://leetcode.com/discuss/71391/easiest-java-solution-with-explanations   
+```
+public int maxProfit(int[] prices) {
+    int n=prices.length;
+    if(n<2) {
+        return 0;
+    }
+    int[] profit=new int[n];
+    int[] buy = new int[n];
+    buy[0] = prices[0];
+    for(int i=1; i<n; i++) {
+        buy[i] = Math.min(buy[i-1], prices[i]);
+        profit[i] = Math.max(0, prices[i]-buy[i-1]);
+        for(int j=0; j<i-2; j++) {
+            profit[i] = Math.max(profit[i], profit[j]+prices[i]-prices[j+2]);
+        }
+        profit[i] = Math.max(profit[i-1], profit[i]);
+    }
+    return profit[n-1];
+}
+// better
+public int maxProfit(int[] prices) {
+    int sell = 0, prev_sell = 0, buy = Integer.MIN_VALUE, prev_buy;
+    for (int price : prices) {
+        prev_buy = buy;
+        buy = Math.max(prev_sell - price, prev_buy);
+        prev_sell = sell;
+        sell = Math.max(prev_buy + price, prev_sell);
+    }
+    return sell;
+        
 }
 ```
 
