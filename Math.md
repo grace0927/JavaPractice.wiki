@@ -18,6 +18,7 @@
 16. [Bulb Switcher](#bulb-switcher)
 17. [Power of Three](#power-of-three)
 18. [Number of Digit One](#number-of-digit-one)
+19. [Self Crossing](#self-crossing)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -440,6 +441,27 @@ public int countDigitOne(int n) {
     return cnt;
 }
 ```
+
+##Self Crossing
+Q: You are given an array x of n positive numbers. You start at point (0,0) and moves x[0] metres to the north, then x[1] metres to the west, x[2] metres to the south, x[3] metres to the east and so on. In other words, after each move your direction changes counter-clockwise. Write a one-pass algorithm with O(1) extra space to determine, if your path crosses itself, or not.   
+```
+public boolean isSelfCrossing(int[] x) {
+    int n=x.length;
+    for(int i=3; i<n; i++) {
+        if(x[i]>=x[i-2] && x[i-1]<=x[i-3]) {
+            return true;
+        }
+        if(i>3 && (x[i]+x[i-4])>=x[i-2] && x[i-2]>=x[i-4] && x[i-1]==x[i-3]) {
+            return true;
+        }
+        if(i>4 && (x[i]+x[i-4])>=x[i-2] && x[i-2]>=x[i-4] && x[i-1]<=x[i-3] && (x[i-1]+x[i-5])>=x[i-3]) {
+            return true;
+        }
+    }
+    return false;
+}
+```
+
 
 
 
