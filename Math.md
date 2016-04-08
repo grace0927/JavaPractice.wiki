@@ -17,6 +17,7 @@
 15. [Super Ugly Number](#super-ugly-number)
 16. [Bulb Switcher](#bulb-switcher)
 17. [Power of Three](#power-of-three)
+18. [Number of Digit One](#number-of-digit-one)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -418,6 +419,28 @@ public boolean isPowerOfThree(int n) {
     return n==1;
 }
 ```
+
+##Number of Digit One
+Q: Given an integer n, count the total number of digit 1 appearing in all non-negative integers less than or equal to n.   
+```
+public int countDigitOne(int n) {
+    int base=1, left=0, cnt=0;
+    while(n>0) {
+        int mod=n%10, div=n/10;
+        cnt += base*div;
+        if(mod>1) {
+            cnt += base;
+        } else if(mod==1) {
+            cnt += left+1;
+        }
+        n = div;
+        left = mod*base+left;
+        base *= 10;
+    }
+    return cnt;
+}
+```
+
 
 
 
