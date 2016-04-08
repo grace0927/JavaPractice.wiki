@@ -22,6 +22,7 @@
 20. [Maximal Square](#maximal-square)
 21. [Maximum Product Subarray](#maximum-product-subarray)
 22. [Best Time to Buy and Sell Stock with Cooldown](#best-time-to-buy-and-sell-stock-with-cooldown)
+23. [Counting Bits](#counting-bits)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -583,6 +584,33 @@ public int maxProfit(int[] prices) {
         
 }
 ```
+
+##Counting Bits
+Q: Given a non negative integer number num. For every numbers i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation and return them as an array. Follow up: It is very easy to come up with a solution with run time O(n*sizeof(integer)). But can you do it in linear time O(n) /possibly in a single pass? Space complexity should be O(n). Can you do it like a boss? Do it without using any builtin function like __builtin_popcount in c++ or in any other language.   
+```
+public int[] countBits(int num) {
+    int[] res = new int[num+1];
+    res[0] = 0;
+    int base=1;
+    while(base<=num) {
+        for(int i=0; i<base; i++) {
+            if(base+i>num) {
+                return res;
+            }
+            res[base+i] = res[i]+1;
+        }
+        base<<=1;
+    }
+    return res;
+}
+// better idea
+public int[] countBits(int num) {
+    int[] f = new int[num + 1];
+    for (int i=1; i<=num; i++) f[i] = f[i >> 1] + (i & 1);
+    return f;
+}
+```
+
 
 
 

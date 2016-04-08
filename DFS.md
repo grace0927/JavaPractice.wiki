@@ -19,6 +19,7 @@
 17. [Course Schedule](#course-schedule)
 18. [Binary Tree Paths](#binary-tree-paths)
 19. [Longest Increasing Path in a Matrix](#longest-increasing-path-in-a-matrix)
+20. [House Robber III](#house-robber-iii)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -674,7 +675,27 @@ private void helper(int[][] matrix, int[][] dp, int r, int c) {
 }
 ```
 
-
+##House Robber III
+Q: The thief has found himself a new place for his thievery again. There is only one entrance to this area, called the "root." Besides the root, each house has one and only one parent house. After a tour, the smart thief realized that "all houses in this place forms a binary tree". It will automatically contact the police if two directly-linked houses were broken into on the same night. Determine the maximum amount of money the thief can rob tonight without alerting the police.   
+```
+public int rob(TreeNode root) {
+    if(root==null) {
+        return 0;
+    }
+    int left = rob(root.left);
+    int right = rob(root.right);
+    int base = root.val;
+    if(root.left!=null) {
+        base += rob(root.left.left);
+        base += rob(root.left.right);
+    }
+    if(root.right!=null) {
+        base += rob(root.right.left);
+        base += rob(root.right.right);
+    }
+    return Math.max(base, left+right);
+}
+```
 
 
 
