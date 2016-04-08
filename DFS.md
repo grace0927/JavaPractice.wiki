@@ -18,6 +18,7 @@
 16. [Number of Islands](#number-of-islands)
 17. [Course Schedule](#course-schedule)
 18. [Binary Tree Paths](#binary-tree-paths)
+19. [Longest Increasing Path in a Matrix](#longest-increasing-path-in-a-matrix)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -623,6 +624,53 @@ public List<String> binaryTreePaths(TreeNode root) {
     }
     
     return list;
+}
+```
+
+##Longest Increasing Path in a Matrix
+Q: Given an integer matrix, find the length of the longest increasing path. From each cell, you can either move to four directions: left, right, up or down. You may NOT move diagonally or move outside of the boundary (i.e. wrap-around is not allowed).   
+```
+public int longestIncreasingPath(int[][] matrix) {
+    int row = matrix.length;
+    if(row==0) {
+        return 0;
+    }
+    
+    int col=matrix[0].length, max=0;
+    int[][] dp = new int[row][col];
+    
+    for(int i=0; i<row; i++) {
+        for(int j=0; j<col; j++) {
+            if(dp[i][j]==0) {
+                helper(matrix, dp, i, j);
+            }
+            max = Math.max(max, dp[i][j]);
+        }
+    }
+    
+    return max;
+}
+
+private void helper(int[][] matrix, int[][] dp, int r, int c) {
+    dp[r][c] = 1;
+    for(int i=-1; i<2; i+=2) {
+        if(r+i>=0 && r+i<matrix.length) {
+            if(matrix[r+i][c]>matrix[r][c]) {
+                if(dp[r+i][c]==0) {
+                    helper(matrix, dp, r+i, c);
+                }
+                dp[r][c] = Math.max(dp[r][c], dp[r+i][c]+1);
+            }
+        }
+        if(c+i>=0 && c+i<matrix[0].length) {
+            if(matrix[r][c+i]>matrix[r][c]) {
+                if(dp[r][c+i]==0) {
+                    helper(matrix, dp, r, c+i);
+                }
+                dp[r][c] = Math.max(dp[r][c], dp[r][c+i]+1);
+            }
+        }
+    }
 }
 ```
 

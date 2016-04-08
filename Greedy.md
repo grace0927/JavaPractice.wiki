@@ -6,6 +6,7 @@
 4. [Candy](#candy)
 5. [Gas Station](#gas-station)
 6. [Patching Array](#patching-array)
+7. [Remove Duplicate Letters](#remove-duplicate-letters)
 
 ##Jump Game   
 Q: Given an array of non-negative integers, you are initially positioned at the first index of the array. Each element in the array represents your maximum jump length at that position. Determine if you are able to reach the last index. For example:A = [2,3,1,1,4], return true.A = [3,2,1,0,4], return false.   
@@ -131,6 +132,39 @@ public int minPatches(int[] nums, int n) {
     return (int)cnt;
 }
 ```
+
+##Remove Duplicate Letters
+Q: Given a string which contains only lowercase letters, remove duplicate letters so that every letter appear once and only once. You must make sure your result is the smallest in lexicographical order among all possible results.   
+```
+public String removeDuplicateLetters(String s) {
+    int[] map = new int[26];
+    for(int i=0; i<s.length(); i++) {
+        map[s.charAt(i)-'a']++;
+    }
+    
+    LinkedList<Character> stack = new LinkedList<>();
+    for(int i=0; i<s.length(); i++) {
+        char cur = s.charAt(i);
+        if(stack.contains(cur)) {
+            map[cur-'a']--;
+            continue;
+        }
+        while(!stack.isEmpty() && stack.peekLast()>=cur && map[stack.peekLast()-'a']>0) {
+            stack.pollLast();
+        }
+        stack.add(cur);
+        map[cur-'a']--;
+    }
+    
+    StringBuilder sb = new StringBuilder();
+    while(!stack.isEmpty()) {
+        sb.insert(0, stack.pollLast());
+    }
+    
+    return sb.toString();
+}
+```
+
 
 
 

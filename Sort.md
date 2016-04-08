@@ -2,6 +2,7 @@
 
 1. [Insertion Sort List](#insertion-sort-list)
 2. [Largest Number](#largest-number)
+3. [Wiggle Sort II](#wiggle-sort-ii)
 
 
 ##Insertion Sort List
@@ -56,3 +57,35 @@ public String largestNumber(int[] nums) {
     return (sb.charAt(0)=='0')?"0":sb.toString();
 }
 ```
+
+##Wiggle Sort II
+Q: Given an unsorted array nums, reorder it such that nums[0] < nums[1] > nums[2] < nums[3].... Note: You may assume all input has valid answer. Follow Up: Can you do it in O(n) time and/or in-place with O(1) extra space?   
+better sol ref: https://leetcode.com/discuss/77115/o-n-time-o-1-space-solution-with-detail-explanations   
+```
+public void wiggleSort(int[] nums) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>();
+    for(int i=0; i<nums.length; i++) {
+        heap.offer(nums[i]);
+    }
+    int end = (nums.length%2==0)?nums.length-2:nums.length-1;
+    for(int i=end; i>=0; i-=2) {
+        nums[i] = heap.poll();
+    }
+    end = (nums.length%2==0)?nums.length-1:nums.length-2;
+    for(int i=end; i>=0; i-=2) {
+        nums[i] = heap.poll();
+    }
+}
+// better implement
+public void wiggleSort(int[] nums) {
+    Arrays.sort(nums);
+    int[] copy = Arrays.copyOf(nums, nums.length);
+    int smallEndIndex = (nums.length+1)/2-1;
+    int largeEndIndex = nums.length-1;
+    for (int i=0;i<nums.length;i++)
+        nums[i] = i%2==0?copy[smallEndIndex-i/2]:copy[largeEndIndex-i/2];
+}
+```
+
+
+
