@@ -2,6 +2,7 @@
 
 1. [Median of Two Sorted Arrays](#median-of-two-sorted-arrays)
 2. [Merge k Sorted Lists](#merge-k-sorted-lists)
+3. [Different Ways to Add Parentheses](#different-ways-to-add-parentheses)
 
 ##Median of Two Sorted Arrays   
 Q: There are two sorted arrays nums1 and nums2 of size m and n respectively. Find the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).   
@@ -98,3 +99,48 @@ private ListNode mergeTwo(ListNode one, ListNode two) {
     return head.next;
 }
 ```
+
+##Different Ways to Add Parentheses
+Q: Given a string of numbers and operators, return all possible results from computing all the different possible ways to group numbers and operators. The valid operators are +, - and *.   
+```
+public List<Integer> diffWaysToCompute(String input) {
+    int cur=0;
+    boolean num = true;
+    List<Integer> list = new ArrayList<>();
+    
+    for(int i=0; i<input.length(); i++) {
+        if(input.charAt(i)=='+' || input.charAt(i)=='-' || input.charAt(i)=='*') {
+            for(int j:diffWaysToCompute(input.substring(0, i))) {
+                for(int k:diffWaysToCompute(input.substring(i+1))) {
+                    list.add(op(j, input.charAt(i), k));
+                }
+            }
+            num = false;
+        }
+    }
+    
+    if(num) {
+        list.add(Integer.parseInt(input.substring(0)));
+    }
+    
+    return list;
+}
+
+private int op(int a, char op, int b) {
+    int res = 0;
+    switch(op) {
+        case '+':
+            res = a+b;
+            break;
+        case '-':
+            res = a-b;
+            break;
+        case '*':
+            res = a*b;
+            break;
+    }
+    return res;
+}
+```
+
+
