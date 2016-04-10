@@ -3,6 +3,7 @@
 1. [Insertion Sort List](#insertion-sort-list)
 2. [Largest Number](#largest-number)
 3. [Wiggle Sort II](#wiggle-sort-ii)
+4. [Maximum Gap](#maximum-gap)
 
 
 ##Insertion Sort List
@@ -86,6 +87,48 @@ public void wiggleSort(int[] nums) {
         nums[i] = i%2==0?copy[smallEndIndex-i/2]:copy[largeEndIndex-i/2];
 }
 ```
+
+##Maximum Gap
+Q: Given an unsorted array, find the maximum difference between the successive elements in its sorted form. Try to solve it in linear time/space. Return 0 if the array contains less than 2 elements. You may assume all elements in the array are non-negative integers and fit in the 32-bit signed integer range.   
+```
+// bucket sort
+public int maximumGap(int[] nums) {
+    if(nums.length<2) {
+        return 0;
+    }
+    int min=Integer.MAX_VALUE, max=Integer.MIN_VALUE, n=nums.length;
+    for(int i=0; i<n; i++) {
+        min = Math.min(min, nums[i]);
+        max = Math.max(max, nums[i]);
+    }
+    
+    int len = max-min;
+    int size = len/n+1;
+    int[][] bucket = new int[n][2];
+    
+    for(int i=0; i<n; i++) {
+        int idx = (nums[i]-min)/size;
+        if(bucket[idx][0]==0 || bucket[idx][0]>nums[i]) {
+            bucket[idx][1] = (bucket[idx][1]==0)?bucket[idx][0]:bucket[idx][1];
+            bucket[idx][0] = nums[i];
+        } else if(bucket[idx][1]==0 || bucket[idx][1]<nums[i]) {
+            bucket[idx][1] = nums[i];
+        }
+    }
+    
+    int last=min, gap=0;
+    for(int i=0; i<n; i++) {
+        gap = Math.max(gap, bucket[i][0]-last);
+        last = Math.max(last, bucket[i][0]);
+        gap = Math.max(gap, bucket[i][1]-last);
+        last = Math.max(last, bucket[i][1]);
+    }
+    
+    return gap;
+}
+// radix sort ref: https://leetcode.com/discuss/18487/i-solved-it-using-radix-sort
+```
+
 
 
 
