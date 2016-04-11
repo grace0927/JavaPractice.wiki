@@ -23,6 +23,7 @@
 21. [Maximum Product Subarray](#maximum-product-subarray)
 22. [Best Time to Buy and Sell Stock with Cooldown](#best-time-to-buy-and-sell-stock-with-cooldown)
 23. [Counting Bits](#counting-bits)
+24. [Wildcard Matching](#wildcard-matching)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -608,6 +609,57 @@ public int[] countBits(int num) {
     int[] f = new int[num + 1];
     for (int i=1; i<=num; i++) f[i] = f[i >> 1] + (i & 1);
     return f;
+}
+```
+
+##Wildcard Matching
+Q: Implement wildcard pattern matching with support for '?' and '*'. '?' Matches any single character. '*' Matches any sequence of characters (including the empty sequence). The matching should cover the entire input string (not partial).   
+```
+// dp
+public boolean isMatch(String s, String p) {
+    int ls=s.length(), lp=p.length();
+    boolean[][] dp = new boolean[ls+1][lp+1];
+    dp[0][0]=true;
+    for(int i=0; i<lp; i++) {
+        dp[0][i+1] = dp[0][i]&&p.charAt(i)=='*';
+    }
+    for(int i=0; i<ls; i++) {
+        char sc = s.charAt(i);
+        for(int j=0; j<lp; j++) {
+            char pc = p.charAt(j);
+            dp[i+1][j+1] = (dp[i][j] && (sc==pc || pc=='?' || pc=='*')) || (p.charAt(j)=='*' && (dp[i][j+1] || dp[i+1][j]));
+        }
+    }
+    return dp[ls][lp];
+}
+// greedy && backtracking
+public boolean isMatch(String s, String p) {
+    int lenS=s.length(), lenP=p.length(), indexS=0, indexP=0, match=0, indexStar=-1;
+    
+    while(indexS < lenS) {
+        char curS = s.charAt(indexS);
+        
+        if(indexP<lenP && (p.charAt(indexP)=='?' || p.charAt(indexP)==curS)) {
+            indexS++;
+            indexP++;
+        } else if(indexP<lenP && p.charAt(indexP)=='*') {
+            indexStar = indexP;
+            match = indexS;
+            indexP++;
+        } else if(indexStar != -1) {
+            indexP = indexStar+1;
+            match++;
+            indexS = match;
+        } else {
+            return false;
+        }
+    }
+    
+    while(indexP<lenP && p.charAt(indexP)=='*') {
+        indexP++;
+    }
+    
+    return (indexP==lenP);
 }
 ```
 

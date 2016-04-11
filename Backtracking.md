@@ -18,6 +18,7 @@
 16. [Add and Search Word - Data structure design](#add-and-search-word-data-structure-design)
 17. [Combination Sum III](#combination-sum-iii)
 18. [Additive Number](#additive-number)
+19. [Regular Expression Matching](#regular-expression-matching)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -694,6 +695,103 @@ private String helper(String a, String b, int n) {
     return sb.toString();
 }
 ```
+
+##Regular Expression Matching
+Q: Implement regular expression matching with support for '.' and '*'. '.' Matches any single character. '*' Matches zero or more of the preceding element. The matching should cover the entire input string (not partial).   
+```
+// backtracking
+public boolean isMatch(String s, String p) {
+    return helper(s, 0, p, 0);
+}
+
+private boolean helper(String s, int ss, String p, int ps) {
+    if(ss<s.length() && ps==p.length()) {
+        return false;
+    }
+    char last = ' ';
+    while(ss<s.length() && ps<p.length()) {
+        char sc = s.charAt(ss);
+        char pc = p.charAt(ps);
+        if(sc==pc || pc=='.') {
+            ss++;
+            ps++;
+            last = pc;
+            continue;
+        } else if(pc=='*') {
+            if(ss>0 && helper(s, ss-1, p, ps+1)) {
+                return true;
+            }
+            if(helper(s, ss, p, ps+1)) {
+                return true;
+            }
+            int tmp=ss;
+            while(tmp<s.length() && (s.charAt(tmp)==last || last=='.')) {
+                if(helper(s, tmp+1, p, ps+1)) {
+                    return true;
+                }
+                tmp++;
+            }
+            return false;
+        } else {
+            return (ps+1<p.length() && p.charAt(ps+1)=='*' && helper(s, ss, p, ps+2));
+        }
+    }
+    
+    while(ps<p.length()) {
+        if(p.charAt(ps)!='*' && (ps+1>=p.length() || p.charAt(ps+1)!='*')) {
+            return false;
+        }
+        if(p.charAt(ps)=='*') {
+            if(ss>0 && helper(s, ss-1, p, ps+1)) {
+                return true;
+            }
+            if(helper(s, ss, p, ps+1)) {
+                return true;
+            }
+            int tmp=ss;
+            while(tmp<s.length() && (s.charAt(tmp)==last || last=='.')) {
+                if(helper(s, tmp+1, p, ps+1)) {
+                    return true;
+                }
+                tmp++;
+            }
+            return false;
+        }
+        ps += 2;
+    }
+    
+    return (ss==s.length() && ps>=p.length());
+}
+// dp
+public boolean isMatch(String s, String p) {
+    int lenS = s.length();
+    int lenP = p.length();
+    boolean[][] table = new boolean[lenS+1][lenP+1];
+    
+    table[0][0] = true;
+    for(int i=0; i<lenS; i++) {
+        table[i+1][0] = false;
+    }
+    for(int i=0; i<lenP; i++) {
+        table[0][i+1] = (i>0 && table[0][i-1] && p.charAt(i)=='*');
+    }
+    
+    for(int i=0; i<lenS; i++) {
+        for(int j=0; j<lenP; j++) {
+            char curS = s.charAt(i);
+            char curP = p.charAt(j);
+            if(curP != '*') {
+                table[i+1][j+1] = (table[i][j] && (curS==curP || curP=='.'));
+            } else {
+                table[i+1][j+1] = ((j>0 && table[i+1][j-1]) || table[i+1][j] || (j>0 && table[i][j+1] && (p.charAt(j-1)=='.' || curS == p.charAt(j-1))));
+            }
+        }
+    }
+    
+    return table[lenS][lenP];
+}
+```
+
 
 
 
