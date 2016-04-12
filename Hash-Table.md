@@ -20,6 +20,7 @@
 18. [H-Index](#h-index)
 19. [Word Pattern](#word-pattern)
 20. [Bulls and Cows](#bulls-and-cows)
+21. [Longest Consecutive Sequence](#longest-consecutive-sequence)
 
 
 ##Two Sum
@@ -598,7 +599,91 @@ public String getHint(String secret, String guess) {
 }
 ```
 
+##Longest Consecutive Sequence
+Q: Given an unsorted array of integers, find the length of the longest consecutive elements sequence. Your algorithm should run in O(n) complexity.   
+```
+public int longestConsecutive(int[] nums) {
+    HashMap<Integer, Integer> map = new HashMap<>();
+    HashSet<Integer> set = new HashSet<>();
+    for(int i=0; i<nums.length; i++) {
+        if(set.contains(nums[i])) {
+            continue;
+        }
+        int top=nums[i], bottom=nums[i];
+        if(map.containsKey(nums[i]+1)) {
+            top = Math.max(map.get(nums[i]+1), nums[i]+1);
+        }
+        if(map.containsKey(nums[i]-1)) {
+            bottom = Math.min(map.get(nums[i]-1), nums[i]-1);
+        }
+        map.put(top, bottom);
+        map.put(bottom, top);
+        set.add(nums[i]);
+    }
+    
+    int max=0;
+    for(int key:map.keySet()) {
+        max = Math.max(map.get(key)-key+1, max);
+    }
+    
+    return max;
+}
+// another one
+public int longestConsecutive(int[] num) {
+    HashSet<Integer> set = new HashSet<>();
+    int max = 0;
+    
+    for(int i=0; i<num.length; i++) {
+        set.add(num[i]);
+    }
+    
+    for(int i=0; i<num.length; i++) {
+        int key = num[i], len=1, down=key-1, up=key+1;
+        if(!set.contains(key)) {
+            continue;
+        }
+        while(set.contains(down)){
+            set.remove(down--);
+            len++;
+        }
+        while(set.contains(up)) {
+            set.remove(up++);
+            len++;
+        }
+        max = Math.max(max, len);
+    }
+    
+    return max;
+}
+// ref: https://leetcode.com/discuss/18886/my-really-simple-java-o-n-solution-accepted
+public int longestConsecutive(int[] num) {
+    int res = 0;
+    HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+    for (int n : num) {
+        if (!map.containsKey(n)) {
+            int left = (map.containsKey(n - 1)) ? map.get(n - 1) : 0;
+            int right = (map.containsKey(n + 1)) ? map.get(n + 1) : 0;
+            // sum: length of the sequence n is in
+            int sum = left + right + 1;
+            map.put(n, sum);
 
+            // keep track of the max length 
+            res = Math.max(res, sum);
+
+            // extend the length to the boundary(s)
+            // of the sequence
+            // will do nothing if n has no neighbors
+            map.put(n - left, sum);
+            map.put(n + right, sum);
+        }
+        else {
+            // duplicates
+            continue;
+        }
+    }
+    return res;
+}
+```
 
 
 
