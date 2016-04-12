@@ -25,6 +25,8 @@
 23. [Counting Bits](#counting-bits)
 24. [Wildcard Matching](#wildcard-matching)
 25. [Distinct Subsequences](#distinct-subsequences)
+26. [Interleaving String](#interleaving-string)
+27. [Scramble String](#scramble-string)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -689,6 +691,73 @@ public int numDistinct(String s, String t) {
 }
 ```
 
+##Interleaving String
+Q: Given s1, s2, s3, find whether s3 is formed by the interleaving of s1 and s2.   
+good ref: https://leetcode.com/discuss/70689/summary-of-solutions-bfs-dfs-dp    
+```
+public boolean isInterleave(String s1, String s2, String s3) {
+    int l1=s1.length(), l2=s2.length(), l3=s3.length();
+    if(l1+l2!=l3) {
+        return false;
+    }
+    if(l1==0 || l2==0) {
+        return s3.equals(s1+s2);
+    }
+    
+    boolean[][] dp = new boolean[l1+1][l2+1];
+    dp[0][0] = true;
+    for(int i=0; i<l1; i++) {
+        dp[i+1][0] = (s1.charAt(i)==s3.charAt(i))&&dp[i][0];
+    }
+    for(int i=0; i<l2; i++) {
+        dp[0][i+1] = (s2.charAt(i)==s3.charAt(i))&&dp[0][i];
+    }
+    
+    for(int i=0; i<l1; i++) {
+        char c1 = s1.charAt(i);
+        for(int j=0; j<l2; j++) {
+            char c2 = s2.charAt(j);
+            char c3 = s3.charAt(i+j+1);
+            dp[i+1][j+1] = (c2==c3 && dp[i+1][j]) || (c1==c3 && dp[i][j+1]);
+        }
+    }
+    
+    return dp[l1][l2];
+}
+```
+
+##Scramble String
+Q: Given a string s1, we may represent it as a binary tree by partitioning it to two non-empty substrings recursively. Given two strings s1 and s2 of the same length, determine if s2 is a scrambled string of s1.    
+```
+public boolean isScramble(String s1, String s2) {
+    int l1=s1.length(), l2=s2.length();
+    if(l1!=l2) {
+        return false;
+    }
+    
+    boolean[][][] dp = new boolean[l1][l1][l1+1];
+    for(int i=0; i<l1; i++) {
+        char c1 = s1.charAt(i);
+        for(int j=0; j<l1; j++) {
+            char c2 = s2.charAt(j);
+            dp[i][j][1] = (c1==c2);
+        }
+    }
+    
+    for(int i=2; i<=l1; i++) {
+        for(int j=0; j<l1 && j+i<=l1; j++) {
+            for(int k=0; k<l1 && k+i<=l1; k++) {
+                for(int l=1; l<i; l++) {
+                    dp[j][k][i] |= dp[j][k][l] && dp[j+l][k+l][i-l];
+                    dp[j][k][i] |= dp[j][k+i-l][l] && dp[j+l][k][i-l];
+                }
+            }
+        }
+    }
+    
+    return dp[0][0][l1];
+}
+```
 
 
 
