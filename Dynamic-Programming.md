@@ -24,6 +24,7 @@
 22. [Best Time to Buy and Sell Stock with Cooldown](#best-time-to-buy-and-sell-stock-with-cooldown)
 23. [Counting Bits](#counting-bits)
 24. [Wildcard Matching](#wildcard-matching)
+25. [Distinct Subsequences](#distinct-subsequences)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -614,6 +615,7 @@ public int[] countBits(int num) {
 
 ##Wildcard Matching
 Q: Implement wildcard pattern matching with support for '?' and '*'. '?' Matches any single character. '*' Matches any sequence of characters (including the empty sequence). The matching should cover the entire input string (not partial).   
+good ref: https://leetcode.com/discuss/52274/three-solutions-iterative-16ms-180ms-modified-recursion-88ms   
 ```
 // dp
 public boolean isMatch(String s, String p) {
@@ -662,6 +664,31 @@ public boolean isMatch(String s, String p) {
     return (indexP==lenP);
 }
 ```
+
+##Distinct Subsequences
+Q: Given a string S and a string T, count the number of distinct subsequences of T in S. A subsequence of a string is a new string which is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (ie, "ACE" is a subsequence of "ABCDE" while "AEC" is not). Here is an example: S = "rabbbit", T = "rabbit" Return 3.   
+```
+public int numDistinct(String s, String t) {
+    int ls=s.length(), lt=t.length();
+    int[][] dp = new int[ls+1][lt+1];
+    
+    for(int i=0; i<=ls; i++) {
+        dp[i][0] = 1;
+    }
+    
+    for(int i=0; i<ls; i++) {
+        char sc = s.charAt(i);
+        for(int j=0; j<lt; j++) {
+            char tc = t.charAt(j);
+            dp[i+1][j+1] = dp[i][j+1];
+            dp[i+1][j+1] += (sc==tc)?dp[i][j]:0;
+        }
+    }
+    
+    return dp[ls][lt];
+}
+```
+
 
 
 
