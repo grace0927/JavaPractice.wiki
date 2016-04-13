@@ -11,6 +11,7 @@
 9. [Binary Tree Right Side View](#binary-tree-right-side-view)
 10. [Perfect Squares](#perfect-squares)
 11. [Minimum Height Trees](#minimum-height-trees)
+12. [Word Ladder II](#word-ladder-ii)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -407,6 +408,63 @@ private HashSet<Integer> helper(int[] ret, boolean[] visit) {
     return set;
 }
 ```
+
+##Word Ladder II
+Q: Given two words (beginWord and endWord), and a dictionary's word list, find all shortest transformation sequence(s) from beginWord to endWord, such that: Only one letter can be changed at a time Each intermediate word must exist in the word list Note: All words have the same length. All words contain only lowercase alphabetic characters.      
+good ref: https://leetcode.com/discuss/64808/my-concise-java-solution-based-on-bfs-and-dfs   
+```
+public List<List<String>> findLadders(String beginWord, String endWord, Set<String> wordList) {
+    List<List<String>> lists = new ArrayList<>();
+    LinkedList<String> list = new LinkedList<>();
+    list.add(beginWord);
+    if(beginWord.equals(endWord)) {
+        lists.add(list);
+        return lists;
+    }
+    
+    int len = beginWord.length();
+    LinkedList<LinkedList<String>> queue = new LinkedList<>();
+    queue.add(list);
+    wordList.remove(beginWord);
+    
+    while(!queue.isEmpty()) {
+        boolean end = false;
+        LinkedList<LinkedList<String>> tmp = new LinkedList<>();
+        HashSet<String> set = new HashSet<>();
+        while(!queue.isEmpty()) {
+            LinkedList<String> row = queue.poll();
+            String str = row.peekLast();
+            char[] arr = str.toCharArray();
+            for(int i=0; i<len; i++) {
+                char tc = arr[i];
+                for(char c='a'; c<='z'; c++) {
+                    arr[i] = c;
+                    String ns = new String(arr);
+                    if(ns.equals(endWord)) {
+                        end = true;
+                        row.add(ns);
+                        lists.add(new LinkedList<>(row));
+                        row.pollLast();
+                    } else if(wordList.contains(ns)) {
+                        row.add(ns);
+                        set.add(ns);
+                        tmp.add(new LinkedList<>(row));
+                        row.pollLast();
+                    }
+                }
+                arr[i] = tc;
+            }
+        }
+        wordList.removeAll(set);
+        if(!end) {
+            queue = tmp;
+        }
+    }
+    
+    return lists;
+}
+```
+
 
 
 
