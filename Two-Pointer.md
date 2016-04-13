@@ -22,6 +22,7 @@
 20. [Move Zeroes](#move-zeros)
 21. [Find the Duplicate Number](#find-the-duplicate-number)
 22. [Odd Even Linked List](#odd-even-linked-list)
+23. [Minimum Window Substring](#minimum-window-substring)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -636,6 +637,51 @@ public ListNode oddEvenList(ListNode head) {
     return head;
 }
 ```
+
+##Minimum Window Substring
+Q: Given a string S and a string T, find the minimum window in S which will contain all the characters in T in complexity O(n). Note: If there is no such window in S that covers all characters in T, return the empty string "". If there are multiple such windows, you are guaranteed that there will always be only one unique minimum window in S.   
+```
+public String minWindow(String s, String t) {
+    HashMap<Character, Integer> tc = new HashMap<>();
+    for(int i=0; i<t.length(); i++) {
+        char tmp = t.charAt(i);
+        if(!tc.containsKey(tmp)) {
+            tc.put(tmp, 0);
+        }
+        tc.put(tmp, tc.get(tmp)+1);
+    }
+    
+    String res = "";
+    int min=Integer.MAX_VALUE, from=0, len=0;
+    
+    for(int i=0; i<s.length(); i++) {
+        char sc = s.charAt(i);
+        if(tc.containsKey(sc)) {
+            tc.put(sc, tc.get(sc)-1);
+            if(tc.get(sc)>=0) {
+                len++;
+            }
+        }
+        while(len==t.length() && from<s.length()) {
+            char fc = s.charAt(from);
+            if(min>i-from+1) {
+                res = s.substring(from, i+1);
+                min = i-from+1;
+            }
+            if(tc.containsKey(fc)) {
+                tc.put(fc, tc.get(fc)+1);
+                if(tc.get(fc)>0) {
+                    len--;
+                }
+            }
+            from++;
+        }
+    }
+    
+    return res;
+}
+```
+
 
 
 

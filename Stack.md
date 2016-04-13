@@ -10,6 +10,7 @@
 8. [Implement Queue using Stacks](#implement-queue-using-stacks)
 9. [Peeking Iterator](#peeking-iterator)
 10. [Verify Preorder Serialization of a Binary Tree](#verify-preorder-serialization-of-a-binary-tree)
+11. [Maximal Rectangle](#maximal-rectangle)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -318,6 +319,60 @@ public boolean isValidSerialization(String preorder) {
     return stack.isEmpty();
 }
 ```
+
+##Maximal Rectangle
+Q: Given a 2D binary matrix filled with 0's and 1's, find the largest rectangle containing all ones and return its area.   
+dp ref: https://leetcode.com/discuss/20240/share-my-dp-solution   
+```
+public int maximalRectangle(char[][] matrix) {
+    int row=matrix.length;
+    if(row==0) {
+        return 0;
+    }
+    int col=matrix[0].length, area=0;
+    int[] h = new int[col];
+    for(int i=0; i<row; i++) {
+        for(int j=0; j<col; j++) {
+            h[j] = (matrix[i][j]=='1')?h[j]+1:0;
+        }
+        area = Math.max(area, area(h));
+    }
+    return area;
+}
+
+private int area(int[] h) {
+    LinkedList<Integer> idx = new LinkedList<>();
+    LinkedList<Integer> hi = new LinkedList<>();
+    int area = 0;
+    
+    for(int i=0; i<h.length; i++) {
+        while(!hi.isEmpty() && h[i]<=hi.peekLast()) {
+            int ht = hi.pollLast();
+            idx.pollLast();
+            if(idx.isEmpty()) {
+                area = Math.max(i*ht, area);
+            } else {
+                area = Math.max((i-idx.peekLast()-1)*ht, area);
+            }
+        }
+        idx.add(i);
+        hi.add(h[i]);
+    }
+    
+    while(!hi.isEmpty()) {
+        int ht = hi.pollLast();
+        idx.pollLast();
+        if(idx.isEmpty()) {
+            area = Math.max(h.length*ht, area);
+        } else {
+            area = Math.max((h.length-idx.peekLast()-1)*ht, area);
+        }
+    }
+    
+    return area;
+}
+```
+
 
 
 
