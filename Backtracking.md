@@ -19,6 +19,7 @@
 17. [Combination Sum III](#combination-sum-iii)
 18. [Additive Number](#additive-number)
 19. [Regular Expression Matching](#regular-expression-matching)
+20. [Word Break II](#word-break-ii)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -789,6 +790,42 @@ public boolean isMatch(String s, String p) {
     }
     
     return table[lenS][lenP];
+}
+```
+
+##Word Break II
+Q: Given a string s and a dictionary of words dict, add spaces in s to construct a sentence where each word is a valid dictionary word. Return all such possible sentences.   
+```
+public List<String> wordBreak(String s, Set<String> wordDict) {
+    List<String> list = new ArrayList<>();
+    StringBuilder sb = new StringBuilder();
+    HashMap<Integer, Boolean> cache = new HashMap<>();
+    helper(list, s, wordDict, sb, 0, cache);
+    return list;
+}
+
+private void helper(List<String> list, String s, Set<String> dict, StringBuilder sb, int start, HashMap<Integer, Boolean> cache) {
+    if(s.length()==start) {
+        sb.deleteCharAt(sb.length()-1);
+        list.add(new String(sb.toString()));
+        return ;
+    }
+    for(int i=start+1; i<=s.length(); i++) {
+        String str = s.substring(start, i);
+        if(dict.contains(str) && (!cache.containsKey(i) || cache.get(i))) {
+            int ls = sb.length();
+            int ll = list.size();
+            sb.append(str);
+            sb.append(" ");
+            helper(list, s, dict, sb, i, cache);
+            sb.delete(ls, sb.length());
+            if(ll<list.size()) {
+                cache.put(i, true);
+            } else {
+                cache.put(i, false);
+            }
+        }
+    }
 }
 ```
 
