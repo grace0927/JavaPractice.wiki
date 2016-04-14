@@ -28,6 +28,7 @@
 26. [Interleaving String](#interleaving-string)
 27. [Scramble String](#scramble-string)
 28. [Dungeon Game](#dungeon-game)
+29. [Best Time to Buy and Sell Stock III](#best-time-to-buy-and-sell-stock-iii)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -788,6 +789,38 @@ public int calculateMinimumHP(int[][] dungeon) {
     return dp[0][0];
 }
 ```
+
+##Best Time to Buy and Sell Stock III
+Q: Say you have an array for which the ith element is the price of a given stock on day i. Design an algorithm to find the maximum profit. You may complete at most two transactions.   
+```
+public int maxProfit(int[] prices) {
+    int n=prices.length, min=Integer.MAX_VALUE, max=Integer.MIN_VALUE;
+    int[] left = new int[n];
+    int[] right = new int[n];
+    for(int i=0; i<n; i++) {
+        left[i] = (prices[i]>min)?prices[i]-min:0;
+        if(i>0) {
+            left[i] = Math.max(left[i], left[i-1]);
+        }
+        min = Math.min(prices[i], min);
+    }
+    for(int i=n-1; i>=0; i--) {
+        right[i] = (prices[i]<max)?max-prices[i]:0;
+        if(i<n-1) {
+            right[i] = Math.max(right[i], right[i+1]);
+        }
+        max = Math.max(prices[i], max);
+    }
+    
+    max = 0;
+    for(int i=0; i<n; i++) {
+        max = Math.max(max, left[i]+right[i]);
+    }
+    
+    return max;
+}
+```
+
 
 
 
