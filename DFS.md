@@ -20,6 +20,7 @@
 18. [Binary Tree Paths](#binary-tree-paths)
 19. [Longest Increasing Path in a Matrix](#longest-increasing-path-in-a-matrix)
 20. [House Robber III](#house-robber-iii)
+21. [Binary Tree Maximum Path Sum](#binary-tree-maximum-path-sum)
 
 ## Same Tree
 Q: Given two binary trees, write a function to check if they are equal or not. Two binary trees are considered equal if they are structurally identical and the nodes have the same value.   
@@ -696,6 +697,39 @@ public int rob(TreeNode root) {
     return Math.max(base, left+right);
 }
 ```
+
+##Binary Tree Maximum Path Sum
+Q: Given a binary tree, find the maximum path sum. For this problem, a path is defined as any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The path does not need to go through the root.   
+```
+public int maxPathSum(TreeNode root) {
+    HashMap<TreeNode, Integer> cache = new HashMap<>();
+    return helper(root, cache);
+}
+
+private int helper(TreeNode root, HashMap<TreeNode, Integer> cache) {
+    if(root==null) {
+        cache.put(root, 0);
+        return 0;
+    }
+    
+    int left = helper(root.left, cache);
+    int right = helper(root.right, cache);
+    
+    int local = Math.max(root.val, root.val+Math.max(cache.get(root.left), cache.get(root.right)));
+    cache.put(root, local);
+    
+    
+    int max = Math.max(local, cache.get(root.left)+cache.get(root.right)+root.val);
+    if(root.left!=null) {
+        max = Math.max(max, left);
+    }
+    if(root.right!=null) {
+        max = Math.max(max, right);
+    }
+    return max;
+}
+```
+
 
 
 
