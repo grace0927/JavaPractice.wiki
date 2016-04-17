@@ -11,6 +11,7 @@
 9. [Peeking Iterator](#peeking-iterator)
 10. [Verify Preorder Serialization of a Binary Tree](#verify-preorder-serialization-of-a-binary-tree)
 11. [Maximal Rectangle](#maximal-rectangle)
+12. [Flatten Nested List Iterator](#flatten-nested-list-iterator)
 
 ##Valid Parentheses   
 Q: Given a string containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid. The brackets must close in the correct order, "()" and "()[]{}" are all valid but "(]" and "([)]" are not.   
@@ -372,6 +373,63 @@ private int area(int[] h) {
     return area;
 }
 ```
+
+##Flatten Nested List Iterator 
+Q: Given a nested list of integers, implement an iterator to flatten it. Each element is either an integer, or a list -- whose elements may also be integers or other lists.   
+```
+/**
+ * // This is the interface that allows for creating nested lists.
+ * // You should not implement it, or speculate about its implementation
+ * public interface NestedInteger {
+ *
+ *     // @return true if this NestedInteger holds a single integer, rather than a nested list.
+ *     public boolean isInteger();
+ *
+ *     // @return the single integer that this NestedInteger holds, if it holds a single integer
+ *     // Return null if this NestedInteger holds a nested list
+ *     public Integer getInteger();
+ *
+ *     // @return the nested list that this NestedInteger holds, if it holds a nested list
+ *     // Return null if this NestedInteger holds a single integer
+ *     public List<NestedInteger> getList();
+ * }
+ */
+public class NestedIterator implements Iterator<Integer> {
+
+    LinkedList<Integer> queue = new LinkedList<>();
+
+    public NestedIterator(List<NestedInteger> nestedList) {
+        helper(nestedList);
+    }
+    
+    private void helper(List<NestedInteger> nestedList) {
+        for(NestedInteger i:nestedList) {
+            if(!i.isInteger()) {
+                helper(i.getList());
+            } else {
+                queue.add(i.getInteger());
+            }
+        }
+    }
+
+    @Override
+    public Integer next() {
+        return queue.poll();
+    }
+
+    @Override
+    public boolean hasNext() {
+        return !queue.isEmpty();
+    }
+}
+
+/**
+ * Your NestedIterator object will be instantiated and called as such:
+ * NestedIterator i = new NestedIterator(nestedList);
+ * while (i.hasNext()) v[f()] = i.next();
+ */
+```
+
 
 
 
