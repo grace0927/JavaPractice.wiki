@@ -3,6 +3,7 @@
 1. [Median of Two Sorted Arrays](#median-of-two-sorted-arrays)
 2. [Merge k Sorted Lists](#merge-k-sorted-lists)
 3. [Different Ways to Add Parentheses](#different-ways-to-add-parentheses)
+4. [Burst Balloons](#burst-balloons)
 
 ##Median of Two Sorted Arrays   
 Q: There are two sorted arrays nums1 and nums2 of size m and n respectively. Find the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).   
@@ -140,6 +141,36 @@ private int op(int a, char op, int b) {
             break;
     }
     return res;
+}
+```
+
+##Burst Balloons
+Q: Given n balloons, indexed from 0 to n-1. Each balloon is painted with a number on it represented by array nums. You are asked to burst all the balloons. If the you burst balloon i you will get nums[left] * nums[i] * nums[right] coins. Here left and right are adjacent indices of i. After the burst, the left and right then becomes adjacent. Find the maximum coins you can collect by bursting the balloons wisely. Note:  (1) You may imagine nums[-1] = nums[n] = 1. They are not real therefore you can not burst them. (2) 0 ≤ n ≤ 500, 0 ≤ nums[i] ≤ 100   
+```
+public int maxCoins(int[] nums) {
+    int n = nums.length;
+    int[][] cache = new int[n][n];
+    return helper(nums, cache, 0, n-1);
+}
+
+private int helper(int[] nums, int[][] cache, int start, int end) {
+    if(start>end) {
+        return 0;
+    }
+    
+    if(cache[start][end]>0) {
+        return cache[start][end];
+    }
+    
+    for(int i=start; i<=end; i++) {
+        int left=(start>0)?nums[start-1]:1;
+        int right=(end<nums.length-1)?nums[end+1]:1;
+        int prev = helper(nums, cache, start, i-1);
+        int next = helper(nums, cache, i+1, end);
+        cache[start][end] = Math.max(cache[start][end], prev+next+nums[i]*left*right);
+    }
+    
+    return cache[start][end];
 }
 ```
 
