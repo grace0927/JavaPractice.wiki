@@ -9,6 +9,7 @@
 7. [Lowest Common Ancestor of a Binary Search Tree](#lowest-common-ancestor-of-a-binary-search-tree)
 8. [Serialize and Deserialize Binary Tree](#serialize-and-deserialize-binary-tree)
 9. [Lowest Common Ancestor of a Binary Tree](#lowest-common-ancestor-of-a-binary-tree)
+10. [Count of Smaller Numbers After Self](#count-of-smaller-numbers-after-self)
 
 ## Binary Tree Inorder Traversal
 Q: Given a binary tree, return the inorder traversal of its nodes' values. Note: Recursive solution is trivial, could you do it iteratively?   
@@ -248,6 +249,67 @@ private boolean find(TreeNode root, TreeNode p) {
         return true;
     }
     return find(root.left, p) || find(root.right, p);
+}
+```
+
+##Count of Smaller Numbers After Self
+Q: You are given an integer array nums and you have to return a new counts array. The counts array has the property where counts[i] is the number of smaller elements to the right of nums[i].   
+```
+public class Solution {
+    class Node {
+        int val;
+        int cnt;
+        Node left;
+        Node right;
+        public Node(int val) {
+            this.val = val;
+            this.cnt = 0;
+            this.left = null;
+            this.right = null;
+        }
+    }
+    
+    private Node root = null;
+    
+    public List<Integer> countSmaller(int[] nums) {
+        List<Integer> list = new ArrayList<>();
+        for(int i=nums.length-1; i>=0; i--) {
+            Node node = new Node(nums[i]);
+            if(root==null) {
+                root = node;
+                list.add(0);
+            } else {
+                list.add(0, add(root, node));
+            }
+        }
+        return list;
+    }
+    
+    private int add(Node root, Node node) {
+        if(node.val>root.val) {
+            if(root.right==null) {
+                root.right = node;
+                return root.cnt+1;
+            } else {
+                return add(root.right, node)+root.cnt+1;
+            }
+        } else if(node.val<root.val) {
+            root.cnt++;
+            if(root.left==null) {
+                root.left = node;
+                return 0;
+            } else {
+                return add(root.left, node);
+            }
+        } else {
+            if(root.right==null) {
+                root.right = node;
+                return root.cnt;
+            } else {
+                return add(root.right, node)+root.cnt;
+            }
+        }
+    }
 }
 ```
 

@@ -12,6 +12,7 @@
 10. [Perfect Squares](#perfect-squares)
 11. [Minimum Height Trees](#minimum-height-trees)
 12. [Word Ladder II](#word-ladder-ii)
+13. [Remove Invalid Parentheses](#remove-invalid-parentheses)
 
 ## Binary Tree Level Order Traversal
 Q: Given a binary tree, return the level order traversal of its nodes' values. (ie, from left to right, level by level).   
@@ -464,6 +465,58 @@ public List<List<String>> findLadders(String beginWord, String endWord, Set<Stri
     return lists;
 }
 ```
+
+##Remove Invalid Parentheses
+Q: Remove the minimum number of invalid parentheses in order to make the input string valid. Return all possible results. Note: The input string may contain letters other than the parentheses ( and ).   
+dfs ref: http://algobox.org/remove-invalid-parentheses/   
+```
+// bfs
+public List<String> removeInvalidParentheses(String s) {
+    List<String> list = new ArrayList<>();
+    HashSet<String> set = new HashSet<>();
+    set.add(s);
+    while(list.isEmpty()) {
+        HashSet<String> next = new HashSet<>();
+        for(String st:set) {
+            if(isValid(st)) {
+                list.add(st);
+            } else {
+                add(next, st);
+            }
+        }
+        set = next;
+    }
+    return list;
+}
+
+private void add(HashSet<String> list, String s) {
+    StringBuilder sb = new StringBuilder(s);
+    for(int i=0; i<sb.length(); i++) {
+        char c = sb.charAt(i);
+        if(c=='(' || c==')') {
+            sb.deleteCharAt(i);
+            list.add(sb.toString());
+            sb.insert(i, c);
+        }
+    }
+}
+
+private boolean isValid(String s) {
+    int cnt=0;
+    for(int i=0; i<s.length(); i++) {
+        if(s.charAt(i)=='(') {
+            cnt++;
+        } else if(s.charAt(i)==')') {
+            cnt--;
+        }
+        if(cnt<0) {
+            return false;
+        }
+    }
+    return cnt==0;
+}
+```
+
 
 
 
