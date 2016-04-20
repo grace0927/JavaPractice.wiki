@@ -254,6 +254,7 @@ private boolean find(TreeNode root, TreeNode p) {
 
 ##Count of Smaller Numbers After Self
 Q: You are given an integer array nums and you have to return a new counts array. The counts array has the property where counts[i] is the number of smaller elements to the right of nums[i].   
+good ref: http://bookshadow.com/weblog/2015/12/06/leetcode-count-of-smaller-numbers-after-self/    
 ```
 public class Solution {
     class Node {
