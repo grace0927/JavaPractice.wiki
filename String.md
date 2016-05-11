@@ -171,6 +171,7 @@ public String countAndSay(int n) {
 
 #Multiply Strings   
 Q: Given two numbers represented as strings, return multiplication of the numbers as a string. Note: The numbers can be arbitrarily large and are non-negative.   
+better sol ref: https://leetcode.com/discuss/71593/easiest-java-solution-with-graph-explanation   
 ```
 public String multiply(String num1, String num2) {
     if(num1.equals("0") || num2.equals("0")) {
