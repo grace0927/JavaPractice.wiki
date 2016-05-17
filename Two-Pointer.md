@@ -23,6 +23,7 @@
 21. [Find the Duplicate Number](#find-the-duplicate-number)
 22. [Odd Even Linked List](#odd-even-linked-list)
 23. [Minimum Window Substring](#minimum-window-substring)
+24. [Reverse Vowels of a String](#reverse-vowels-of-a-string)
 
 ##Container With Most Water   
 Q: Given n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water.
@@ -682,7 +683,32 @@ public String minWindow(String s, String t) {
 }
 ```
 
-
+##Reverse Vowels of a String
+Q: Write a function that takes a string as input and reverse only the vowels of a string.   
+```
+public String reverseVowels(String s) {
+    char[] arr = s.toCharArray();
+    int start=0, end=arr.length-1;
+    while(start<end) {
+        while(start<end && !isValid(arr[start])) {
+            start++;
+        }
+        while(start<end && !isValid(arr[end])) {
+            end--;
+        }
+        swap(arr, start++, end--);
+    }
+    return new String(arr);
+}
+private boolean isValid(char c) {
+    return c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||c=='A'||c=='E'||c=='I'||c=='O'||c=='U';
+}
+private void swap(char[] arr, int start, int end) {
+    char tmp = arr[start];
+    arr[start] = arr[end];
+    arr[end] = tmp;
+}
+```
 
 
 

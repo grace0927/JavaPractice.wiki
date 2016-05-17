@@ -12,6 +12,7 @@
 11. [Compare Version Numbers](#compare-version-numbers)
 12. [Basic Calculator II](#basic-calculator-ii)
 13. [Integer to English Words](#integer-to-english-words)
+14. [Reverse String](#reverse-string)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -584,6 +585,16 @@ private String say(int num) {
 }
 ```
 
-
+##Reverse String
+Q: Write a function that takes a string as input and returns the string reversed.   
+```
+public String reverseString(String s) {
+    StringBuilder sb = new StringBuilder();
+    for(int i=0; i<s.length(); i++) {
+        sb.insert(0, s.charAt(i));
+    }
+    return sb.toString();
+}
+```
 
 

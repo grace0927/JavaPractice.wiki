@@ -8,6 +8,7 @@
 6. [Power of Two](#power-of-two)
 7. [Single Number III](#single-number-iii)
 8. [Maximum Product of Word Lengths](#maximum-product-of-word-lengths)
+9. [Power of Four](#power-of-four)
 
 ##Single Number
 Q: Given an array of integers, every element appears twice except for one. Find that single one. Note: Your algorithm should have a linear runtime complexity. Could you implement it without using extra memory?   
@@ -174,5 +175,16 @@ public int maxProduct(String[] words) {
 }
 ```
 
-
+##Power of Four
+Q: Given an integer (signed 32 bits), write a function to check whether it is a power of 4.
+```
+public boolean isPowerOfFour(int num) {
+    int cnt=0, n=num;
+    while(num>0) {
+        cnt++;
+        num >>= 1;
+    }
+    return n>0 && ((cnt%2)==1) && ((n&(n-1))==0);
+}
+```
 

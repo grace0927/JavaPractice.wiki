@@ -19,6 +19,7 @@
 17. [Power of Three](#power-of-three)
 18. [Number of Digit One](#number-of-digit-one)
 19. [Self Crossing](#self-crossing)
+20. [Integer Break](#integer-break)
 
 ##Reverse Integer   
 Q: Reverse digits of an integer.   
@@ -462,6 +463,21 @@ public boolean isSelfCrossing(int[] x) {
 }
 ```
 
+##Integer Break
+Q: Given a positive integer n, break it into the sum of at least two positive integers and maximize the product of those integers. Return the maximum product you can get.   
+```
+public int integerBreak(int n) {
+    if(n<4) {
+        return n-1;
+    }
+    int res=1;
+    while(n>4) {
+        res*=3;
+        n-=3;
+    }
+    return res*n;
+}
+```
 
 
 
