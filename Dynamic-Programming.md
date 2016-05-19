@@ -29,6 +29,7 @@
 27. [Scramble String](#scramble-string)
 28. [Dungeon Game](#dungeon-game)
 29. [Best Time to Buy and Sell Stock III](#best-time-to-buy-and-sell-stock-iii)
+30. [Palindrome Partitioning II](#palindrome-partitioning-ii)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -821,7 +822,42 @@ public int maxProfit(int[] prices) {
 }
 ```
 
-
+##Palindrome Partitioning II
+Q: Given a string s, partition s such that every substring of the partition is a palindrome. Return the minimum cuts needed for a palindrome partitioning of s.   
+good ref: https://leetcode.com/discuss/9476/solution-does-not-need-table-palindrome-right-uses-only-space   
+```
+public int minCut(String s) {
+    int n = s.length();
+    boolean[][] dp = new boolean[n][n];
+    for(int i=0; i<n; i++) {
+        dp[i][i] = true;
+    }
+    for(int l=1; l<n; l++) {
+        for(int i=0; i<n-l; i++) {
+            dp[i][i+l] = s.charAt(i)==s.charAt(i+l);
+            if(l>1) {
+                 dp[i][i+l] &= dp[i+1][i+l-1];
+            }
+        }
+    }
+    
+    int[] min = new int[n];
+    for(int i=0; i<n; i++) {
+        if(dp[0][i]) {
+            min[i] = 0;
+        } else {
+            min[i] = min[i-1]+1;
+            for(int j=0; j<i; j++) {
+                if(dp[j+1][i]) {
+                    min[i] = Math.min(min[j]+1, min[i]);
+                }
+            }
+        }
+    }
+    
+    return min[n-1];
+}
+```
 
 
 

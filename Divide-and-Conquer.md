@@ -4,6 +4,7 @@
 2. [Merge k Sorted Lists](#merge-k-sorted-lists)
 3. [Different Ways to Add Parentheses](#different-ways-to-add-parentheses)
 4. [Burst Balloons](#burst-balloons)
+5. [Count of Range Sum](#count-of-range-sum)
 
 ##Median of Two Sorted Arrays   
 Q: There are two sorted arrays nums1 and nums2 of size m and n respectively. Find the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).   
@@ -174,4 +175,84 @@ private int helper(int[] nums, int[][] cache, int start, int end) {
 }
 ```
 
+##Count of Range Sum
+Q: Given an integer array nums, return the number of range sums that lie in [lower, upper] inclusive. Range sum S(i, j) is defined as the sum of the elements in nums between indices i and j (i ≤ j), inclusive. Note: A naive algorithm of O(n2) is trivial. You MUST do better than that.   
+```
+public int countRangeSum(int[] nums, int lower, int upper) {
+    return helper(nums, 0, nums.length-1, lower, upper);
+}
+private int helper(int[] nums, int start, int end, int lower, int upper) {
+    if(start>end) {
+        return 0;
+    }
+    if(start==end) {
+        if(nums[start]>=lower && nums[start]<=upper) {
+            return 1;
+        }
+        return 0;
+    }
+    int mid=start+(end-start)/2, cnt=0;
+    long[] lr = new long[mid+1-start], rr = new long[end-mid];
+    for(int i=mid; i>=start; i--) {
+        lr[i-start] = i<mid?nums[i]+lr[i+1-start]:nums[i];
+    }
+    for(int i=mid+1; i<=end; i++) {
+        rr[i-mid-1] = (i>(mid+1))?nums[i]+rr[i-mid-2]:nums[i];
+    }
+    Arrays.sort(rr);
+    for(int i=0; i<mid+1-start; i++) {
+        int l = binarySearchEx(rr, lower-lr[i]);
+        int r = binarySearchIn(rr, upper-lr[i]);
+        cnt += (r-l);
+    }
+    int left = helper(nums, start, mid, lower, upper);
+    int right = helper(nums, mid+1, end, lower, upper);
+    return left+right+cnt;
+}
 
+private int binarySearchIn(long[] arr, long target) {
+    int n=arr.length;
+    if(n<=0) {
+        return 0;
+    }
+    if(target>=arr[n-1]) {
+        return n;
+    }
+    if(target<arr[0]) {
+        return 0;
+    }
+    int start=0, end=n-1;
+    while(start<end) {
+        int mid = start+(end-start)/2;
+        if(target>=arr[mid]) {
+            start = mid+1;
+        } else {
+            end = mid;
+        }
+    }
+    return end;
+}
+
+private int binarySearchEx(long[] arr, long target) {
+    int n=arr.length;
+    if(n<=0) {
+        return 0;
+    }
+    if(target>arr[n-1]) {
+        return n;
+    }
+    if(target<=arr[0]) {
+        return 0;
+    }
+    int start=0, end=n-1;
+    while(start<end) {
+        int mid = start+(end-start)/2;
+        if(target>arr[mid]) {
+            start = mid+1;
+        } else {
+            end = mid;
+        }
+    }
+    return end;
+}
+```
