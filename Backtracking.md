@@ -20,6 +20,7 @@
 18. [Additive Number](#additive-number)
 19. [Regular Expression Matching](#regular-expression-matching)
 20. [Word Break II](#word-break-ii)
+21. [Expression Add Operators](#expression-add-operators)
 
 ##Letter Combinations of a Phone Number   
 Q: Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given below.   
@@ -28,14 +29,14 @@ public List<String> letterCombinations(String digits) {
     if(digits.length()==0) {
         return new ArrayList<>();
     }
-    
+
     int[] num = new int[]{2, 3, 4, 5, 6, 7, 8, 9};
     String[] s = new String[]{"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
     HashMap<Integer, char[]> map = new HashMap<>();
     for(int i=0; i<num.length; i++) {
         map.put(num[i], s[i].toCharArray());
     }
-    
+
     return helper(digits, map);
 }
 
@@ -126,14 +127,14 @@ private boolean isValid(char[][] board, int row, int col, char val) {
             return false;
         }
     }
-    
+
     // col check
     for(int i=0; i<9; i++) {
         if(i!=row && board[i][col]!='.' && board[i][col]==val) {
             return false;
         }
     }
-    
+
     // block check
     int r1 = (row%3==2)?3:0;
     int r2 = (row%3==0)?0:3;
@@ -146,7 +147,7 @@ private boolean isValid(char[][] board, int row, int col, char val) {
     ) {
         return false;
     }
-    
+
     return true;
 }
 ```
@@ -249,7 +250,7 @@ private void helper(List<List<Integer>> lists, LinkedList<Integer> list, int[] n
 ```
 
 ##Permutations II   
-Q: 
+Q:
 ```
 public List<List<Integer>> permuteUnique(int[] nums) {
     Arrays.sort(nums);
@@ -287,15 +288,15 @@ public List<List<String>> solveNQueens(int n) {
     LinkedList<String> list = new LinkedList<>();
     boolean[][] visit = new boolean[n][n];
     char[][] board = new char[n][n];
-    
+
     for(int i=0; i<n; i++) {
         for(int j=0; j<n; j++) {
             board[i][j] = '.';
         }
     }
-    
+
     helper(lists, list, visit, board, 0, n);
-    
+
     return lists;
 }
 
@@ -341,9 +342,9 @@ Q: Given two integers n and k, return all possible combinations of k numbers out
 public List<List<Integer>> combine(int n, int k) {
     List<List<Integer>> lists = new ArrayList<>();
     List<Integer> list = new ArrayList<>();
-    
+
     helper(n, k, 0, lists, list);
-    
+
     return lists;
 }
 
@@ -368,9 +369,9 @@ public List<List<Integer>> subsets(int[] nums) {
     List<List<Integer>> lists = new ArrayList<>();
     List<Integer> list = new ArrayList<>();
     lists.add(new ArrayList<>(list));
-    
+
     helper(nums, 0, lists, list);
-    
+
     return lists;
 }
 
@@ -415,7 +416,7 @@ public boolean exist(char[][] board, String word) {
             }
         }
     }
-    
+
     return false;
 }
 
@@ -423,8 +424,8 @@ private boolean helper(char[][] board, String word, int row, int col, int idx) {
     if(word.length()==idx) {
         return true;
     }
-    if(row<board.length && row>=0 && 
-        col<board[0].length && col>=0 && 
+    if(row<board.length && row>=0 &&
+        col<board[0].length && col>=0 &&
         board[row][col]==word.charAt(idx)) {
         char a = board[row][col];
         board[row][col] = '.';
@@ -436,7 +437,7 @@ private boolean helper(char[][] board, String word, int row, int col, int idx) {
         }
         board[row][col] = a;
     }
-    
+
     return false;
 }
 ```
@@ -454,7 +455,7 @@ For a given n, a gray code sequence is not uniquely defined. For example, [0,2,3
 ```
 public List<Integer> grayCode(int n) {
     List<Integer> list = new ArrayList<>();
-    
+
     if(n==0) {
         list.add(0);
     } else {
@@ -467,7 +468,7 @@ public List<Integer> grayCode(int n) {
             list.add(it.previous()+base);
         }
     }
-    
+
     return list;
 }
 ```
@@ -512,7 +513,7 @@ public List<String> restoreIpAddresses(String s) {
 
 private void helper(List<String> list, StringBuilder sb, int start, int cnt) {
     if(cnt==3) {
-        if(start>=sb.length()-3 && start<sb.length() 
+        if(start>=sb.length()-3 && start<sb.length()
             && Integer.parseInt(sb.substring(start))<256
             && !(start!=sb.length()-1 && sb.charAt(start)=='0')) {
             list.add(sb.toString());
@@ -599,7 +600,7 @@ public class WordDictionary {
     public boolean search(String word) {
         return helper(root, word);
     }
-    
+
     private boolean helper(TrieNode pnt, String word) {
         for(int i=0; i<word.length(); i++) {
             char tmp = word.charAt(i);
@@ -618,7 +619,7 @@ public class WordDictionary {
                 pnt = pnt.map[tmp-'a'];
             }
         }
-        
+
         return pnt.end;
     }
 }
@@ -656,7 +657,7 @@ public boolean isAdditiveNumber(String num) {
     if(n<3) {
         return false;
     }
-    
+
     for(int i=1; i<=n/2; i++) {
         if(num.charAt(0)=='0' && i>1) {
             break;
@@ -673,7 +674,7 @@ public boolean isAdditiveNumber(String num) {
             }
         }
     }
-    
+
     return false;
 }
 
@@ -737,7 +738,7 @@ private boolean helper(String s, int ss, String p, int ps) {
             return (ps+1<p.length() && p.charAt(ps+1)=='*' && helper(s, ss, p, ps+2));
         }
     }
-    
+
     while(ps<p.length()) {
         if(p.charAt(ps)!='*' && (ps+1>=p.length() || p.charAt(ps+1)!='*')) {
             return false;
@@ -760,7 +761,7 @@ private boolean helper(String s, int ss, String p, int ps) {
         }
         ps += 2;
     }
-    
+
     return (ss==s.length() && ps>=p.length());
 }
 // dp
@@ -768,7 +769,7 @@ public boolean isMatch(String s, String p) {
     int lenS = s.length();
     int lenP = p.length();
     boolean[][] table = new boolean[lenS+1][lenP+1];
-    
+
     table[0][0] = true;
     for(int i=0; i<lenS; i++) {
         table[i+1][0] = false;
@@ -776,7 +777,7 @@ public boolean isMatch(String s, String p) {
     for(int i=0; i<lenP; i++) {
         table[0][i+1] = (i>0 && table[0][i-1] && p.charAt(i)=='*');
     }
-    
+
     for(int i=0; i<lenS; i++) {
         for(int j=0; j<lenP; j++) {
             char curS = s.charAt(i);
@@ -788,7 +789,7 @@ public boolean isMatch(String s, String p) {
             }
         }
     }
-    
+
     return table[lenS][lenP];
 }
 ```
@@ -829,8 +830,38 @@ private void helper(List<String> list, String s, Set<String> dict, StringBuilder
 }
 ```
 
+##Expression Add Operators
+Q: Given a string that contains only digits 0-9 and a target value, return all possibilities to add binary operators (not unary) +, -, or * between the digits so they evaluate to the target value.   
+```
+public List<String> addOperators(String num, int target) {
+    List<String> list = new ArrayList<>();
+    for(int i=1; i<=num.length(); i++) {
+        if(num.charAt(0)=='0' && i>1) {
+            break;
+        }
+        String str = num.substring(0, i);
+        long res = Long.parseLong(str);
+        helper(num, i, res, res, target, list, str);
+    }
 
-
-
-
-
+    return list;
+}
+private void helper(String num, int start, long res, long pre, int target, List<String> list, String s) {
+    if(start==num.length()) {
+        if(res==(long)target) {
+            list.add(s);
+        }
+        return ;
+    }
+    for(int i=start+1; i<=num.length(); i++) {
+        if(num.charAt(start)=='0' && i>start+1) {
+            break;
+        }
+        String str = num.substring(start, i);
+        long cur = Long.parseLong(str);
+        helper(num, i, res+cur, cur, target, list, s+"+"+str);
+        helper(num, i, res-cur, -cur, target, list, s+"-"+str);
+        helper(num, i, res-pre+pre*cur, pre*cur, target, list, s+"*"+str);
+    }
+}
+```
