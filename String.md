@@ -13,6 +13,7 @@
 12. [Basic Calculator II](#basic-calculator-ii)
 13. [Integer to English Words](#integer-to-english-words)
 14. [Reverse String](#reverse-string)
+15. [Shortest Palindrome](#shortest-palindrome)
 
 ##Longest Palindromic Substring
 Q: Given a string S, find the longest palindromic substring in S. You may assume that the maximum length of S is 1000, and there exists one unique longest palindromic substring.   
@@ -23,13 +24,13 @@ public String longestPalindrome(String s) {
     boolean[][] dp = new boolean[len][len];
     int start = 0;
     int end = 0;
-    
+
     for(int i=0; i<len; i++) {
         dp[i][i] = true;
         start = i;
         end = i+1;
     }
-    
+
     for(int i=1; i<len; i++) {
         for(int j=0; j<len && i+j<len; j++) {
             if(s.charAt(j)==s.charAt(i+j)) {
@@ -44,7 +45,7 @@ public String longestPalindrome(String s) {
             }
         }
     }
-    
+
     return s.substring(start, end);
 }
 ```
@@ -66,7 +67,7 @@ public String convert(String s, int numRows) {
     int len = s.length();
     List<StringBuilder> list = new ArrayList<>();
     StringBuilder sb = new StringBuilder();
-    
+
     for(int i=0; i<numRows; i++) {
         list.add(new StringBuilder());
     }
@@ -80,7 +81,7 @@ public String convert(String s, int numRows) {
     for(int i=0; i<numRows; i++) {
         sb.append(list.get(i));
     }
-    
+
     return sb.toString();
 }
 ```
@@ -91,7 +92,7 @@ public String longestCommonPrefix(String[] strs) {
     if(strs.length <= 0) {
         return "";
     }
-    
+
     for(int i=1; i<strs.length; i++) {
         if(strs[i].length()<strs[0].length()) {
             strs[0] = strs[0].substring(0, strs[i].length());
@@ -179,7 +180,7 @@ public String multiply(String num1, String num2) {
         return "0";
     }
     String res = new String("");
-    
+
     for(int i=0; i<num2.length(); i++) {
         StringBuilder sb = new StringBuilder();
         for(int j=i+1; j<num2.length(); j++) {
@@ -187,7 +188,7 @@ public String multiply(String num1, String num2) {
         }
         res = add(res, multiply(num1, num2.charAt(i))+sb.toString());
     }
-    
+
     return res;
 }
 
@@ -196,7 +197,7 @@ private String multiply(String num, char a) {
     int cur2 = a-'0';
     int pnt = num.length()-1;
     int cur = 0;
-    
+
     while(pnt>=0) {
         int cur1 = num.charAt(pnt)-'0';
         cur += cur1*cur2;
@@ -207,7 +208,7 @@ private String multiply(String num, char a) {
     if(cur>0) {
         sb.insert(0, cur);
     }
-    
+
     return sb.toString();
 }
 
@@ -262,7 +263,7 @@ private String add(String a, String b) {
     if(flag) {
         sb.insert(0, '1');
     }
-    
+
     return sb.toString();
 }
 ```
@@ -322,7 +323,7 @@ Q: Given an array of words and a length L, format the text such that each line h
 public List<String> fullJustify(String[] words, int maxWidth) {
     int cnt=0, len=0;
     List<String> list = new ArrayList<>();
-    
+
     for(int i=0; i<words.length; i++) {
         int next = len+words[i].length();
         if(next==maxWidth) {
@@ -371,7 +372,7 @@ public List<String> fullJustify(String[] words, int maxWidth) {
         }
         list.add(sb.toString());
     }
-    
+
     return list;
 }
 ```
@@ -518,24 +519,24 @@ public class Solution {
         }
         return Integer.parseInt(num.poll());
     }
-    
+
     private boolean isOp(char a) {
         return a=='*'||a=='/'||a=='+'||a=='-';
     }
-    
+
     private boolean isDigit(String a, int idx) {
         return a.charAt(idx)>='0' && a.charAt(idx)<='9';
     }
-    
+
     private boolean isAdvanceOp(char a) {
         return a=='*'||a=='/';
     }
-    
+
     private String calculate(String b, char op, String a) {
         Operator operator = OperatorFactory.getOp(op);
         return operator.calculate(b, a);
     }
-    
+
 }
 ```
 
@@ -597,4 +598,21 @@ public String reverseString(String s) {
 }
 ```
 
-
+##Shortest Palindrome
+Q: Given a string S, you are allowed to convert it to a palindrome by adding characters in front of it. Find and return the shortest palindrome you can find by performing this transformation.   
+advance sol ref: https://leetcode.com/discuss/64309/clean-kmp-solution-with-super-detailed-explanation   
+```
+public String shortestPalindrome(String s) {
+    int n=s.length(), j=0;
+    for(int i=n-1; i>=0; i--) {
+        if(s.charAt(i)==s.charAt(j)) {
+            j++;
+        }
+    }
+    if(j==n) {
+        return s;
+    }
+    String suffix = s.substring(j);
+    return new StringBuilder(suffix).reverse().toString()+shortestPalindrome(s.substring(0, j))+suffix;
+}
+```
