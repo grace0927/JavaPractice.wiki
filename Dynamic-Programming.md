@@ -30,6 +30,7 @@
 28. [Dungeon Game](#dungeon-game)
 29. [Best Time to Buy and Sell Stock III](#best-time-to-buy-and-sell-stock-iii)
 30. [Palindrome Partitioning II](#palindrome-partitioning-ii)
+31. [Best Time to Buy and Sell Stock IV](#best-time-to-buy-and-sell-stock-iv)
 
 ##Longest Valid Parentheses   
 Q: Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parentheses substring. For "(()", the longest valid parentheses substring is "()", which has length = 2. Another example is ")()())", where the longest valid parentheses substring is "()()", which has length = 4.   
@@ -64,7 +65,7 @@ Q: A robot is located at the top-left corner of a m x n grid (marked 'Start' in 
 ```
 public int uniquePaths(int m, int n) {
     int[][] dp = new int[m][n];
-    
+
     // initialize
     for(int i=0; i<m; i++) {
         dp[i][0] = 1;
@@ -72,14 +73,14 @@ public int uniquePaths(int m, int n) {
     for(int i=0; i<n; i++) {
         dp[0][i] = 1;
     }
-    
+
     // dynamic programming
     for(int i=1; i<m; i++) {
         for(int j=1; j<n; j++) {
             dp[i][j] = dp[i-1][j]+dp[i][j-1];
         }
     }
-    
+
     return dp[m-1][n-1];
 }
 ```
@@ -94,7 +95,7 @@ public int uniquePathsWithObstacles(int[][] obstacleGrid) {
     }
     int col=obstacleGrid[0].length;
     int[][] dp = new int[row][col];
-    
+
     // initialize
     boolean block = false;
     for(int i=0; i<row; i++) {
@@ -110,14 +111,14 @@ public int uniquePathsWithObstacles(int[][] obstacleGrid) {
         }
         dp[0][i] = (block)?0:1;
     }
-    
+
     // dynamic programming
     for(int i=1; i<row; i++) {
         for(int j=1; j<col; j++) {
             dp[i][j] = (obstacleGrid[i][j]==1)?0:dp[i-1][j]+dp[i][j-1];
         }
     }
-    
+
     return dp[row-1][col-1];
 }
 ```
@@ -132,7 +133,7 @@ public int minPathSum(int[][] grid) {
     int row = grid.length;
     int col = grid[0].length;
     int[] dp = new int[col];
-    
+
     for(int i=0; i<row; i++) {
         dp[0] += grid[i][0];
         for(int j=1; j<col; j++) {
@@ -140,7 +141,7 @@ public int minPathSum(int[][] grid) {
             dp[j] = offset+grid[i][j];
         }
     }
-    
+
     return dp[col-1];
 }
 ```
@@ -152,14 +153,14 @@ public int climbStairs(int n) {
     if(n<=1) {
         return 1;
     }
-    
+
     int prev=1, cur=2;
     for(int i=2; i<n; i++) {
         int tmp = cur+prev;
         prev = cur;
         cur = tmp;
     }
-    
+
     return cur;
 }
 ```
@@ -170,11 +171,11 @@ Q: Given two words word1 and word2, find the minimum number of steps required to
 public int minDistance(String word1, String word2) {
     int row=word1.length(), col=word2.length();
     int[][] dp = new int[row+1][col+1];
-    
+
     for(int i=0; i<=col; i++) {
         dp[0][i] = i;
     }
-    
+
     for(int i=1; i<=row; i++) {
         dp[i][0] = i;
         for(int j=1; j<=col; j++) {
@@ -183,7 +184,7 @@ public int minDistance(String word1, String word2) {
             dp[i][j] = Math.min(dp[i][j], dp[i][j-1]+1);
         }
     }
-    
+
     return dp[row][col];
 }
 ```
@@ -319,7 +320,7 @@ public boolean wordBreak(String s, Set<String> wordDict) {
             }
         }
     }
-    
+
     return set.contains(s.length());
 }
 ```
@@ -435,7 +436,7 @@ Q: Given a 2D matrix matrix, find the sum of the elements inside the rectangle d
 ```
 public class NumMatrix {
     private int[][] sums;
-    
+
     public NumMatrix(int[][] matrix) {
         if(matrix!=null && matrix.length>0) {
         sums = new int[matrix.length][matrix[0].length];
@@ -478,7 +479,7 @@ private int helper(int[] coins, int amount, int[] dp) {
     if(amount<=0) {
         return (amount==0)?0:-1;
     }
-    
+
     int res=Integer.MIN_VALUE;
     for(int i=0; i<coins.length; i++) {
         if(amount<coins[i]) {
@@ -490,10 +491,10 @@ private int helper(int[] coins, int amount, int[] dp) {
             res = (res>=0)?Math.min(res, tmp+1):tmp+1;
         }
     }
-    
+
     res = Math.max(res, -1);
     dp[amount] = res;
-    
+
     return res;
 }
 ```
@@ -536,7 +537,7 @@ public int maxProduct(int[] nums) {
     if(n==0) {
         return 0;
     }
-    
+
     int max=1, min=1, res=Integer.MIN_VALUE;
     for(int i=0; i<n; i++) {
         if(nums[i]<0) {
@@ -549,7 +550,7 @@ public int maxProduct(int[] nums) {
         }
         res = Math.max(res, max);
     }
-    
+
     return res;
 }
 ```
@@ -588,7 +589,7 @@ public int maxProfit(int[] prices) {
         sell = Math.max(prev_buy + price, prev_sell);
     }
     return sell;
-        
+
 }
 ```
 
@@ -642,10 +643,10 @@ public boolean isMatch(String s, String p) {
 // greedy && backtracking
 public boolean isMatch(String s, String p) {
     int lenS=s.length(), lenP=p.length(), indexS=0, indexP=0, match=0, indexStar=-1;
-    
+
     while(indexS < lenS) {
         char curS = s.charAt(indexS);
-        
+
         if(indexP<lenP && (p.charAt(indexP)=='?' || p.charAt(indexP)==curS)) {
             indexS++;
             indexP++;
@@ -661,11 +662,11 @@ public boolean isMatch(String s, String p) {
             return false;
         }
     }
-    
+
     while(indexP<lenP && p.charAt(indexP)=='*') {
         indexP++;
     }
-    
+
     return (indexP==lenP);
 }
 ```
@@ -676,11 +677,11 @@ Q: Given a string S and a string T, count the number of distinct subsequences of
 public int numDistinct(String s, String t) {
     int ls=s.length(), lt=t.length();
     int[][] dp = new int[ls+1][lt+1];
-    
+
     for(int i=0; i<=ls; i++) {
         dp[i][0] = 1;
     }
-    
+
     for(int i=0; i<ls; i++) {
         char sc = s.charAt(i);
         for(int j=0; j<lt; j++) {
@@ -689,7 +690,7 @@ public int numDistinct(String s, String t) {
             dp[i+1][j+1] += (sc==tc)?dp[i][j]:0;
         }
     }
-    
+
     return dp[ls][lt];
 }
 ```
@@ -706,7 +707,7 @@ public boolean isInterleave(String s1, String s2, String s3) {
     if(l1==0 || l2==0) {
         return s3.equals(s1+s2);
     }
-    
+
     boolean[][] dp = new boolean[l1+1][l2+1];
     dp[0][0] = true;
     for(int i=0; i<l1; i++) {
@@ -715,7 +716,7 @@ public boolean isInterleave(String s1, String s2, String s3) {
     for(int i=0; i<l2; i++) {
         dp[0][i+1] = (s2.charAt(i)==s3.charAt(i))&&dp[0][i];
     }
-    
+
     for(int i=0; i<l1; i++) {
         char c1 = s1.charAt(i);
         for(int j=0; j<l2; j++) {
@@ -724,7 +725,7 @@ public boolean isInterleave(String s1, String s2, String s3) {
             dp[i+1][j+1] = (c2==c3 && dp[i+1][j]) || (c1==c3 && dp[i][j+1]);
         }
     }
-    
+
     return dp[l1][l2];
 }
 ```
@@ -737,7 +738,7 @@ public boolean isScramble(String s1, String s2) {
     if(l1!=l2) {
         return false;
     }
-    
+
     boolean[][][] dp = new boolean[l1][l1][l1+1];
     for(int i=0; i<l1; i++) {
         char c1 = s1.charAt(i);
@@ -746,7 +747,7 @@ public boolean isScramble(String s1, String s2) {
             dp[i][j][1] = (c1==c2);
         }
     }
-    
+
     for(int i=2; i<=l1; i++) {
         for(int j=0; j<l1 && j+i<=l1; j++) {
             for(int k=0; k<l1 && k+i<=l1; k++) {
@@ -757,7 +758,7 @@ public boolean isScramble(String s1, String s2) {
             }
         }
     }
-    
+
     return dp[0][0][l1];
 }
 ```
@@ -773,11 +774,11 @@ public int calculateMinimumHP(int[][] dungeon) {
     int col = dungeon[0].length;
     int[][] dp = new int[row][col];
     dp[row-1][col-1] = (dungeon[row-1][col-1]>=0)?1:-dungeon[row-1][col-1]+1;
-    
+
     for(int i=col-2; i>=0; i--) {
         dp[row-1][i] = (dungeon[row-1][i]>=dp[row-1][i+1])?1:(dp[row-1][i+1]-dungeon[row-1][i]);
     }
-    
+
     for(int i=row-2; i>=0; i--) {
         dp[i][col-1] = (dungeon[i][col-1]>=dp[i+1][col-1])?1:(dp[i+1][col-1]-dungeon[i][col-1]);
         for(int j=col-2; j>=0; j--) {
@@ -786,7 +787,7 @@ public int calculateMinimumHP(int[][] dungeon) {
             dp[i][j] = Math.min(r, d);
         }
     }
-    
+
     return dp[0][0];
 }
 ```
@@ -812,12 +813,12 @@ public int maxProfit(int[] prices) {
         }
         max = Math.max(prices[i], max);
     }
-    
+
     max = 0;
     for(int i=0; i<n; i++) {
         max = Math.max(max, left[i]+right[i]);
     }
-    
+
     return max;
 }
 ```
@@ -840,7 +841,7 @@ public int minCut(String s) {
             }
         }
     }
-    
+
     int[] min = new int[n];
     for(int i=0; i<n; i++) {
         if(dp[0][i]) {
@@ -854,14 +855,37 @@ public int minCut(String s) {
             }
         }
     }
-    
+
     return min[n-1];
 }
 ```
 
+##Best Time to Buy and Sell Stock IV
+Q: Say you have an array for which the ith element is the price of a given stock on day i. Design an algorithm to find the maximum profit. You may complete at most k transactions. Note:You may not engage in multiple transactions at the same time (ie, you must sell the stock before you buy again).   
+```
+public int maxProfit(int k, int[] prices) {
+    int n = prices.length;
+    if(k>n/2) {
+        return max(prices);
+    }
 
+    int[][] balance = new int[k+1][n];
+    int[][] profit = new int[k+1][n];
+    int max = Integer.MIN_VALUE;
+    for(int i=1; i<=k; i++) {
+        for(int j=0; j<n; j++) {
+            balance[i][j] = (j==0)?-prices[j]:Math.max(profit[i-1][j-1]-prices[j], balance[i][j-1]);
+            profit[i][j] = (j==0)?0:Math.max(balance[i][j]+prices[j], profit[i][j-1]);
+        }
+    }
 
-
-
-
-
+    return profit[k][n-1];
+}
+private int max(int[] prices) {
+    int max = 0;
+    for(int i=1; i<prices.length; i++) {
+        max += Math.max(prices[i]-prices[i-1], 0);
+    }
+    return max;
+}
+```
