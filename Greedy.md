@@ -201,6 +201,20 @@ private int[] maxArray(int[] num, int n) {
     return res;
 }
 
+// better maxArray
+public int[] getMaxArray(int[] nums, int k) {
+    int[] res = new int[k];
+    int len = 0;
+    for (int i = 0; i < nums.length; i++) {
+        while (len > 0 && len + nums.length - i > k && res[len - 1] < nums[i]) {
+            len--;
+        }
+        if (len < k)
+            res[len++] = nums[i];
+    }
+    return res;
+}
+
 private int[] merge(int[] a, int[] b) {
     int la=a.length, lb=b.length, l=la+lb;
     int[] res = new int[l];
