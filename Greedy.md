@@ -7,13 +7,14 @@
 5. [Gas Station](#gas-station)
 6. [Patching Array](#patching-array)
 7. [Remove Duplicate Letters](#remove-duplicate-letters)
+8. [Create Maximum Number](#create-maximum-number)
 
 ##Jump Game   
 Q: Given an array of non-negative integers, you are initially positioned at the first index of the array. Each element in the array represents your maximum jump length at that position. Determine if you are able to reach the last index. For example:A = [2,3,1,1,4], return true.A = [3,2,1,0,4], return false.   
 ```
 public boolean canJump(int[] nums) {
     int max=0, pnt=0;
-    
+
     while(pnt<=max) {
         max = Math.max(max, pnt+nums[pnt]);
         if(max>=nums.length-1) {
@@ -21,7 +22,7 @@ public boolean canJump(int[] nums) {
         }
         pnt++;
     }
-    
+
     return false;
 }
 ```
@@ -34,7 +35,7 @@ The minimum number of jumps to reach the last index is 2. (Jump 1 step from inde
 ```
 public int jump(int[] nums) {
     int step=0, max=0, prev=0;
-    
+
     for(int i=0; i<nums.length-1; i++) {
         if(i>prev) {
             step++;
@@ -46,7 +47,7 @@ public int jump(int[] nums) {
         }
         max = Math.max(max, reach);
     }
-    
+
     return step;
 }
 ```
@@ -72,7 +73,7 @@ public int candy(int[] ratings) {
         return n;
     }
     int[] arr = new int[n];
-    
+
     for(int i=1; i<n; i++) {
         if(ratings[i]>ratings[i-1]) {
             arr[i] = arr[i-1]+1;
@@ -86,7 +87,7 @@ public int candy(int[] ratings) {
     for(int i=0; i<n; i++) {
         candy += arr[i];
     }
-    
+
     return candy;
 }
 ```
@@ -128,7 +129,7 @@ public int minPatches(int[] nums, int n) {
             cur += cur;
         }
     }
-    
+
     return (int)cnt;
 }
 ```
@@ -141,7 +142,7 @@ public String removeDuplicateLetters(String s) {
     for(int i=0; i<s.length(); i++) {
         map[s.charAt(i)-'a']++;
     }
-    
+
     LinkedList<Character> stack = new LinkedList<>();
     for(int i=0; i<s.length(); i++) {
         char cur = s.charAt(i);
@@ -155,18 +156,78 @@ public String removeDuplicateLetters(String s) {
         stack.add(cur);
         map[cur-'a']--;
     }
-    
+
     StringBuilder sb = new StringBuilder();
     while(!stack.isEmpty()) {
         sb.insert(0, stack.pollLast());
     }
-    
+
     return sb.toString();
 }
 ```
 
+##Create Maximum Number
+Q: Given two arrays of length m and n with digits 0-9 representing two numbers. Create the maximum number of length k <= m + n from digits of the two. The relative order of the digits from the same array must be preserved. Return an array of the k digits. You should try to optimize your time and space complexity.   
+```
+public int[] maxNumber(int[] nums1, int[] nums2, int k) {
+    int[] res = new int[k];
+    for(int i=0; i<=k; i++) {
+        if(i>nums1.length || k-i>nums2.length) {
+            continue;
+        }
+        int[] a = maxArray(nums1, i);
+        int[] b = maxArray(nums2, k-i);
+        int[] tmp = merge(a, b);
+        if(!compare(res, 0, tmp, 0)) {
+            res = tmp;
+        }
+    }
+    return res;
+}
 
+private int[] maxArray(int[] num, int n) {
+    int[] res = new int[n];
+    int start=0, len=num.length;
+    for(int i=0; i<n; i++) {
+        int max=0;
+        for(int j=start; j<len && j<len-n+i+1; j++) {
+            if(num[j]>max) {
+                max = num[j];
+                start = j+1;
+            }
+        }
+        res[i] = max;
+    }
+    return res;
+}
 
+private int[] merge(int[] a, int[] b) {
+    int la=a.length, lb=b.length, l=la+lb;
+    int[] res = new int[l];
+    for(int i=0, j=0; i+j<l;) {
+        if(i==la) {
+            res[i+j] = b[j++];
+        } else if(j==lb) {
+            res[i+j] = a[i++];
+        } else if(compare(a, i, b, j)) {
+            res[i+j] = a[i++];
+        } else {
+            res[i+j] = b[j++];
+        }
+    }
+    return res;
+}
 
-
-
+private boolean compare(int[] a, int as, int[] b, int bs) {
+    while(as<a.length && bs<b.length) {
+        if(a[as]>b[bs]) {
+            return true;
+        } else if(a[as]<b[bs]) {
+            return false;
+        }
+        as++;
+        bs++;
+    }
+    return as!=a.length;
+}
+```
