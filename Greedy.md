@@ -219,14 +219,12 @@ private int[] merge(int[] a, int[] b) {
 }
 
 private boolean compare(int[] a, int as, int[] b, int bs) {
-    while(as<a.length && bs<b.length) {
+    for(;as<a.length && bs<b.length;as++,bs++) {
         if(a[as]>b[bs]) {
             return true;
         } else if(a[as]<b[bs]) {
             return false;
         }
-        as++;
-        bs++;
     }
     return as!=a.length;
 }
