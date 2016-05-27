@@ -21,6 +21,7 @@
 19. [Word Pattern](#word-pattern)
 20. [Bulls and Cows](#bulls-and-cows)
 21. [Longest Consecutive Sequence](#longest-consecutive-sequence)
+22. [Palindrome Pairs](#palindrome-pairs)
 
 
 ##Two Sum
@@ -32,7 +33,7 @@ lookup map for target-value. O(1)
 public int[] twoSum(int[] nums, int target) {
   int[] res = new int[2];
   HashMap<Integer, Integer> map = new HashMap<>();
-  
+
   for(int i=0; i<nums.length; i++) {
       if(map.containsKey(target-nums[i])) {
           int idx = map.get(target-nums[i]);
@@ -41,7 +42,7 @@ public int[] twoSum(int[] nums, int target) {
       }
       map.put(nums[i], i);
   }
-  
+
   return res;
 }
 ```
@@ -55,7 +56,7 @@ public int lengthOfLongestSubstring(String s) {
     HashMap<Character, Integer> map = new HashMap<>();
     int len = 0;
     int start = 0;
-    
+
     for(int i=0; i<s.length(); i++) {
         char cur = s.charAt(i);
         if(map.containsKey(cur)) {
@@ -64,7 +65,7 @@ public int lengthOfLongestSubstring(String s) {
         map.put(cur, i);
         len = Math.max(len, i-start+1);
     }
-    
+
     return len;
 }
 ```
@@ -78,7 +79,7 @@ public boolean isValidSudoku(char[][] board) {
             if(board[i][j]=='.') {
                 continue;
             }
-            
+
             if(!isValid(board, i, j, board[i][j])) {
                 return false;
             }
@@ -94,14 +95,14 @@ private boolean isValid(char[][] board, int row, int col, char val) {
             return false;
         }
     }
-    
+
     // col check
     for(int i=0; i<9; i++) {
         if(i!=row && board[i][col]!='.' && board[i][col]==val) {
             return false;
         }
     }
-    
+
     // block check
     int r1 = (row%3==2)?3:0;
     int r2 = (row%3==0)?0:3;
@@ -114,7 +115,7 @@ private boolean isValid(char[][] board, int row, int col, char val) {
     ) {
         return false;
     }
-    
+
     return true;
 }
 ```
@@ -162,7 +163,7 @@ public List<Integer> findSubstring(String s, String[] words) {
     if(len>s.length()) {
         return list;
     }
-    
+
     HashMap<String, Integer> set = new HashMap<>();
     for(int i=0; i<words.length; i++) {
         int cnt = (set.containsKey(words[i]))?set.get(words[i])+1:1;
@@ -206,7 +207,7 @@ public List<Integer> findSubstring(String s, String[] words) {
         }
         map.clear();
     }
-    
+
     return list;
 }
 ```
@@ -216,7 +217,7 @@ Q: A linked list is given such that each node contains an additional random poin
 ```
 public RandomListNode copyRandomList(RandomListNode head) {
     HashMap<RandomListNode, RandomListNode> map = new HashMap<>();
-    
+
     RandomListNode pnt = head;
     while(pnt!=null) {
         if(!map.containsKey(pnt)) {
@@ -235,7 +236,7 @@ public RandomListNode copyRandomList(RandomListNode head) {
         map.get(pnt).next = (pnt.next==null)?null:map.get(pnt.next);
         pnt = pnt.next;
     }
-    
+
     return map.get(head);
 }
 ```
@@ -247,13 +248,13 @@ public class LRUCache {
     private int capacity = 0;
     private HashMap<Integer, Integer> map;
     private ArrayList<Integer> key;
-    
+
     public LRUCache(int capacity) {
         this.capacity = capacity;
         map = new HashMap<>();
         key = new ArrayList<>();
     }
-    
+
     public int get(int key) {
         if(map.containsKey(key)) {
             this.key.remove(this.key.indexOf(key));
@@ -261,7 +262,7 @@ public class LRUCache {
         }
         return (map.containsKey(key))?map.get(key):-1;
     }
-    
+
     public void set(int key, int value) {
         if(map.containsKey(key)) {
             this.key.remove(this.key.indexOf(key));
@@ -271,7 +272,7 @@ public class LRUCache {
                 this.key.remove(0);
             }
         }
-        
+
         map.put(key, value);
         this.key.add(key);
     }
@@ -486,7 +487,7 @@ public boolean containsNearbyAlmostDuplicate(int[] nums, int k, int t) {
     if(nums.length <= 1) {
         return false;
     }
-    
+
     TreeSet<Integer> set = new TreeSet<>();
     for(int i=0; i<nums.length; i++) {
         int cur = nums[i];
@@ -498,7 +499,7 @@ public boolean containsNearbyAlmostDuplicate(int[] nums, int k, int t) {
             set.remove(nums[i-k]);
         }
     }
-    
+
     return false;
 }
 ```
@@ -620,23 +621,23 @@ public int longestConsecutive(int[] nums) {
         map.put(bottom, top);
         set.add(nums[i]);
     }
-    
+
     int max=0;
     for(int key:map.keySet()) {
         max = Math.max(map.get(key)-key+1, max);
     }
-    
+
     return max;
 }
 // another one
 public int longestConsecutive(int[] num) {
     HashSet<Integer> set = new HashSet<>();
     int max = 0;
-    
+
     for(int i=0; i<num.length; i++) {
         set.add(num[i]);
     }
-    
+
     for(int i=0; i<num.length; i++) {
         int key = num[i], len=1, down=key-1, up=key+1;
         if(!set.contains(key)) {
@@ -652,7 +653,7 @@ public int longestConsecutive(int[] num) {
         }
         max = Math.max(max, len);
     }
-    
+
     return max;
 }
 // ref: https://leetcode.com/discuss/18886/my-really-simple-java-o-n-solution-accepted
@@ -667,7 +668,7 @@ public int longestConsecutive(int[] num) {
             int sum = left + right + 1;
             map.put(n, sum);
 
-            // keep track of the max length 
+            // keep track of the max length
             res = Math.max(res, sum);
 
             // extend the length to the boundary(s)
@@ -685,8 +686,51 @@ public int longestConsecutive(int[] num) {
 }
 ```
 
+##Palindrome Pairs
+Q: Given a list of unique words. Find all pairs of distinct indices (i, j) in the given list, so that the concatenation of the two words, i.e. words[i] + words[j] is a palindrome.   
+```
+public List<List<Integer>> palindromePairs(String[] words) {
+    List<List<Integer>> lists = new ArrayList<>();
+    HashMap<String, Integer> dict = new HashMap<>();
+    for(int i=0; i<words.length; i++) {
+        dict.put(words[i], i);
+    }
+    for(int i=0; i<words.length; i++) {
+        for(int j=0; j<words[i].length(); j++) {
+            String left = words[i].substring(0, j);
+            String right = words[i].substring(j);
+            helper(left, right, dict, lists, i, true);
+            helper(right, left, dict, lists, i, false);
+        }
+        helper(words[i], "", dict, lists, i, true);
+    }
+    return lists;
+}
 
+private void helper(String main, String rev, HashMap<String, Integer> dict, List<List<Integer>> lists, int idx, boolean flag) {
+    if(isPalindrome(main)) {
+        String s = new StringBuilder(rev).reverse().toString();
+        if(dict.containsKey(s) && dict.get(s)!=idx) {
+            List<Integer> list = new ArrayList<>();
+            if(!flag) {
+                list.add(idx);
+                list.add(dict.get(s));
+            } else {
+                list.add(dict.get(s));
+                list.add(idx);
+            }
+            lists.add(list);
+        }
+    }
+}
 
-
-
-
+private boolean isPalindrome(String s) {
+    int start=0, end=s.length()-1;
+    while(start<end) {
+        if(s.charAt(start++)!=s.charAt(end--)) {
+            return false;
+        }
+    }
+    return true;
+}
+```
