@@ -22,6 +22,9 @@
 20. [Bulls and Cows](#bulls-and-cows)
 21. [Longest Consecutive Sequence](#longest-consecutive-sequence)
 22. [Palindrome Pairs](#palindrome-pairs)
+23. [Top K Frequent Elements](#top-k-frequent-elements)
+24. [Intersection of Two Arrays](#intersection-of-two-arrays)
+25. [Intersection of Two Arrays II](#intersection-of-two-arrays-ii)
 
 
 ##Two Sum
@@ -732,5 +735,119 @@ private boolean isPalindrome(String s) {
         }
     }
     return true;
+}
+```
+
+##Top K Frequent Elements
+Q: Given a non-empty array of integers, return the k most frequent elements.   
+more sol ref: https://leetcode.com/discuss/100713/3-ways-to-solve-this-problem   
+```
+class Node {
+    int val;
+    int cnt;
+    public Node(int val) {
+        this.val = val;
+        this.cnt = 1;
+    }
+}
+
+public List<Integer> topKFrequent(int[] nums, int k) {
+    HashMap<Integer, Node> map = new HashMap<>();
+    ArrayList<Node> list = new ArrayList<>();
+    for(int i=0; i<nums.length; i++) {
+        if(!map.containsKey(nums[i])) {
+            Node node = new Node(nums[i]);
+            map.put(nums[i], node);
+            list.add(node);
+        } else {
+            map.get(nums[i]).cnt++;
+        }
+    }
+    Collections.sort(list, new Comparator<Node>(){
+        public int compare(Node a, Node b) {
+            return b.cnt-a.cnt;
+        }
+    });
+    List<Integer> lists = new ArrayList<>();
+    for(int i=0; i<k; i++) {
+        lists.add(list.get(i).val);
+    }
+    return lists;
+}
+```
+
+##Intersection of Two Arrays
+Q: Given two arrays, write a function to compute their intersection. Note: Each element in the result must be unique. The result can be in any order.   
+```
+// Hash Table
+public int[] intersection(int[] nums1, int[] nums2) {
+    HashSet<Integer> set = new HashSet<>();
+    for(int i=0; i<nums1.length; i++) {
+        set.add(nums1[i]);
+    }
+    HashSet<Integer> inter = new HashSet<>();
+    for(int i=0; i<nums2.length; i++) {
+        if(set.contains(nums2[i])) {
+            inter.add(nums2[i]);
+        }
+    }
+    return toArray(inter);
+}
+
+private int[] toArray(HashSet<Integer> set) {
+    int[] res = new int[set.size()];
+    int j=0;
+    for(int i:set) {
+        res[j++] = i;
+    }
+    return res;
+}
+// Binary Search
+public int[] intersection(int[] nums1, int[] nums2) {
+    HashSet<Integer> set = new HashSet<>();
+    HashSet<Integer> inter = new HashSet<>();
+    Arrays.sort(nums2);
+    for(int i=0; i<nums1.length; i++) {
+        if(!set.contains(nums1[i])) {
+            set.add(nums1[i]);
+            if(Arrays.binarySearch(nums2, nums1[i])>=0) {
+                inter.add(nums1[i]);
+            }
+        }
+    }
+
+    return toArray(inter);
+}
+```
+
+##Intersection of Two Arrays II
+Q: Given two arrays, write a function to compute their intersection. Note: Each element in the result should appear as many times as it shows in both arrays. The result can be in any order. Follow up: What if the given array is already sorted? How would you optimize your algorithm? What if nums1's size is small compared to num2's size? Which algorithm is better? What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements into the memory at once?   
+```
+public int[] intersect(int[] nums1, int[] nums2) {
+    HashMap<Integer, Integer> map = new HashMap<>();
+    for(int i=0; i<nums1.length; i++) {
+        if(!map.containsKey(nums1[i])) {
+            map.put(nums1[i], 1);
+        } else {
+            map.put(nums1[i], map.get(nums1[i])+1);
+        }
+    }
+    List<Integer> list = new ArrayList<>();
+    for(int i=0; i<nums2.length; i++) {
+        if(map.containsKey(nums2[i]) && map.get(nums2[i])>0) {
+            map.put(nums2[i], map.get(nums2[i])-1);
+            list.add(nums2[i]);
+        }
+    }
+    return toArray(list);
+}
+
+private int[] toArray(List<Integer> list) {
+    int[] arr = new int[list.size()];
+    int pnt = 0;
+    for(int i:list) {
+        arr[pnt++] = i;
+    }
+    return arr;
 }
 ```
